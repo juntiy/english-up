@@ -21,5 +21,26 @@ export default {
     app.component('MnemonicWall', MnemonicWall)
     app.component('TopicSpread', TopicSpread)
     app.component('VoiceSettingsPanel', VoiceSettingsPanel)
+
+    // 离线工具箱是 public 下的独立静态页，没有对应的 Markdown 路由。
+    // VitePress 的全局点击拦截会把同源 .html 链接当成 SPA 路由从而显示 404；
+    // 捕获阶段补 target 属性（包括自动生成的上一页/下一页翻页链接）让浏览器直接打开。
+    if (typeof document !== 'undefined') {
+      document.addEventListener('click', (e) => {
+        const el = e.target
+        if (!(el instanceof Element)) return
+        const a = el.closest('a[href]')
+        if (!a || a.hasAttribute('target') || a.hasAttribute('download')) return
+        const url = new URL(a.getAttribute('href')!, location.href)
+        const labsPrefix = import.meta.env.BASE_URL + 'labs/'
+        if (
+          url.origin === location.origin &&
+          url.pathname.startsWith(labsPrefix) &&
+          url.pathname.endsWith('.html')
+        ) {
+          a.setAttribute('target', '_self')
+        }
+      }, true)
+    }
   },
 } satisfies Theme
