@@ -5,6 +5,8 @@ import { useProgress } from '../composables/useProgress'
 import DailyDrill from './DailyDrill.vue'
 
 const prog = useProgress()
+// prog.state 是 ref，模板中需顶层 ref 才会自动解包；直接写 prog.state.xxx 会得到 undefined
+const pstate = prog.state
 const ready = ref(false)
 const drilling = ref(false)
 const fileInput = ref<HTMLInputElement | null>(null)
@@ -78,22 +80,22 @@ function resetProgress() {
         <h1>english-up</h1>
         <p class="tag">可操作的英语进阶系统 · 学 · 练 · 测 · 复习，闭环训练</p>
       </div>
-      <RouterLink class="about" to="/guide/philosophy">了解理念 →</RouterLink>
+      <a class="about" href="/english-up/guide/philosophy">了解理念 →</a>
     </header>
 
     <!-- 顶部数据条 -->
     <section v-if="ready" class="stats">
       <div class="stat">
-        <span class="ico">🔥</span><span class="val">{{ prog.state.streak }}</span><span class="lbl">连续天数</span>
+        <span class="ico">🔥</span><span class="val">{{ pstate.streak }}</span><span class="lbl">连续天数</span>
       </div>
       <div class="stat">
-        <span class="ico">⭐</span><span class="val">{{ prog.state.xp }}</span><span class="lbl">累计 XP</span>
+        <span class="ico">⭐</span><span class="val">{{ pstate.xp }}</span><span class="lbl">累计 XP</span>
       </div>
       <div class="stat">
         <span class="ico">📅</span><span class="val">{{ todayStr().slice(5) }}</span><span class="lbl">今天</span>
       </div>
       <div class="stat">
-        <span class="ico">🃏</span><span class="val">{{ Object.keys(prog.state.cards).length }}</span><span class="lbl">已学词卡</span>
+        <span class="ico">🃏</span><span class="val">{{ Object.keys(pstate.cards).length }}</span><span class="lbl">已学词卡</span>
       </div>
     </section>
 
@@ -142,7 +144,7 @@ function resetProgress() {
         <a class="link" href="/english-up/levels/a1/vocabulary">📚 A1 核心词汇</a>
         <a class="link" href="/english-up/levels/l0/checkpoint">✅ L0 自测过关</a>
         <a class="link" href="/english-up/levels/a1/checkpoint">✅ A1 自测过关</a>
-        <a class="link" href="/english-up/demo/word-family">🎴 词族卡交互 Demo</a>
+        <a class="link" href="/english-up/demo/word-family">🎴 词族卡库（71 组）</a>
       </div>
     </section>
 

@@ -86,6 +86,8 @@
       <div class="row">
         <label for="scope">范围</label>
         <select id="scope"><option value="letter">A–Z 字母</option><option value="team">字素组合</option><option value="all">全部 68 条</option></select>
+        <label for="sort">排序</label>
+        <select id="sort"><option value="az">A–Z 字母优先（默认）</option><option value="teach">Jolly 教学顺序</option><option value="week">按引入周 W1→W14</option></select>
         <label for="week">引入周</label>
         <select id="week"><option value="all">全部周</option></select>
         <label for="type">类别</label>
@@ -407,8 +409,7 @@
         + '<button id="eu-p-due" type="button" style="border:0;border-radius:999px;padding:4px 12px;cursor:pointer;'
         + 'background:' + (s.due ? '#f59e0b' : '#334155') + ';color:' + (s.due ? '#1c1917' : '#e2e8f0')
         + ';font-weight:700">🔔 今日待复习 ' + s.due + ' 项</button>'
-        + '<a href="review-hub.html" style="color:#93c5fd;text-decoration:none;font-weight:600">📅 复习中心 →</a>'
-        + ' <a href="/english-up/kids/labs" style="color:#cbd5e1;text-decoration:none;font-weight:600">← 工具箱</a>';
+        + '<a href="review-hub.html" style="color:#93c5fd;text-decoration:none;font-weight:600">📅 复习中心 →</a>';
       d.body.insertBefore(bar, d.body.firstChild);
       if (parseInt(d.body.style.paddingTop || '0', 10) < 44) d.body.style.paddingTop = '46px';
       var sel = d.getElementById('eu-p-sel');
@@ -1111,7 +1112,8 @@ var ITEMS = DATA.items, SCOPE = DATA.gpc_scope, WB = DATA.wordbank, IW = DATA.ip
   }
   function render(){
     var s=sc.value, w=wk.value, t=ty.value, kw=q.value.trim().toLowerCase();
-    var list=[], idxs=[];
+    var sortEl=sel('sort'), mode=sortEl?sortEl.value:'az';
+    var pairs=[];
     ITEMS.forEach(function(x, i){
       if(s==='letter'&&!x.is_letter) return;
       if(s==='team'&&x.is_letter) return;
@@ -1121,8 +1123,15 @@ var ITEMS = DATA.items, SCOPE = DATA.gpc_scope, WB = DATA.wordbank, IW = DATA.ip
         var blob=[x.g,x.ipa,x.type,x.lips,x.tongue,x.airflow,x.breath,x.error,x.fix,x.example,x.contrast,x.us_note,(coreOf(x)||[]).join(' ')].join(' ').toLowerCase();
         if(blob.indexOf(kw)<0) return;
       }
-      list.push(x); idxs.push(i);
+      pairs.push({x:x, i:i});
     });
+    if(mode==='az'){
+      var azKey=function(g){ return /^[a-z]$/.test(g) ? '0'+g : '1'+g; };
+      pairs.sort(function(a,b){ var ka=azKey(a.x.g), kb=azKey(b.x.g); return ka<kb?-1:ka>kb?1:a.i-b.i; });
+    }else if(mode==='week'){
+      pairs.sort(function(a,b){ return a.x.w-b.x.w || a.i-b.i; });
+    }
+    var list=pairs.map(function(p){return p.x;}), idxs=pairs.map(function(p){return p.i;});
     sel('stat').textContent='显示 '+list.length+' / '+ITEMS.length+' 条';
     grid.innerHTML = list.length ? list.map(function(x,i){ return cardHtml(x, idxs[i]); }).join('') : '<div class="empty">没有匹配的条目，换个筛选试试</div>';
   }
@@ -1189,7 +1198,7 @@ var ITEMS = DATA.items, SCOPE = DATA.gpc_scope, WB = DATA.wordbank, IW = DATA.ip
       + WB.phonics_boards.reduce(function(n,b){return n+b.rows.reduce(function(m,r){return m+r[lvNow].length;},0);},0);
     sel('lvStat').textContent=(lvNow==='kid'?'👧 儿童级 · 词库 ':'🧑 成人级 · 词库 ')+kw+' 词 · 48/48 音标全覆盖';
   }
-  [sc,wk,ty,q,q2].forEach(function(e){ e.addEventListener('input',function(){ if(e===q2)renderWords(); else render(); }); e.addEventListener('change',function(){ if(e===q2)renderWords(); else render(); }); });
+  [sc,sel('sort'),wk,ty,q,q2].forEach(function(e){ e.addEventListener('input',function(){ if(e===q2)renderWords(); else render(); }); e.addEventListener('change',function(){ if(e===q2)renderWords(); else render(); }); });
   lv.addEventListener('change',function(){ if(window.EnglishUpProfile)window.EnglishUpProfile.set(LK,level()); renderAll(); });
 
   var token = 0, seqTimers = [];

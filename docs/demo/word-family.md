@@ -1,33 +1,19 @@
 ---
-title: 词族联想卡 Demo
+title: 词族卡库（71 组）
 ---
 
-<script setup lang="ts">
-// 演示数据：与 data/wordfamilies/l0-phonics.json 中 -eep 词族一致
-const family = {
-  phonics: '-eep',
-  sound: '/iːp/',
-  anchor: { word: 'deep', ipa: '/diːp/', cn: '深的', image: '🌊' },
-  members: [
-    { word: 'sheep',  ipa: '/ʃiːp/',  cn: '绵羊',   image: '🐑', example: 'The sheep is on the hill.' },
-    { word: 'sleep', ipa: '/sliːp/', cn: '睡觉',   image: '😴', example: 'I sleep at 10 p.m.' },
-    { word: 'keep',   ipa: '/kiːp/',  cn: '保持',   image: '🛡️', example: 'Keep the change.' },
-    { word: 'jeep',   ipa: '/dʒiːp/', cn: '吉普车', image: '🚙', example: 'He drives a jeep.' },
-  ],
-  note: '长元音 /iːp/ 词族 —— 记住 deep，整族一起记',
-}
-</script>
+# 词族卡库（71 组）
 
-# 词族联想卡 Demo
+从 `data/wordfamilies/l0-phonics.json` 数据驱动生成：**71 个词族、约 350 个高频词**，按 11 类元音/连缀分组。搜词族、音标或单词，点任意一组即展开大卡。
 
-**点击任意卡片**可以翻转看例句；**点击单词右侧 🔊** 可发音跟读。
-
-<WordFamilyCard :family="family" />
+<WordFamilyLibrary />
 
 ## 它为什么有效
 
-- **网状记忆**：一个中心词（deep）辐射 4 个同族词，比线性列表记得牢。
-- **多感官**：单词 + 音标 + 中文 + 配图 + 发音，五感同时编码。
-- **结构化**：同一词尾 `-eep` 共享 `/iːp/` 发音，一次掌握一组。
+- **网状记忆**：一个中心词（如 `deep`）辐射同族词（`sheep / sleep / keep / jeep`），比线性列表记得牢；本库就是用这种「锚点词 + 同族成员」结构组织的。
+- **多感官**：单词 + 音标 + 中文 + 配图 + 女声慢速发音，五感同时编码。
+- **结构化**：同一拼读词尾共享同一发音，词尾统一红色高亮，一次掌握一组。
 
-> 这是 english-up 的核心教具。完整词族库（50–80 个高频词族）将在 P1 阶段通过 `data/wordfamilies/` 数据驱动填充。
+## 和 14 周课程的关系
+
+这里按**元音/连缀类别**陈列，方便检索与复习；实际教学请按 `gpc-scope.json` 的 14 周 / 59 GPC 顺序推进：W2 先学 `-at/-an`，W8 才到 `-eep`（此时 `j` 尚未解锁，所以 `jeep` 顺延到 W12 之后整体认读）。完整周次见 [L0 发音地基](/levels/l0/phonics)。

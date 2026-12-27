@@ -13,7 +13,7 @@ export default defineConfig({
       { text: '学习中心', link: '/' },
       { text: '课程', link: '/levels/l0/overview' },
       { text: '路线图', link: '/guide/roadmap' },
-      { text: '词族卡 Demo', link: '/demo/word-family' },
+      { text: '词族卡库', link: '/demo/word-family' },
       {
         text: '少儿工具箱',
         items: [
@@ -87,7 +87,7 @@ export default defineConfig({
         text: '练习',
         items: [
           { text: '每日打卡 Day 1', link: '/drills/day-001' },
-          { text: '词族卡 Demo', link: '/demo/word-family' },
+          { text: '词族卡库', link: '/demo/word-family' },
         ],
       },
       {

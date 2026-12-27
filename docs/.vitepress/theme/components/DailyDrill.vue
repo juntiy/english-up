@@ -8,6 +8,7 @@ import Quiz from './Quiz.vue'
 
 const emit = defineEmits<{ (e: 'exit'): void }>()
 const prog = useProgress()
+const pstate = prog.state
 const mastery = useGpcMastery()
 
 interface Card {
@@ -188,8 +189,8 @@ function restart() {
       <h2>今日练习完成！</h2>
       <div class="rewards">
         <div class="reward"><span class="num">+{{ xpEarned }}</span><span class="lbl">⭐ XP</span></div>
-        <div class="reward"><span class="num">🔥 {{ prog.state.streak }}</span><span class="lbl">连续天数</span></div>
-        <div class="reward"><span class="num">{{ prog.state.drillsDone + 1 }}</span><span class="lbl">累计闯关</span></div>
+        <div class="reward"><span class="num">🔥 {{ pstate.streak }}</span><span class="lbl">连续天数</span></div>
+        <div class="reward"><span class="num">{{ pstate.drillsDone + 1 }}</span><span class="lbl">累计闯关</span></div>
       </div>
       <p class="sub">明天再来，连击不断 💪</p>
       <div v-if="weakNow.length" class="gpc-tip">
