@@ -8,13 +8,13 @@
 
 | 顺序 | 工具 | 解决什么 | 进入 |
 |---|---|---|---|
-| ① | 🗣️ 逐字发音技巧 | 68 条口腔肌肉 + 气息要领，每个音标怎么摆舌、怎么送气 | [打开发音技巧](/labs/articulation-demo.html) |
-| ② | 🔊 48 音标 × 拼读对照 | 48 个国际音标独立纯音，对照自然拼读；儿童 / 成人分级核心词 | [打开 48 音标](/labs/ipa48-demo.html) |
-| ③ | 🖼️ 字母嵌入助记 | `s` 里盘着蛇、`a` 肚子里有蚂蚁；掌握度升高按 `1.00→0.55→0.25→0` 渐隐 | [打开字母助记](/labs/mnemonics-demo.html) |
-| ④ | 🔤 自然拼读核心词 | 由易到难双色点读卡，中文一键显隐，标注可解码 / 整体认读 | [打开拼读点读卡](/labs/phonics-reader.html) |
-| ⑤ | 🌈 小学全量主题词 904 | 52 主题 + Ogden 核心 850，双色点读、中文显隐、数字/月份/星期自然序 | [打开主题词库](/labs/topic-spreads-demo.html) |
-| ⑥ | 🧩 高频句式 83 条 | 8 大类 L1–L5 分级，骨架 / 积木 / 实例 / 陷阱四色标记 + 4 种练习 | [打开高频句式](/labs/sentence-frames.html) |
-| ⑦ | 📅 复习中心 | 多档案切换、今日待复习、主动提取小测、`.ics` 日历导出、导入导出备份 | [打开复习中心](/labs/review-hub.html) |
+| ① | 🗣️ 逐字发音技巧 | 68 条口腔肌肉 + 气息要领，每个音标怎么摆舌、怎么送气 | <a href="/english-up/labs/articulation-demo.html" target="_self">打开发音技巧</a> |
+| ② | 🔊 48 音标 × 拼读对照 | 48 个国际音标独立纯音，对照自然拼读；儿童 / 成人分级核心词 | <a href="/english-up/labs/ipa48-demo.html" target="_self">打开 48 音标</a> |
+| ③ | 🖼️ 字母嵌入助记 | `s` 里盘着蛇、`a` 肚子里有蚂蚁；掌握度升高按 `1.00→0.55→0.25→0` 渐隐 | <a href="/english-up/labs/mnemonics-demo.html" target="_self">打开字母助记</a> |
+| ④ | 🔤 自然拼读核心词 | 由易到难双色点读卡，中文一键显隐，标注可解码 / 整体认读 | <a href="/english-up/labs/phonics-reader.html" target="_self">打开拼读点读卡</a> |
+| ⑤ | 🌈 小学全量主题词 904 | 52 主题 + Ogden 核心 850，双色点读、中文显隐、数字/月份/星期自然序 | <a href="/english-up/labs/topic-spreads-demo.html" target="_self">打开主题词库</a> |
+| ⑥ | 🧩 高频句式 83 条 | 8 大类 L1–L5 分级，骨架 / 积木 / 实例 / 陷阱四色标记 + 4 种练习 | <a href="/english-up/labs/sentence-frames.html" target="_self">打开高频句式</a> |
+| ⑦ | 📅 复习中心 | 多档案切换、今日待复习、主动提取小测、`.ics` 日历导出、导入导出备份 | <a href="/english-up/labs/review-hub.html" target="_self">打开复习中心</a> |
 
 起步阶段（浙江人教 PEP，三年级起始）：**一二年级先走 ① ②③ ⑤ 的听说与看图，不拆分组词**；三年级起按 `gpc-scope.json` 的 14 周 / 59 GPC 顺序进入 ④ 与 ⑥。音标层是「查得到、练得到」，不等于现在全教。
 
