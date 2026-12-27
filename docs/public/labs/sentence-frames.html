@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>高频句式框架 · 8 大类分级双色练习</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#4338ca;--f:#dc2626;--s:#1d4ed8;--g:#0f766e;--p:#7c3aed;--ok:#0f766e;--bad:#dc2626}
+body.orange{--f:#ea580c;--s:#0369a1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1220px;margin:0 auto;padding:22px 18px 60px}
+h1{margin:0 0 6px;font-size:25px;letter-spacing:-.3px}
+h2{margin:0;font-size:19px}
+.sub{margin:0 0 14px;color:var(--muted);font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button{font-weight:600;padding:8px 15px;font-size:14px}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row label{font-size:13px;color:var(--muted);font-weight:600}
+select,input[type=search],button{font:inherit}
+select,input[type=search]{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;color:var(--ink)}
+input[type=search]{min-width:170px;flex:1;max-width:260px}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 11px;transition:.15s}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button.small{font-size:12px;padding:4px 9px}
+.legend{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.sw{display:inline-block;padding:1px 7px;border-radius:5px;font-weight:700;margin:0 2px}
+.sw.f{color:var(--f);background:color-mix(in srgb,var(--f) 10%,transparent)}
+.sw.s{color:var(--s);background:color-mix(in srgb,var(--s) 10%,transparent)}
+.sw.g{color:var(--g);background:color-mix(in srgb,var(--g) 10%,transparent)}
+.sw.p{color:var(--p);background:color-mix(in srgb,var(--p) 10%,transparent)}
+.stat{margin-left:auto;font-size:12px;color:var(--muted)}
+.stat b{color:var(--accent)}
+.gate{margin-top:9px;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+#voice{margin-top:10px}
+.catbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.chead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}
+.chead h2{font-size:18px}
+.chead .cnt{font-size:12px;color:var(--muted);margin-left:auto}
+.ctip{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:11px;padding:11px 13px;margin-bottom:10px;background:#fcfdff}
+.card.done{border-color:#99f6e4;background:#f0fdfa}
+.cmeta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:7px;font-size:12px;color:var(--muted)}
+.lv{font-weight:700;color:var(--accent);background:#eef2ff;border-radius:99px;padding:1px 8px}
+.stars{color:#d97706;letter-spacing:1px}
+.badge{border-radius:99px;padding:1px 7px;background:#f1f5f9;font-size:11px}
+.badge.user{background:#fef3c7;color:#92400e}
+.badge.auth{background:#f1f5f9;color:var(--muted)}
+.frame{font-size:19px;font-weight:650;letter-spacing:.2px;line-height:1.7}
+.seg.f{color:var(--f);border-bottom:2px solid var(--f);padding:0 1px}
+.seg.s{color:var(--s);background:color-mix(in srgb,var(--s) 7%,transparent);border-radius:3px;padding:0 2px}
+.seg.g{color:var(--g)}
+.seg.p{color:var(--p);font-weight:600}
+body.mask .seg.f{color:var(--s);border-bottom:1px dashed var(--muted);background:color-mix(in srgb,var(--s) 10%,transparent)}
+.cn{font-size:13px;color:var(--muted);margin-top:3px;display:none}
+body.show-cn .cn{display:block}
+body.show-cn .cn.example-cn{margin-top:2px;padding-left:8px;border-left:2px solid var(--line)}
+.example{font-size:14.5px;margin-top:7px;padding:7px 9px;background:#fff;border:1px dashed var(--line);border-radius:8px}
+.example .lbl{font-size:11px;color:var(--muted);margin-right:6px}
+.trapline{margin-top:7px;font-size:12.5px;color:var(--p);background:color-mix(in srgb,var(--p) 7%,transparent);border-radius:7px;padding:5px 8px}
+.trapline b{font-weight:700}
+.why{font-size:11.5px;color:var(--muted);margin-top:5px}
+.acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.acts button.small{border-radius:7px}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.qhead h2{font-size:18px}
+.qhead .stat{margin-left:auto}
+.qmodes{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.qmodes button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.qtext{font-size:17px;font-weight:600;margin:6px 0 10px;line-height:1.8}
+.blank{display:inline-block;min-width:96px;border-bottom:2px solid var(--accent);text-align:center;color:var(--accent)}
+.opts{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.opts button{padding:8px 14px;text-align:left;font-size:14px}
+.opts button.ok{background:#ecfdf5;border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:#fef2f2;border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:9px;font-size:13.5px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.fb.no{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.qfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.wrongbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:13px;color:var(--muted)}
+.empty{text-align:center;padding:36px;color:var(--muted)}
+.route{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+th{background:#f8fafc;color:var(--muted);font-weight:700}
+.rule{padding:10px 13px;border-left:3px solid var(--accent);background:#f8fafc;border-radius:0 8px 8px 0;margin:9px 0;font-size:14px}
+footer{margin-top:24px;color:var(--muted);font-size:12px;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
+footer code{background:#f1f5f9;border-radius:4px;padding:1px 5px}
+@media(max-width:640px){.frame{font-size:17px}.stat{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🧩 高频句式框架 · 8 大类分级双色练习</h1>
+  <p class="sub">69 条高频句式 + 14 个万能动词短语 = <b>83 条</b>；骨架 / 积木 / 实例 / 陷阱四色标注，L1→L5 由易到难，点读 + 中文一键开关 + 4 种单元练习。</p>
+  <div class="tabs">
+    <button id="tab-cards" class="on" type="button">🧩 句式卡</button>
+    <button id="tab-quiz" type="button">✏️ 单元练习</button>
+    <button id="tab-road" type="button">🗺️ 分级路线与练法</button>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <label for="tier">档位</label>
+      <select id="tier"><option value="kid">👧 儿童 / 小学（L1–L2 · 32 条）</option><option value="adult">🧑 全量（L1–L5 · 83 条）</option></select>
+      <label for="lv">阶梯</label>
+      <select id="lv"><option value="all">全部阶梯</option></select>
+      <label for="cat">类别</label>
+      <select id="cat"><option value="all">全部 8 大类</option></select>
+      <label for="scheme">配色</label>
+      <select id="scheme"><option value="red">🔴 红 / 蓝（默认）</option><option value="orange">🟠 橙 / 蓝</option></select>
+      <button id="cnbtn" type="button" class="small">🌐 显示中文</button>
+      <button id="mask" type="button" class="small">🙈 遮住骨架自测</button>
+      <input id="q" type="search" placeholder="搜索骨架 / 中文 / 例句 / 陷阱"/>
+      <span class="stat" id="stat"></span>
+    </div>
+    <div class="legend">
+      <span><span class="sw f">骨架</span> 固定结构，要背</span>
+      <span><span class="sw s">积木</span> 可替换内容</span>
+      <span><span class="sw g">实例</span> 例句中填进去的词</span>
+      <span><span class="sw p">陷阱</span> 易错语法信号</span>
+      <span>💡 点「🔊 读骨架 / 读例句」听女声 0.70× 慢速朗读，点一次即打卡</span>
+    </div>
+    <div class="gate" id="gate"></div>
+    <div id="voice"></div>
+  </div>
+
+  <div id="out"></div>
+  <footer>
+    <div>真相源：<code>data/sentence-frames.json</code>（用户 8 大类 83 条 + 自建分级/补例/陷阱）+ <code>data/english-up-voice.js</code>（点读发音）；打印 / 查阅版见 <code>17-高频句式框架分级练习.md</code>。</div>
+    <div>「原句」标记为您提供的例句，「补例」为本材料包自建示范句。分级是目标地图，不改变 <code>data/gpc-scope.json</code> 的 14 周解码门禁；W1 仍只做 12 个听说词 + 3 个口头框架。</div>
+  </footer>
+</div>
+<script>/*!
+ * english-up · 多档案隔离 + 记忆曲线复习调度（唯一真相源）
+ * ------------------------------------------------------------------
+ * 全局对象：window.EnglishUpProfile
+ *   - 一个浏览器里可建多个使用者档案（👧 孩子 A / 👧 孩子 B / 🧑 成人）
+ *   - 每个档案的打卡、错音本、错题本、发音设置、复习计划完全独立，互不覆盖
+ *   - 第一次启用时，把旧版全局 localStorage 记录自动迁移到「默认档案」（不删旧键）
+ *   - 记忆曲线：首次学完次日复习，之后 1 → 2 → 4 → 7 → 15 → 30 → 60 天递进；
+ *     答错回退两级并次日重来（艾宾浩斯间隔 + SM-2 简化）
+ *
+ * 用法：
+ *   EnglishUpProfile.get(k, d) / set(k, v)         替代 localStorage.getItem/setItem
+ *   EnglishUpProfile.touch(unit, id, label, cn, ok) 登记一次学习/复习结果
+ *   EnglishUpProfile.dueList() / stats()            取今日到期与统计
+ *   EnglishUpProfile.mountBar()                     六页通用顶部档案条（自动调用）
+ */
+(function (w) {
+  'use strict';
+  if (!w) return;
+
+  var INDEX_KEY = 'english-up-profiles-v1';
+  var REVIEW_KEY = 'review-v1';
+  var STEPS = [1, 2, 4, 7, 15, 30, 60];
+  var UNITS = {
+    topic:      { name: '主题词',   page: 'topic-spreads-demo.html' },
+    phonics:    { name: '拼读词卡', page: 'phonics-reader.html' },
+    frames:     { name: '高频句式', page: 'sentence-frames.html' },
+    ipa:        { name: '48 音标',  page: 'ipa48-demo.html' },
+    mnemonics:  { name: '字母助记', page: 'mnemonics-demo.html' },
+    articulation:{ name: '发音技巧', page: 'articulation-demo.html' }
+  };
+  // 旧版全局键：迁移到默认档案后仍保留原键，方便回滚
+  var LEGACY = [
+    'english-up-voice-v1', 'topic-cn-v1', 'topic-read-v1',
+    'phonics-cn-v1', 'phonics-read-v1', 'phonics-scheme-v1', 'ipa48-level-v1',
+    'frames-cn-v1', 'frames-read-v1', 'frames-practice-v1', 'frames-produce-v1',
+    'frames-scheme-v1', 'frames-wrong-v1',
+    'ipa48-wrong-v1', 'ipa48-done-v1', 'ipa48-words-v1', 'ipa48-selftest-v1',
+    'articulation-level-v1'
+  ];
+  var STORE_SYNC = [
+    { k: 'topic-read-v1', unit: 'topic' },
+    { k: 'phonics-read-v1', unit: 'phonics' },
+    { k: 'frames-read-v1', unit: 'frames' },
+    { k: 'ipa48-done-v1', unit: 'ipa' },
+    { k: 'ipa48-words-v1', unit: 'ipa' }
+  ];
+
+  function ls() { try { return w.localStorage; } catch (e) { return null; } }
+  function readRaw(k) { var s = ls(); return s ? s.getItem(k) : null; }
+  function writeRaw(k, v) { var s = ls(); if (s) { try { s.setItem(k, v); } catch (e) {} } }
+  function parse(s, d) { try { return s ? JSON.parse(s) : d; } catch (e) { return d; } }
+  function uid() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function readIndex() {
+    var x = parse(readRaw(INDEX_KEY), null);
+    if (!x || !Array.isArray(x.list) || !x.list.length) {
+      x = { list: [{ id: 'default', name: '默认档案', tier: 'kid', created: today() }], current: 'default', migrated: false };
+      writeRaw(INDEX_KEY, JSON.stringify(x));
+    }
+    return x;
+  }
+  function writeIndex(x) { writeRaw(INDEX_KEY, JSON.stringify(x)); }
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function addDays(base, n) {
+    var p = String(base || today()).split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    d.setDate(d.getDate() + n);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function diffDays(a, b) {
+    var pa = String(a).split('-'), pb = String(b).split('-');
+    var da = new Date(Number(pa[0]), Number(pa[1]) - 1, Number(pa[2]));
+    var db = new Date(Number(pb[0]), Number(pb[1]) - 1, Number(pb[2]));
+    return Math.round((db - da) / 86400000);
+  }
+
+  function migrate() {
+    var idx = readIndex();
+    if (idx.migrated) return;
+    for (var i = 0; i < LEGACY.length; i++) {
+      var k = LEGACY[i], old = readRaw(k);
+      if (old === null) continue;
+      var scoped = 'eu:p:default:' + k;
+      if (readRaw(scoped) === null) writeRaw(scoped, old);
+    }
+    idx.migrated = true;
+    writeIndex(idx);
+    syncStores('default');
+  }
+
+  function key(k) { return 'eu:p:' + readIndex().current + ':' + k; }
+  function get(k, d) { return parse(readRaw(key(k)), d); }
+  function set(k, v) {
+    writeRaw(key(k), JSON.stringify(v));
+    if (k === REVIEW_KEY && w.EnglishUpReview && w.EnglishUpReview.refresh) w.EnglishUpReview.refresh();
+  }
+  function current() { return readIndex().current; }
+  function list() { return readIndex().list.slice(); }
+  function currentProfile() {
+    var idx = readIndex();
+    for (var i = 0; i < idx.list.length; i++) if (idx.list[i].id === idx.current) return idx.list[i];
+    return idx.list[0];
+  }
+  function create(name, tier) {
+    var idx = readIndex();
+    var p = { id: uid(), name: String(name || '新档案').trim().slice(0, 20) || '新档案',
+              tier: tier === 'adult' ? 'adult' : 'kid', created: today() };
+    idx.list.push(p);
+    idx.current = p.id;
+    writeIndex(idx);
+    return p;
+  }
+  function switchTo(id) {
+    var idx = readIndex();
+    for (var i = 0; i < idx.list.length; i++) if (idx.list[i].id === id) {
+      idx.current = id; writeIndex(idx); return true;
+    }
+    return false;
+  }
+  function rename(id, name) {
+    var idx = readIndex(), n = String(name || '').trim().slice(0, 20);
+    if (!n) return false;
+    for (var i = 0; i < idx.list.length; i++) if (idx.list[i].id === id) { idx.list[i].name = n; writeIndex(idx); return true; }
+    return false;
+  }
+  function remove(id) {
+    var idx = readIndex();
+    if (idx.list.length <= 1 || id === 'default') return false;
+    idx.list = idx.list.filter(function (p) { return p.id !== id; });
+    if (idx.current === id) idx.current = idx.list[0].id;
+    writeIndex(idx);
+    // 删除该档案的全部隔离键
+    var prefix = 'eu:p:' + id + ':', s = ls();
+    if (s) {
+      var del = [];
+      for (var i = 0; i < s.length; i++) { var k = s.key(i); if (k && k.indexOf(prefix) === 0) del.push(k); }
+      for (var j = 0; j < del.length; j++) s.removeItem(del[j]);
+    }
+    return true;
+  }
+
+  function readReview(pid) {
+    var raw = readRaw('eu:p:' + (pid || current()) + ':' + REVIEW_KEY);
+    return parse(raw, {});
+  }
+  function writeReview(obj, pid) {
+    writeRaw('eu:p:' + (pid || current()) + ':' + REVIEW_KEY, JSON.stringify(obj));
+  }
+  function rid(unit, id) { return unit + '::' + String(id); }
+
+  /** ok=null 首次学习；ok=true 答对；ok=false 答错 */
+  function touch(unit, id, label, cn, ok) {
+    if (!UNITS[unit] || id == null || id === '') return null;
+    var all = readReview(), rk = rid(unit, id), t = today();
+    var r = all[rk] || { unit: unit, id: String(id), label: String(label || id), cn: String(cn || ''),
+                         step: -1, due: t, last: '', reps: 0, lapses: 0 };
+    // 同一天重复点读不推迟复习到期日（防止反复点读把曲线一直往后推）
+    if (ok === null && r.last === t) return r;
+    if (label) r.label = String(label);
+    if (cn) r.cn = String(cn);
+    r.last = t;
+    r.reps = (r.reps || 0) + 1;
+    if (ok === true) {
+      r.step = Math.min((r.step < 0 ? 0 : r.step) + 1, STEPS.length - 1);
+      r.due = addDays(t, STEPS[r.step]);
+    } else if (ok === false) {
+      r.step = Math.max((r.step < 0 ? 0 : r.step) - 2, 0);
+      r.lapses = (r.lapses || 0) + 1;
+      r.due = addDays(t, 1);
+    } else {
+      r.step = 0;
+      r.due = addDays(t, STEPS[0]);
+    }
+    all[rk] = r;
+    writeReview(all);
+    return r;
+  }
+  function grade(unit, id, ok) {
+    var all = readReview(), rk = rid(unit, id);
+    if (!all[rk]) return touch(unit, id, id, '', ok);
+    return touch(unit, all[rk].id, all[rk].label, all[rk].cn, ok);
+  }
+  function dueList(opts) {
+    opts = opts || {};
+    var t = today(), all = readReview(opts.pid), out = [];
+    for (var k in all) if (Object.prototype.hasOwnProperty.call(all, k)) {
+      var r = all[k];
+      if (r.due && r.due <= t) {
+        if (opts.unit && r.unit !== opts.unit) continue;
+        out.push(r);
+      }
+    }
+    out.sort(function (a, b) { return a.due === b.due ? a.unit.localeCompare(b.unit) : a.due.localeCompare(b.due); });
+    return out;
+  }
+  function stats() {
+    var t = today(), all = readReview(), s = { total: 0, due: 0, overdue: 0, learnedToday: 0, byUnit: {} };
+    for (var k in all) if (Object.prototype.hasOwnProperty.call(all, k)) {
+      var r = all[k];
+      s.total++;
+      s.byUnit[r.unit] = (s.byUnit[r.unit] || 0) + 1;
+      if (r.due <= t) { s.due++; if (r.due < t) s.overdue++; }
+      if (r.last === t) s.learnedToday++;
+    }
+    return s;
+  }
+  /** 把旧打卡集合同步进复习表：只补新条目，不覆盖已有的间隔与到期日 */
+  function syncStores(pid) {
+    var all = readReview(pid), t = today(), added = 0;
+    for (var i = 0; i < STORE_SYNC.length; i++) {
+      var spec = STORE_SYNC[i];
+      var arr = parse(readRaw('eu:p:' + (pid || current()) + ':' + spec.k), []);
+      if (!Array.isArray(arr)) continue;
+      for (var j = 0; j < arr.length; j++) {
+        var id = arr[j], rk = rid(spec.unit, id);
+        if (!all[rk]) {
+          all[rk] = { unit: spec.unit, id: String(id), label: String(id), cn: '',
+                      step: 0, due: t, last: '', reps: 1, lapses: 0 };
+          added++;
+        }
+      }
+    }
+    if (added) writeReview(all, pid);
+    return added;
+  }
+
+  function exportData() {
+    var idx = readIndex(), out = { app: 'english-up', version: 1, exportedAt: today(), profiles: {} };
+    for (var i = 0; i < idx.list.length; i++) {
+      var pid = idx.list[i].id, prefix = 'eu:p:' + pid + ':', bag = {}, s = ls();
+      if (s) for (var j = 0; j < s.length; j++) {
+        var k = s.key(j);
+        if (k && k.indexOf(prefix) === 0) bag[k.slice(prefix.length)] = parse(s.getItem(k), null);
+      }
+      out.profiles[pid] = { profile: idx.list[i], data: bag };
+    }
+    return JSON.stringify(out);
+  }
+  function importData(text) {
+    var obj = parse(text, null);
+    if (!obj || !obj.profiles) return 0;
+    var idx = readIndex(), n = 0;
+    for (var pid in obj.profiles) if (Object.prototype.hasOwnProperty.call(obj.profiles, pid)) {
+      var p = obj.profiles[pid], exists = idx.list.some(function (x) { return x.id === pid; });
+      if (!exists && p.profile && p.profile.name) { idx.list.push(p.profile); n++; }
+      var bag = p.data || {};
+      for (var k in bag) if (Object.prototype.hasOwnProperty.call(bag, k)) {
+        var target = 'eu:p:' + pid + ':' + k;
+        if (readRaw(target) === null) writeRaw(target, JSON.stringify(bag[k]));
+      }
+    }
+    writeIndex(idx);
+    return n;
+  }
+
+  // ---------- 六页通用的顶部档案条 ----------
+  var barMounted = false;
+  function mountBar() {
+    if (barMounted || !w.document) return;
+    barMounted = true;
+    var d = w.document;
+    function inject() {
+      if (!d.body || d.getElementById('eu-profile-bar')) return;
+      var s = stats(), p = currentProfile();
+      var bar = d.createElement('div');
+      bar.id = 'eu-profile-bar';
+      bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#0f172a;color:#f8fafc;'
+        + 'font:13px/1.4 system-ui,-apple-system,"Microsoft YaHei",sans-serif;display:flex;align-items:center;'
+        + 'gap:10px;padding:7px 14px;box-shadow:0 2px 8px rgba(15,23,42,.18);flex-wrap:wrap';
+      var opts = list().map(function (x) {
+        return '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>'
+          + (x.tier === 'adult' ? '🧑 ' : '👧 ') + esc(x.name) + '</option>';
+      }).join('');
+      bar.innerHTML = '<span style="opacity:.75">👤 使用者</span>'
+        + '<select id="eu-p-sel" style="border:1px solid #475569;background:#1e293b;color:#f8fafc;'
+        + 'border-radius:6px;padding:3px 8px;font-size:13px">' + opts + '</select>'
+        + '<button id="eu-p-add" type="button" style="border:1px solid #475569;background:#1e293b;color:#f8fafc;'
+        + 'border-radius:6px;padding:3px 9px;cursor:pointer">＋ 新建档案</button>'
+        + '<span style="flex:1"></span>'
+        + '<button id="eu-p-due" type="button" style="border:0;border-radius:999px;padding:4px 12px;cursor:pointer;'
+        + 'background:' + (s.due ? '#f59e0b' : '#334155') + ';color:' + (s.due ? '#1c1917' : '#e2e8f0')
+        + ';font-weight:700">🔔 今日待复习 ' + s.due + ' 项</button>'
+        + '<a href="review-hub.html" style="color:#93c5fd;text-decoration:none;font-weight:600">📅 复习中心 →</a>'
+        + ' <a href="/english-up/kids/labs" style="color:#cbd5e1;text-decoration:none;font-weight:600">← 工具箱</a>';
+      d.body.insertBefore(bar, d.body.firstChild);
+      if (parseInt(d.body.style.paddingTop || '0', 10) < 44) d.body.style.paddingTop = '46px';
+      var sel = d.getElementById('eu-p-sel');
+      sel.addEventListener('change', function () {
+        if (switchTo(sel.value)) w.location.reload();
+      });
+      d.getElementById('eu-p-add').addEventListener('click', function () {
+        var name = w.prompt('新使用者的名字（例如：妹妹 / 爸爸）：', '');
+        if (!name) return;
+        var tier = w.confirm('这是成人档案吗？\n确定 = 🧑 成人（默认全量）\n取消 = 👧 儿童（默认分级）') ? 'adult' : 'kid';
+        var p2 = create(name, tier);
+        if (p2) w.location.reload();
+      });
+      d.getElementById('eu-p-due').addEventListener('click', function () { w.location.href = 'review-hub.html'; });
+    }
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', inject);
+    else inject();
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  migrate();
+  syncStores();
+  if (!w.EnglishUpProfileNoBar) mountBar();
+
+  w.EnglishUpProfile = {
+    STEPS: STEPS, UNITS: UNITS, today: today, addDays: addDays, diffDays: diffDays,
+    key: key, get: get, set: set, list: list, current: current, currentProfile: currentProfile,
+    create: create, switchTo: switchTo, rename: rename, remove: remove,
+    touch: touch, grade: grade, dueList: dueList, stats: stats, syncStores: syncStores,
+    exportData: exportData, importData: importData, mountBar: mountBar
+  };
+})(window);
+
+/*!
+ * english-up · 少儿点读发音设置（唯一真相源）
+ * ------------------------------------------------------------------
+ * 用法：
+ *   1) 离线 demo：由 build_mnemonics.py / build_topic_spreads.py 内联进单文件 HTML
+ *   2) 网站：作为 /english-up/english-up-voice.js 由 VitePress head 引入
+ *   全局对象：window.EnglishUpVoice
+ *
+ * 设计要点：
+ *   - 只列 lang 以 en 开头的语音；按名字推断性别，默认「女声」
+ *   - 默认语速 0.70（比原来的 0.80 慢一档），音高 1.00 不变声
+ *   - 默认优先离线语音（file:// 打开也能读），可一键切「自然语音（需联网）」
+ *   - 设置存 localStorage，同一个浏览器里 demo / 网站各自记住自己的选择
+ *   - getVoices() 在 Chrome/Edge 异步填充，监听 voiceschanged 自动重选
+ */
+(function (w) {
+  'use strict';
+  if (!w) return;
+
+  var KEY = 'english-up-voice-v1'; // 无多档案模块时的回落键（站点 / 旧版兼容）
+  function storageKey() {
+    return (w.EnglishUpProfile && w.EnglishUpProfile.key)
+      ? w.EnglishUpProfile.key(KEY) : KEY;
+  }
+  var DEFAULTS = {
+    gender: 'female',   // female | male | all
+    voiceURI: '',       // 空 = 按偏好自动选
+    rate: 0.70,
+    pitch: 1.00,
+    preferLocal: true   // true=离线优先, false=自然语音优先
+  };
+
+  // 常见系统语音的性别线索（名称小写子串）。未知的一律标「未标注」，不猜测。
+  var FEMALE = ('zira|aria|jenny|ana|samantha|karen|victoria|serena|moira|tessa|fiona|susan|'
+    + 'allison|ava|zoe|salli|joanna|kimberly|kendra|ivy|emma|hazel|libby|sonya|michelle|'
+    + 'catherine|nora|clara|grace|lily|sophia|eva|female|google us english|女声').split('|');
+  var MALE = ('david|mark|guy|alex|daniel|george|ryan|oliver|thomas|james|william|benjamin|'
+    + 'richard|christopher|eric|paul|michael|google uk english male|male|男声').split('|');
+
+  var state = read();
+  var panels = [];
+  var readyCbs = [];
+  var lastText = '';
+  var ready = false;
+
+  function read() {
+    try {
+      return Object.assign({}, DEFAULTS, JSON.parse(w.localStorage.getItem(storageKey()) || '{}'));
+    } catch (e) { return Object.assign({}, DEFAULTS); }
+  }
+  function save() { try { w.localStorage.setItem(storageKey(), JSON.stringify(state)); } catch (e) {} }
+  function clamp(x, a, b) { return Math.min(b, Math.max(a, x)); }
+  function hasTTS() { return !!(w.speechSynthesis && w.SpeechSynthesisUtterance); }
+
+  function genderOf(name) {
+    var n = (name || '').toLowerCase();
+    if (/female|woman|girl|女声/.test(n)) return 'female';
+    if (/\bmale\b|\bman\b|\bboy\b|男声/.test(n)) return 'male';
+    for (var i = 0; i < FEMALE.length; i++) if (n.indexOf(FEMALE[i]) >= 0) return 'female';
+    for (var j = 0; j < MALE.length; j++) if (n.indexOf(MALE[j]) >= 0) return 'male';
+    return 'unknown';
+  }
+  function accentOf(lang) {
+    var s = (lang || '').toLowerCase();
+    if (s.indexOf('en-us') === 0) return '美式';
+    if (s.indexOf('en-gb') === 0) return '英式';
+    if (s.indexOf('en-au') === 0) return '澳式';
+    if (s.indexOf('en-ca') === 0) return '加式';
+    return s.indexOf('en') === 0 ? '英语' : '其他';
+  }
+  function genderLabel(g) { return { female: '女声', male: '男声', unknown: '未标注' }[g] || g; }
+
+  function voices() {
+    if (!hasTTS()) return [];
+    var all = [];
+    try { all = w.speechSynthesis.getVoices() || []; } catch (e) { return []; }
+    return all.filter(function (v) { return /^en([-_]|$)/i.test(v.lang || ''); })
+      .map(function (v) {
+        var name = v.name || '';
+        return {
+          voice: v,
+          voiceURI: v.voiceURI || name,
+          name: name,
+          lang: v.lang || 'en-US',
+          gender: genderOf(name),
+          accent: accentOf(v.lang),
+          natural: /natural|neural|online|premium|enhanced/i.test(name),
+          local: !!v.localService
+        };
+      });
+  }
+
+  function score(x) {
+    var s = 0;
+    if (x.local && state.preferLocal) s += 5;
+    if (x.natural && !state.preferLocal) s += 5;
+    if (x.local) s += 2;
+    if (x.natural) s += 1;
+    if (/^en[-_]us/i.test(x.lang)) s += 3;
+    else if (/^en[-_]gb/i.test(x.lang)) s += 2;
+    if (state.gender !== 'all' && x.gender === state.gender) s += 4;
+    return s;
+  }
+
+  function pick() {
+    var list = voices();
+    if (!list.length) return null;
+    var saved = state.voiceURI && list.filter(function (x) { return x.voiceURI === state.voiceURI; })[0];
+    if (saved) return saved;
+    var pool = state.gender === 'all' ? list : list.filter(function (x) { return x.gender === state.gender; });
+    // 选了女声但系统没有：退回全部英语语音，绝不悄悄换成男声；UI 会给出安装提示
+    if (!pool.length) pool = list;
+    return pool.slice().sort(function (a, b) { return score(b) - score(a); })[0];
+  }
+
+  function speak(text, opts) {
+    if (!text || !hasTTS()) return false;
+    opts = opts || {};
+    lastText = String(text);
+    var u = new w.SpeechSynthesisUtterance(lastText);
+    var v = pick();
+    if (v) { u.voice = v.voice; u.lang = v.lang; } else { u.lang = 'en-US'; }
+    u.rate = clamp(opts.rate != null ? opts.rate : state.rate, 0.4, 1.2);
+    u.pitch = clamp(opts.pitch != null ? opts.pitch : state.pitch, 0.5, 1.5);
+    u.volume = 1;
+    try { w.speechSynthesis.cancel(); } catch (e) {}
+    try { w.speechSynthesis.speak(u); } catch (e) { return false; }
+    return true;
+  }
+  function speakSlower() { if (lastText) return speak(lastText, { rate: Math.max(0.45, state.rate - 0.12) }); return false; }
+
+  function set(patch) {
+    Object.assign(state, patch || {});
+    state.rate = clamp(Number(state.rate) || DEFAULTS.rate, 0.5, 1.1);
+    state.pitch = clamp(Number(state.pitch) || DEFAULTS.pitch, 0.8, 1.3);
+    save(); refresh();
+  }
+  function reset() { state = Object.assign({}, DEFAULTS); save(); refresh(); }
+  function get() { return Object.assign({}, state); }
+  function onReady(cb) { if (ready) { try { cb(); } catch (e) {} } else readyCbs.push(cb); }
+  function refresh() { panels.forEach(function (f) { try { f(); } catch (e) {} }); }
+
+  /* ── 面板 UI ─────────────────────────────────────────────── */
+  var CSS = [
+    '.vs-panel{--vs-bg:#fff;--vs-ink:#1f2937;--vs-mut:#64748b;--vs-line:#e2e8f0;--vs-soft:#f8fafc;--vs-acc:#3451b2;',
+    'background:var(--vs-bg);color:var(--vs-ink);border:1px solid var(--vs-line);border-radius:14px;',
+    'padding:16px 18px;margin:0 0 20px;font:14px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}',
+    '.dark .vs-panel{--vs-bg:#1e2430;--vs-ink:#e5e9f0;--vs-mut:#94a3b8;--vs-line:#394152;--vs-soft:#252c3a;--vs-acc:#8fa8ff}',
+    '.vs-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}',
+    '.vs-title{font-weight:700;font-size:15px}.vs-state{font-size:12px;color:var(--vs-mut)}',
+    '.vs-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0}',
+    '.vs-f{display:flex;align-items:center;gap:8px;font-size:13px;flex:1;min-width:230px}',
+    '.vs-f>span{white-space:nowrap;color:var(--vs-mut)}',
+    '.vs-panel select,.vs-panel input[type=range]{font:inherit;color:var(--vs-ink);background:var(--vs-soft);',
+    'border:1px solid var(--vs-line);border-radius:8px;padding:5px 8px;flex:1;min-width:0}',
+    '.vs-panel input[type=range]{padding:0;accent-color:var(--vs-acc);height:22px}',
+    '.vs-val{font-size:12px;font-weight:700;color:var(--vs-acc);min-width:46px;text-align:right}',
+    '.vs-btns{gap:8px}.vs-panel button{border:1px solid var(--vs-line);background:var(--vs-soft);color:var(--vs-ink);',
+    'border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}',
+    '.vs-panel button:hover{border-color:var(--vs-acc)}.vs-panel button.vs-pri{background:var(--vs-acc);color:#fff;border-color:var(--vs-acc)}',
+    '.vs-chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--vs-mut);cursor:pointer;white-space:nowrap}',
+    '.vs-tip{font-size:12px;color:var(--vs-mut);line-height:1.7;margin:8px 0 0}',
+    '.vs-warn{font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:8px 12px;margin:8px 0 0}'
+  ].join('');
+
+  function ensureCSS() {
+    if (document.getElementById('english-up-voice-style')) return;
+    var s = document.createElement('style');
+    s.id = 'english-up-voice-style'; s.textContent = CSS;
+    (document.head || document.body).appendChild(s);
+  }
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+
+  function mount(target, opts) {
+    if (!w.document) return null;
+    opts = opts || {};
+    ensureCSS();
+    var host = typeof target === 'string' ? document.querySelector(target) : (target || null);
+    if (!host) {
+      // 没给容器时，插在最外层内容区之前；单文件 demo 与 VitePress 页面都适用
+      host = document.querySelector('.wrap, .vp-doc, main, body');
+    }
+    var box = el('div', 'vs-panel');
+    var head = el('div', 'vs-head');
+    var title = el('span', 'vs-title', opts.title || '🔊 发音设置');
+    var status = el('span', 'vs-state', '');
+    head.appendChild(title); head.appendChild(status); box.appendChild(head);
+
+    var row1 = el('div', 'vs-row');
+    var fG = el('label', 'vs-f'); fG.appendChild(el('span', '', '声音偏好'));
+    var selG = el('select');
+    [['female', '女声（默认）'], ['male', '男声'], ['all', '全部语音']].forEach(function (p) {
+      var o = el('option', '', p[1]); o.value = p[0]; selG.appendChild(o);
+    });
+    fG.appendChild(selG); row1.appendChild(fG);
+    var fV = el('label', 'vs-f'); fV.appendChild(el('span', '', '发音人'));
+    var selV = el('select'); fV.appendChild(selV); row1.appendChild(fV);
+    box.appendChild(row1);
+
+    var row2 = el('div', 'vs-row');
+    var fR = el('label', 'vs-f'); fR.appendChild(el('span', '', '语速'));
+    var rngR = el('input'); rngR.type = 'range'; rngR.min = '0.5'; rngR.max = '1.1'; rngR.step = '0.05';
+    var valR = el('b', 'vs-val', '');
+    fR.appendChild(rngR); fR.appendChild(valR); row2.appendChild(fR);
+    var fP = el('label', 'vs-f'); fP.appendChild(el('span', '', '音调'));
+    var rngP = el('input'); rngP.type = 'range'; rngP.min = '0.8'; rngP.max = '1.3'; rngP.step = '0.05';
+    var valP = el('b', 'vs-val', '');
+    fP.appendChild(rngP); fP.appendChild(valP); row2.appendChild(fP);
+    box.appendChild(row2);
+
+    var row3 = el('div', 'vs-row vs-btns');
+    var bTest = el('button', 'vs-pri', '🔊 试听一句');
+    var bSlow = el('button', '', '🐢 更慢重听');
+    var b06 = el('button', '', '慢速 0.60×');
+    var bReset = el('button', '', '↺ 恢复默认');
+    var chk = el('label', 'vs-chk');
+    var cb = el('input'); cb.type = 'checkbox';
+    chk.appendChild(cb); chk.appendChild(document.createTextNode('优先离线语音'));
+    [bTest, bSlow, b06, bReset, chk].forEach(function (x) { row3.appendChild(x); });
+    box.appendChild(row3);
+
+    var tip = el('p', 'vs-tip',
+      '发音人来自浏览器/系统自带的语音库，不上传任何音频；选择会被记住。'
+      + '想要更自然的女声，可在 Windows「设置 → 时间和语言 → 语音」添加 English (United States) 语音，'
+      + '或改用 Edge 浏览器获得 Aria / Jenny 等自然语音（取消勾选「优先离线语音」即可优先选用）。');
+    box.appendChild(tip);
+    var warn = el('p', 'vs-warn');
+    warn.style.display = 'none'; box.appendChild(warn);
+
+    // 放在宿主内容最前面
+    host.insertBefore(box, host.firstChild);
+
+    function fillVoices() {
+      var list = voices();
+      var cur = pick();
+      selV.innerHTML = '';
+      if (!list.length) {
+        var o = el('option', '', '浏览器未提供英语语音'); o.value = ''; selV.appendChild(o);
+      }
+      list.forEach(function (x) {
+        var o = el('option', '', x.name + ' · ' + genderLabel(x.gender) + ' · ' + x.accent
+          + (x.natural ? ' · 自然语音' : '') + (x.local ? ' · 离线' : ' · 在线'));
+        o.value = x.voiceURI; selV.appendChild(o);
+      });
+      if (cur) selV.value = cur.voiceURI;
+
+      var femaleCount = list.filter(function (x) { return x.gender === 'female'; }).length;
+      if (state.gender === 'female' && femaleCount === 0) {
+        warn.style.display = '';
+        warn.textContent = '⚠️ 当前浏览器没有识别到英语女声，已退回系统默认英语语音。'
+          + '添加英语语音包或换用 Edge 后，回到本页刷新即可出现女声选项。';
+      } else { warn.style.display = 'none'; warn.textContent = ''; }
+
+      status.textContent = '当前：' + (cur ? cur.name + '（' + genderLabel(cur.gender) + ' · ' + cur.accent + '）' : '系统默认')
+        + ' · ' + Number(state.rate).toFixed(2) + '×';
+      selG.value = state.gender;
+      rngR.value = String(state.rate); rngP.value = String(state.pitch);
+      valR.textContent = Number(state.rate).toFixed(2) + '×';
+      valP.textContent = Number(state.pitch).toFixed(2);
+      cb.checked = !!state.preferLocal;
+    }
+    panels.push(fillVoices);
+    fillVoices();
+
+    selG.addEventListener('change', function () { set({ gender: selG.value, voiceURI: '' }); });
+    selV.addEventListener('change', function () { set({ voiceURI: selV.value }); });
+    rngR.addEventListener('input', function () { set({ rate: parseFloat(rngR.value) }); });
+    rngP.addEventListener('input', function () { set({ pitch: parseFloat(rngP.value) }); });
+    cb.addEventListener('change', function () { set({ preferLocal: cb.checked, voiceURI: '' }); });
+    bTest.addEventListener('click', function () { speak(opts.sample || 'Hello! I see a rabbit.'); });
+    bSlow.addEventListener('click', function () { if (!speakSlower()) speak(opts.sample || 'Hello! I see a rabbit.'); });
+    b06.addEventListener('click', function () { set({ rate: 0.60 }); speak(opts.sample || 'Hello! I see a rabbit.'); });
+    bReset.addEventListener('click', reset);
+    return box;
+  }
+
+  function initVoices() {
+    var list = voices();
+    if (list.length && !ready) {
+      ready = true;
+      readyCbs.splice(0).forEach(function (cb) { try { cb(); } catch (e) {} });
+    }
+    refresh();
+  }
+  if (hasTTS()) {
+    w.speechSynthesis.addEventListener
+      ? w.speechSynthesis.addEventListener('voiceschanged', initVoices)
+      : (w.speechSynthesis.onvoiceschanged = initVoices);
+    // Chrome 有时不触发 voiceschanged，用一次短轮询兜底（最多 ~2 秒）
+    var tries = 0;
+    var timer = w.setInterval(function () {
+      tries++;
+      if (voices().length || tries > 20) { w.clearInterval(timer); initVoices(); }
+    }, 100);
+  }
+
+  w.EnglishUpVoice = {
+    get: get, set: set, reset: reset, voices: voices, pick: pick,
+    speak: speak, speakSlower: speakSlower, mount: mount, onReady: onReady, DEFAULTS: DEFAULTS
+  };
+})(typeof window !== 'undefined' ? window : null);
+</script>
+<script>
+var DATA = {"meta": {"version": "1.0", "title": "高频句式框架 · 8 大类分级双色练习", "source": "用户提供 8 大类 69 条句式框架 + 14 条高频万能动词短语 = 83 条；本材料包补写中文、分级依据、未给例句的示范句与易错陷阱，ex_src 明确区分 user / authored", "markup": "[F]骨架（红）[/F] [S]可替换积木（蓝）[/S] [G]例句中填入的实例（绿）[/G] [!]易错信号（紫）[/!]", "colors": {"frame": {"name": "红", "hex": "#dc2626", "label": "固定骨架：要背的结构"}, "slot": {"name": "蓝", "hex": "#1d4ed8", "label": "可替换积木：随时换的内容"}, "instance": {"name": "绿", "hex": "#0f766e", "label": "例句里填进去的实例"}, "trap": {"name": "紫", "hex": "#7c3aed", "label": "语法信号 / 易错点"}}, "levels": [{"id": "L1", "name": "开口起步", "en": "Start Speaking", "stars": 1, "stage": "儿童 / W1–W5 目标地图", "tip": "短句、现在时、具体名词；先整句听读，不分析语法。对应 W1 听说周的 3 个口头框架精神：先敢说，不拼写。"}, {"id": "L2", "name": "小学进阶", "en": "Primary Builder", "stars": 2, "stage": "G3–G5 / 初中预备", "tip": "因果、比较、提问与最常用动词短语；开始用「骨架 + 一个积木」自己造句。"}, {"id": "L3", "name": "初中衔接", "en": "Core Fluency", "stars": 3, "stage": "初中 / 成人基础", "tip": "时态对比、礼貌请求、间接疑问与高频短语；重点盯紫色易错信号。"}, {"id": "L4", "name": "高阶表达", "en": "Precise Expression", "stars": 4, "stage": "高中 / 进阶", "tip": "立场、让步、对照与委婉措辞；同一意思能挑更得体的框架。"}, {"id": "L5", "name": "职场与虚拟", "en": "Work & Hypothetical", "stars": 5, "stage": "成人 / 职场", "tip": "结果推测、过去遗憾、虚拟语气与强调；书面与会议沟通高频。"}], "gate_note": "分级是「目标地图」而不是教学排期：L1 句式不等于第 1 周就要读写，W1 仍只做 12 个听说词 + 3 个口头框架；本单元不改变 data/gpc-scope.json 的 14 周解码门禁，也不放宽 W2–W5 严格项。", "how_to_practice": ["不要死背中文翻译：每天挑 3–5 个句式，每个句式结合自己当天的生活或工作各造 2 个新句子并大声读出来。", "先练口语高频区：优先把第一、二、四、五类和第八类的短语练成肌肉记忆，再去攻克长难句衔接和虚拟语气。"]}, "levels": [{"id": "L1", "name": "开口起步", "en": "Start Speaking", "stars": 1, "stage": "儿童 / W1–W5 目标地图", "tip": "短句、现在时、具体名词；先整句听读，不分析语法。对应 W1 听说周的 3 个口头框架精神：先敢说，不拼写。"}, {"id": "L2", "name": "小学进阶", "en": "Primary Builder", "stars": 2, "stage": "G3–G5 / 初中预备", "tip": "因果、比较、提问与最常用动词短语；开始用「骨架 + 一个积木」自己造句。"}, {"id": "L3", "name": "初中衔接", "en": "Core Fluency", "stars": 3, "stage": "初中 / 成人基础", "tip": "时态对比、礼貌请求、间接疑问与高频短语；重点盯紫色易错信号。"}, {"id": "L4", "name": "高阶表达", "en": "Precise Expression", "stars": 4, "stage": "高中 / 进阶", "tip": "立场、让步、对照与委婉措辞；同一意思能挑更得体的框架。"}, {"id": "L5", "name": "职场与虚拟", "en": "Work & Hypothetical", "stars": 5, "stage": "成人 / 职场", "tip": "结果推测、过去遗憾、虚拟语气与强调；书面与会议沟通高频。"}], "categories": [{"id": "c1", "name": "一、描述状态、存在与基本事实", "en": "States & Basic Facts", "tip": "搭建句子地基：先会说「有什么、是什么、花多久」。"}, {"id": "c2", "name": "二、表达观点、态度与判断", "en": "Opinions & Stance", "tip": "摆脱只会说 I think，学会委婉表态与同意/不同意。"}, {"id": "c3", "name": "三、逻辑衔接：因果、转折、对比与递进", "en": "Logic & Connectives", "tip": "让说话有条理；注意 although 后面不加 but。"}, {"id": "c4", "name": "四、提问、确认与澄清", "en": "Questions & Clarification", "tip": "沟通不卡壳；间接疑问要用陈述语序。"}, {"id": "c5", "name": "五、请求、建议与委婉表达", "en": "Requests & Politeness", "tip": "礼貌地道；留意 to do / doing 的搭配分界。"}, {"id": "c6", "name": "六、假设与遗憾", "en": "Hypothetical & Regret", "tip": "虚拟语气核心句式；过去未发生用 have done。"}, {"id": "c7", "name": "七、强调与比较", "en": "Emphasis & Comparison", "tip": "精准表达程度，把「很」「非常」换成可比较的结构。"}, {"id": "c8", "name": "八、高频万能动词短语", "en": "Universal Verb Phrases", "tip": "口语与书面语通吃；先记整体意思，再记常用搭配。"}], "frames": [{"id": "f01", "cat": "c1", "kind": "frame", "level": "L1", "tier": "kid", "frame": [["There is / are", "frame"], [" ", "plain"], ["+ 名词 + 地点", "slot"]], "frame_plain": "There is / are + 名词 + 地点", "frame_key": "There is / are", "cn": "某地有……", "example": [["There is", "frame"], [" ", "plain"], ["a slight problem with the schedule", "instance"], [".", "plain"]], "example_plain": "There is a slight problem with the schedule.", "example_cn": "日程上有个小问题。", "ex_src": "user", "why": "最基础的存在句，儿童第一年就能用 There is a ... 说身边事物", "trap": "", "trap_tag": "", "read": "There is a book on the desk."}, {"id": "f02", "cat": "c1", "kind": "frame", "level": "L1", "tier": "kid", "frame": [["It is + 形容词", "frame"], [" ", "plain"], ["+ (for sb.) + to do sth.", "slot"]], "frame_plain": "It is + 形容词 + (for sb.) + to do sth.", "frame_key": "It is + 形容词", "cn": "做某事（对某人来说）是……的", "example": [["It's important", "frame"], [" ", "plain"], ["to", "slot"], [" ", "plain"], ["double-check the details", "instance"], [".", "plain"]], "example_plain": "It's important to double-check the details.", "example_cn": "仔细核对细节很重要。", "ex_src": "user", "why": "形式主语 it 是英语最常用骨架，配简单形容词即可开口", "trap": "It is 后是 to do，不是 doing", "trap_tag": "to do", "read": "It is fun to play."}, {"id": "f03", "cat": "c1", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["It takes + sb. + 时间", "frame"], [" ", "plain"], ["+ to do sth.", "slot"]], "frame_plain": "It takes + sb. + 时间 + to do sth.", "frame_key": "It takes + sb. + 时间", "cn": "做某事花了某人多长时间", "example": [["It took me", "frame"], [" ", "plain"], ["two hours", "instance"], [" ", "plain"], ["to", "slot"], [" ", "plain"], ["finish the report", "instance"], [".", "plain"]], "example_plain": "It took me two hours to finish the report.", "example_cn": "我花了两个小时完成这份报告。", "ex_src": "user", "why": "与 How long does it take 成对学；需掌握过去式与 to do", "trap": "take 的主语是 It / 事，不是人", "trap_tag": "It takes", "read": "It takes me ten minutes to read."}, {"id": "f04", "cat": "c1", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["I'm looking forward to", "frame"], [" ", "plain"], ["+ 名词 / doing", "slot"]], "frame_plain": "I'm looking forward to + 名词 / doing", "frame_key": "I'm looking forward to", "cn": "我期待着……", "example": [["I'm looking forward to", "frame"], [" ", "plain"], ["hearing from you", "instance"], [".", "plain"]], "example_plain": "I'm looking forward to hearing from you.", "example_cn": "期待您的回信。", "ex_src": "authored", "why": "邮件与职场高频，to 是介词而非不定式信号", "trap": "to 后面用 doing，不能写 to hear", "trap_tag": "to + doing", "read": "I'm looking forward to hearing from you."}, {"id": "f05", "cat": "c1", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["Used to", "frame"], [" ", "plain"], ["+ 动词原形", "slot"]], "frame_plain": "Used to + 动词原形", "frame_key": "Used to", "cn": "过去常常做某事（现在不做了）", "example": [["I used to", "frame"], [" ", "plain"], ["wake up early", "instance"], [".", "plain"]], "example_plain": "I used to wake up early.", "example_cn": "我过去常常早起（现在不起了）。", "ex_src": "authored", "why": "需要与 be used to 对比，属于初中时态对比点", "trap": "used to 后接动词原形，无 be", "trap_tag": "used to do", "read": "I used to wake up early."}, {"id": "f06", "cat": "c1", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["Be used to", "frame"], [" ", "plain"], ["+ 名词 / doing", "slot"]], "frame_plain": "Be used to + 名词 / doing", "frame_key": "Be used to", "cn": "习惯于做某事", "example": [["She is used to", "frame"], [" ", "plain"], ["working under pressure", "instance"], [".", "plain"]], "example_plain": "She is used to working under pressure.", "example_cn": "她习惯于在压力下工作。", "ex_src": "authored", "why": "和 used to do 形态只差一个 be，必须成对辨析", "trap": "be used to 后接名词 / doing，不是原形", "trap_tag": "to + doing", "read": "She is used to working under pressure."}, {"id": "f07", "cat": "c1", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["Be supposed to", "frame"], [" ", "plain"], ["+ do sth.", "slot"]], "frame_plain": "Be supposed to + do sth.", "frame_key": "Be supposed to", "cn": "本应该做某事 / 按理说……", "example": [["The meeting is supposed to", "frame"], [" ", "plain"], ["start at ten", "instance"], [".", "plain"]], "example_plain": "The meeting is supposed to start at ten.", "example_cn": "会议按理说十点开始。", "ex_src": "authored", "why": "含「按安排/本该」的隐含义务，常见于日程沟通", "trap": "被动结构里别漏 be", "trap_tag": "be supposed to", "read": "The meeting is supposed to start at ten."}, {"id": "f08", "cat": "c1", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["Be about to", "frame"], [" ", "plain"], ["+ do sth.", "slot"]], "frame_plain": "Be about to + do sth.", "frame_key": "Be about to", "cn": "正要做某事", "example": [["I was just about to", "frame"], [" ", "plain"], ["leave", "instance"], [".", "plain"]], "example_plain": "I was just about to leave.", "example_cn": "我正要出门。", "ex_src": "authored", "why": "描写「马上发生」的动作，常与 just 连用", "trap": "about to 后不加 when 从句以外的将来时", "trap_tag": "about to", "read": "I was just about to leave."}, {"id": "f09", "cat": "c1", "kind": "frame", "level": "L5", "tier": "adult", "frame": [["Turn out to be", "frame"], [" ", "plain"], ["+ 形容词 / 名词", "slot"]], "frame_plain": "Turn out to be + 形容词 / 名词", "frame_key": "Turn out to be", "cn": "结果是…… / 原来是……", "example": [["The problem turned out to be", "frame"], [" ", "plain"], ["much simpler than we thought", "instance"], [".", "plain"]], "example_plain": "The problem turned out to be much simpler than we thought.", "example_cn": "这个问题结果比我们想的简单得多。", "ex_src": "authored", "why": "叙事与复盘常用，含「与预期不符」的语用含义", "trap": "turn out 后接 to be，也可接 that 从句", "trap_tag": "turn out", "read": "The problem turned out to be easy."}, {"id": "f10", "cat": "c1", "kind": "frame", "level": "L5", "tier": "adult", "frame": [["End up", "frame"], [" ", "plain"], ["+ doing / 地点", "slot"]], "frame_plain": "End up + doing / 地点", "frame_key": "End up", "cn": "最终落得…… / 结果成了……", "example": [["We ended up", "frame"], [" ", "plain"], ["staying at home", "instance"], [".", "plain"]], "example_plain": "We ended up staying at home.", "example_cn": "我们最后待在了家里。", "ex_src": "authored", "why": "描述非计划结果，常带一点无奈或转折语气", "trap": "end up 后接 doing，不接 to do", "trap_tag": "end up doing", "read": "We ended up staying at home."}, {"id": "f11", "cat": "c2", "kind": "frame", "level": "L5", "tier": "adult", "frame": [["As far as I know,", "frame"], [" ", "plain"], ["+ 句子", "slot"]], "frame_plain": "As far as I know, + 句子", "frame_key": "As far as I know,", "cn": "据我所知……", "example": [["As far as I know,", "frame"], [" ", "plain"], ["the library closes at six", "instance"], [".", "plain"]], "example_plain": "As far as I know, the library closes at six.", "example_cn": "据我所知，图书馆六点关门。", "ex_src": "authored", "why": "给判断加「信息来源有限」的免责边界，商务沟通常用", "trap": "", "trap_tag": "", "read": "As far as I know, the library closes at six."}, {"id": "f12", "cat": "c2", "kind": "frame", "level": "L4", "tier": "adult", "frame": [["As far as I'm concerned,", "frame"], [" ", "plain"], ["+ 句子", "slot"]], "frame_plain": "As far as I'm concerned, + 句子", "frame_key": "As far as I'm concerned,", "cn": "就我而言……", "example": [["As far as I'm concerned,", "frame"], [" ", "plain"], ["this plan is worth trying", "instance"], [".", "plain"]], "example_plain": "As far as I'm concerned, this plan is worth trying.", "example_cn": "就我而言，这个方案值得试一试。", "ex_src": "authored", "why": "正式表达个人立场，与 As far as I know 仅差两词，需区分", "trap": "As far as I know = 据我所知；As far as I'm concerned = 就我而言", "trap_tag": "区分 know / concerned", "read": "As far as I'm concerned, this plan is worth trying."}, {"id": "f13", "cat": "c2", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["To be honest / Frankly speaking,", "frame"], [" ", "plain"], ["+ 句子", "slot"]], "frame_plain": "To be honest / Frankly speaking, + 句子", "frame_key": "To be honest / Frankly speaking,", "cn": "说实话……", "example": [["To be honest,", "frame"], [" ", "plain"], ["I didn't understand the first part", "instance"], [".", "plain"]], "example_plain": "To be honest, I didn't understand the first part.", "example_cn": "说实话，第一部分我没听懂。", "ex_src": "authored", "why": "口语高频，用来引出真实想法且缓和语气", "trap": "", "trap_tag": "", "read": "To be honest, I didn't understand the first part."}, {"id": "f14", "cat": "c2", "kind": "frame", "level": "L4", "tier": "adult", "frame": [["In my view / From my perspective,", "frame"], [" ", "plain"], ["+ 句子", "slot"]], "frame_plain": "In my view / From my perspective, + 句子", "frame_key": "In my view / From my perspective,", "cn": "在我看来 / 从我的角度……", "example": [["From my perspective,", "frame"], [" ", "plain"], ["we should start with the small things", "instance"], [".", "plain"]], "example_plain": "From my perspective, we should start with the small things.", "example_cn": "从我的角度看，我们该从小处着手。", "ex_src": "authored", "why": "比 I think 更正式，适合讨论与写作", "trap": "In my view 后不接 that", "trap_tag": "不加 that", "read": "From my perspective, we should start with the small things."}, {"id": "f15", "cat": "c2", "kind": "frame", "level": "L4", "tier": "adult", "frame": [["It seems / appears that", "frame"], [" ", "plain"], ["+ 句子", "slot"]], "frame_plain": "It seems / appears that + 句子", "frame_key": "It seems / appears that", "cn": "看起来好像……", "example": [["It seems that", "frame"], [" ", "plain"], ["nobody has read the message", "instance"], [".", "plain"]], "example_plain": "It seems that nobody has read the message.", "example_cn": "看起来没人读过这条消息。", "ex_src": "authored", "why": "基于迹象做委婉推断，避免把猜测说成事实", "trap": "seem 后也可接 to do：He seems to know.", "trap_tag": "委婉推断", "read": "It seems that nobody has read the message."}, {"id": "f16", "cat": "c2", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["It depends on", "frame"], [" ", "plain"], ["+ 名词 / whether...", "slot"]], "frame_plain": "It depends on + 名词 / whether...", "frame_key": "It depends on", "cn": "这取决于……", "example": [["It depends on", "frame"], [" ", "plain"], ["the weather", "instance"], [".", "plain"]], "example_plain": "It depends on the weather.", "example_cn": "这要看天气。", "ex_src": "authored", "why": "短小但极高频，能把「不确定」说清楚", "trap": "depend on 的 on 不能省", "trap_tag": "depend on", "read": "It depends on the weather."}, {"id": "f17", "cat": "c2", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["That makes sense.", "frame"]], "frame_plain": "That makes sense.", "frame_key": "That makes sense.", "cn": "那说得通 / 有道理。", "example": [["That makes sense.", "frame"], [" ", "plain"], ["Let's do it that way.", "instance"]], "example_plain": "That makes sense. Let's do it that way.", "example_cn": "有道理，那就这么办吧。", "ex_src": "authored", "why": "整句骨架，对话中接住对方解释最顺手", "trap": "", "trap_tag": "", "read": "That makes sense."}, {"id": "f18", "cat": "c2", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["I couldn't agree more.", "frame"]], "frame_plain": "I couldn't agree more.", "frame_key": "I couldn't agree more.", "cn": "我再同意不过了（完全同意）。", "example": [["I couldn't agree more.", "frame"], [" ", "plain"], ["The plan is solid.", "instance"]], "example_plain": "I couldn't agree more. The plan is solid.", "example_cn": "我完全同意，这个方案很稳妥。", "ex_src": "authored", "why": "否定比较级表达最强肯定，易被字面误导", "trap": "形式是否定，意思却是「完全同意」", "trap_tag": "形否定义肯定", "read": "I couldn't agree more."}, {"id": "f19", "cat": "c2", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["I'm not sure about that.", "frame"]], "frame_plain": "I'm not sure about that.", "frame_key": "I'm not sure about that.", "cn": "我对此不太确定（委婉表示不同意）。", "example": [["I'm not sure about that.", "frame"], [" ", "plain"], ["Let's check the numbers first.", "instance"]], "example_plain": "I'm not sure about that. Let's check the numbers first.", "example_cn": "这点我不太确定，我们先核对一下数字。", "ex_src": "authored", "why": "委婉异议，保住对话气氛的礼貌缓冲句", "trap": "", "trap_tag": "", "read": "I'm not sure about that."}, {"id": "f20", "cat": "c2", "kind": "frame", "level": "L4", "tier": "adult", "frame": [["I see your point, but", "frame"], [" ", "plain"], ["+ 句子", "slot"]], "frame_plain": "I see your point, but + 句子", "frame_key": "I see your point, but", "cn": "我明白你的意思，但是……", "example": [["I see your point, but", "frame"], [" ", "plain"], ["we don't have enough time", "instance"], [".", "plain"]], "example_plain": "I see your point, but we don't have enough time.", "example_cn": "我明白你的意思，但我们时间不够。", "ex_src": "authored", "why": "先认可再转折，是会议与谈判的核心缓冲结构", "trap": "but 后直接跟句子，不用再加 although", "trap_tag": "不加 although", "read": "I see your point, but we don't have enough time."}, {"id": "f21", "cat": "c2", "kind": "frame", "level": "L5", "tier": "adult", "frame": [["What matters most is", "frame"], [" ", "plain"], ["+ 名词 / that 从句", "slot"]], "frame_plain": "What matters most is + 名词 / that 从句", "frame_key": "What matters most is", "cn": "最重要的是……", "example": [["What matters most is", "frame"], [" ", "plain"], ["that everyone feels heard", "instance"], [".", "plain"]], "example_plain": "What matters most is that everyone feels heard.", "example_cn": "最重要的是每个人都觉得被听见了。", "ex_src": "authored", "why": "名词性从句作主语，适合总结与定调", "trap": "主语从句用陈述语序", "trap_tag": "陈述语序", "read": "What matters most is that everyone feels heard."}, {"id": "f22", "cat": "c2", "kind": "frame", "level": "L5", "tier": "adult", "frame": [["There is no doubt that", "frame"], [" ", "plain"], ["+ 句子", "slot"]], "frame_plain": "There is no doubt that + 句子", "frame_key": "There is no doubt that", "cn": "毫无疑问……", "example": [["There is no doubt that", "frame"], [" ", "plain"], ["practice makes a difference", "instance"], [".", "plain"]], "example_plain": "There is no doubt that practice makes a difference.", "example_cn": "毫无疑问，练习会带来改变。", "ex_src": "authored", "why": "强断言结构，议论文与汇报结论常用", "trap": "that 从句不省略主语", "trap_tag": "that 从句", "read": "There is no doubt that practice makes a difference."}, {"id": "f23", "cat": "c2", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["It's worth", "frame"], [" ", "plain"], ["+ doing sth.", "slot"]], "frame_plain": "It's worth + doing sth.", "frame_key": "It's worth", "cn": "做某事是值得的", "example": [["It's worth", "frame"], [" ", "plain"], ["checking the details twice", "instance"], [".", "plain"]], "example_plain": "It's worth checking the details twice.", "example_cn": "细节值得核对两遍。", "ex_src": "authored", "why": "高频评价句；worth 的用法是经典考点", "trap": "worth 后接 doing，不能写 worth to do", "trap_tag": "worth doing", "read": "It's worth checking the details twice."}, {"id": "f24", "cat": "c3", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["Because of / Due to", "frame"], [" ", "plain"], ["+ 名词", "slot"]], "frame_plain": "Because of / Due to + 名词", "frame_key": "Because of / Due to", "cn": "因为 / 由于……", "example": [["The flight was delayed due to", "frame"], [" ", "plain"], ["bad weather", "instance"], [".", "plain"]], "example_plain": "The flight was delayed due to bad weather.", "example_cn": "航班因恶劣天气延误了。", "ex_src": "user", "why": "接名词即可，比 because 从句更好上手", "trap": "because of / due to 后接名词，不接完整句子", "trap_tag": "+ 名词", "read": "The flight was delayed due to bad weather."}, {"id": "f25", "cat": "c3", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["That's why", "frame"], [" ", "plain"], ["+ 句子（结果）", "slot"]], "frame_plain": "That's why + 句子（结果）", "frame_key": "That's why", "cn": "那就是为什么……（引出结果）", "example": [["That's why", "frame"], [" ", "plain"], ["I got up late", "instance"], [".", "plain"]], "example_plain": "That's why I got up late.", "example_cn": "那就是我起晚的原因。", "ex_src": "authored", "why": "因果复句里最容易用的结果引导词", "trap": "That's why 后是结果，That's because 后是原因", "trap_tag": "why=结果", "read": "That's why I got up late."}, {"id": "f26", "cat": "c3", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["That's because", "frame"], [" ", "plain"], ["+ 句子（原因）", "slot"]], "frame_plain": "That's because + 句子（原因）", "frame_key": "That's because", "cn": "那是因为……（引出原因）", "example": [["That's because", "frame"], [" ", "plain"], ["it rained all night", "instance"], [".", "plain"]], "example_plain": "That's because it rained all night.", "example_cn": "那是因为下了一整夜雨。", "ex_src": "authored", "why": "与 That's why 成对，训练因果方向", "trap": "That's because 后是原因，别和 why 混", "trap_tag": "because=原因", "read": "That's because it rained all night."}, {"id": "f27", "cat": "c3", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["So that", "frame"], [" ", "plain"], ["+ 句子（目的）", "slot"]], "frame_plain": "So that + 句子（目的）", "frame_key": "So that", "cn": "以便于 / 为了……", "example": [["I spoke slowly so that", "frame"], [" ", "plain"], ["everyone could follow", "instance"], [".", "plain"]], "example_plain": "I spoke slowly so that everyone could follow.", "example_cn": "我说得慢一些，好让大家都跟得上。", "ex_src": "authored", "why": "目的状语高频，常配 can / could", "trap": "so that 表目的，so ... that 表程度，别混", "trap_tag": "so that vs so...that", "read": "I spoke slowly so that everyone could follow."}, {"id": "f28", "cat": "c3", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["Even though / Although", "frame"], [" ", "plain"], ["+ 句子", "slot"]], "frame_plain": "Even though / Although + 句子", "frame_key": "Even though / Although", "cn": "虽然 / 尽管……（注意：后面不加 but）", "example": [["Even though", "frame"], [" ", "plain"], ["it was raining", "instance"], [", ", "plain"], ["we went out", "instance"], [".", "plain"]], "example_plain": "Even though it was raining, we went out.", "example_cn": "尽管下着雨，我们还是出门了。", "ex_src": "authored", "why": "中文「虽然……但是」直译是头号中式英语错误", "trap": "Although / Even though 与 but 二选一，不能同时用", "trap_tag": "不加 but", "read": "Even though it was raining, we went out."}, {"id": "f29", "cat": "c3", "kind": "frame", "level": "L4", "tier": "adult", "frame": [["In spite of / Despite", "frame"], [" ", "plain"], ["+ 名词 / doing", "slot"]], "frame_plain": "In spite of / Despite + 名词 / doing", "frame_key": "In spite of / Despite", "cn": "尽管……", "example": [["In spite of", "frame"], [" ", "plain"], ["the heavy rain", "instance"], [", ", "plain"], ["we went out", "instance"], [".", "plain"]], "example_plain": "In spite of the heavy rain, we went out.", "example_cn": "尽管雨很大，我们还是出门了。", "ex_src": "authored", "why": "与 Although 对照：介词短语 vs 从句", "trap": "in spite of / despite 后接名词或 doing，不接句子", "trap_tag": "+ 名词/doing", "read": "In spite of the heavy rain, we went out."}, {"id": "f30", "cat": "c3", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["Not only", "frame"], [" ", "plain"], ["+ A", "slot"], [" ", "plain"], ["but also", "frame"], [" ", "plain"], ["+ B", "slot"]], "frame_plain": "Not only + A but also + B", "frame_key": "Not onlybut also", "cn": "不仅……而且……", "example": [["Not only", "frame"], [" ", "plain"], ["did he finish the work", "instance"], [", ", "plain"], ["but also", "frame"], [" ", "plain"], ["he helped others", "instance"], [".", "plain"]], "example_plain": "Not only did he finish the work, but also he helped others.", "example_cn": "他不但完成了工作，还帮了别人。", "ex_src": "authored", "why": "递进强调；置于句首时要部分倒装", "trap": "Not only 放句首时主句要倒装（did he）", "trap_tag": "句首倒装", "read": "Not only did he finish the work, but also he helped others."}, {"id": "f31", "cat": "c3", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["Either", "frame"], [" ", "plain"], ["+ A", "slot"], [" ", "plain"], ["or", "frame"], [" ", "plain"], ["+ B", "slot"]], "frame_plain": "Either + A or + B", "frame_key": "Eitheror", "cn": "要么……要么……", "example": [["Either", "frame"], [" ", "plain"], ["you go", "instance"], [" ", "plain"], ["or", "frame"], [" ", "plain"], ["I go", "instance"], [".", "plain"]], "example_plain": "Either you go or I go.", "example_cn": "要么你去，要么我去。", "ex_src": "authored", "why": "二选一，小学阶段即可用简单句操练", "trap": "并列主语时谓语就近一致", "trap_tag": "就近一致", "read": "Either you go or I go."}, {"id": "f32", "cat": "c3", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["Neither", "frame"], [" ", "plain"], ["+ A", "slot"], [" ", "plain"], ["nor", "frame"], [" ", "plain"], ["+ B", "slot"]], "frame_plain": "Neither + A nor + B", "frame_key": "Neithernor", "cn": "既不……也不……", "example": [["Neither", "frame"], [" ", "plain"], ["the teacher nor the students", "instance"], [" ", "plain"], ["were", "instance"], [" ready.", "plain"]], "example_plain": "Neither the teacher nor the students were ready.", "example_cn": "老师和学生都没准备好。", "ex_src": "authored", "why": "全否定并列，常考就近一致", "trap": "Neither ... nor 并列作主语，谓语跟最近的主语", "trap_tag": "就近一致", "read": "Neither the teacher nor the students were ready."}, {"id": "f33", "cat": "c3", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["Instead of", "frame"], [" ", "plain"], ["+ 名词 / doing", "slot"]], "frame_plain": "Instead of + 名词 / doing", "frame_key": "Instead of", "cn": "而不是……", "example": [["Instead of", "frame"], [" ", "plain"], ["watching TV", "instance"], [", ", "plain"], ["we read together", "instance"], [".", "plain"]], "example_plain": "Instead of watching TV, we read together.", "example_cn": "我们没有看电视，而是一起读书。", "ex_src": "authored", "why": "表达「取 A 舍 B」，比 not 更自然", "trap": "instead of 后接名词 / doing；instead 单独用是副词", "trap_tag": "+ 名词/doing", "read": "Instead of watching TV, we read together."}, {"id": "f34", "cat": "c3", "kind": "frame", "level": "L4", "tier": "adult", "frame": [["On the one hand,", "frame"], [" ", "plain"], ["+ A", "slot"], [" ", "plain"], ["On the other hand,", "frame"], [" ", "plain"], ["+ B", "slot"]], "frame_plain": "On the one hand, + A On the other hand, + B", "frame_key": "On the one hand,On the other hand,", "cn": "一方面……另一方面……", "example": [["On the one hand,", "frame"], [" ", "plain"], ["it is cheap", "instance"], ["; ", "plain"], ["on the other hand,", "frame"], [" ", "plain"], ["it is slow", "instance"], [".", "plain"]], "example_plain": "On the one hand, it is cheap; on the other hand, it is slow.", "example_cn": "一方面它便宜，另一方面它慢。", "ex_src": "authored", "why": "两面论证的固定框架，议论文骨架", "trap": "两方面最好分量相当，别一边一句话一边一段", "trap_tag": "两面权衡", "read": "On the one hand, it is cheap; on the other hand, it is slow."}, {"id": "f35", "cat": "c3", "kind": "frame", "level": "L4", "tier": "adult", "frame": [["Compared with / to", "frame"], [" ", "plain"], ["+ 名词", "slot"]], "frame_plain": "Compared with / to + 名词", "frame_key": "Compared with / to", "cn": "与……相比", "example": [["Compared with", "frame"], [" ", "plain"], ["last year", "instance"], [", ", "plain"], ["sales have doubled", "instance"], [".", "plain"]], "example_plain": "Compared with last year, sales have doubled.", "example_cn": "与去年相比，销量翻了一倍。", "ex_src": "authored", "why": "数据对比与叙述变化的常用前置状语", "trap": "compared with 侧重对照，compared to 侧重类比", "trap_tag": "with / to", "read": "Compared with last year, sales have doubled."}, {"id": "f36", "cat": "c3", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["In addition / Besides,", "frame"], [" ", "plain"], ["+ 句子", "slot"]], "frame_plain": "In addition / Besides, + 句子", "frame_key": "In addition / Besides,", "cn": "此外……", "example": [["Besides,", "frame"], [" ", "plain"], ["it is easy to carry", "instance"], [".", "plain"]], "example_plain": "Besides, it is easy to carry.", "example_cn": "此外，它还便于携带。", "ex_src": "authored", "why": "补一条理由，比 and 更有条理", "trap": "", "trap_tag": "", "read": "Besides, it is easy to carry."}, {"id": "f37", "cat": "c3", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["As a result,", "frame"], [" ", "plain"], ["+ 句子", "slot"]], "frame_plain": "As a result, + 句子", "frame_key": "As a result,", "cn": "因此 / 结果……", "example": [["As a result,", "frame"], [" ", "plain"], ["we finished early", "instance"], [".", "plain"]], "example_plain": "As a result, we finished early.", "example_cn": "因此，我们早早完成了。", "ex_src": "authored", "why": "引出结果，和 That's why 互为呼应", "trap": "", "trap_tag": "", "read": "As a result, we finished early."}, {"id": "f38", "cat": "c4", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["Could you tell me", "frame"], [" ", "plain"], ["+ 疑问词 + 陈述语序？", "slot"]], "frame_plain": "Could you tell me + 疑问词 + 陈述语序？", "frame_key": "Could you tell me", "cn": "您能告诉我……吗？", "example": [["Could you tell me", "frame"], [" ", "plain"], ["where the station is", "instance"], ["?", "plain"]], "example_plain": "Could you tell me where the station is?", "example_cn": "您能告诉我车站在哪儿吗？", "ex_src": "user", "why": "间接疑问是中式英语高发区，必须单独练语序", "trap": "不能用 Could you tell me where is the station?；要陈述语序", "trap_tag": "陈述语序", "read": "Could you tell me where the station is?"}, {"id": "f39", "cat": "c4", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["What do you mean by", "frame"], [" ", "plain"], ["+ 名词 / doing？", "slot"]], "frame_plain": "What do you mean by + 名词 / doing？", "frame_key": "What do you mean by", "cn": "你说的……是什么意思？", "example": [["What do you mean by", "frame"], [" ", "plain"], ["\"as soon as possible\"", "instance"], ["?", "plain"]], "example_plain": "What do you mean by \"as soon as possible\"?", "example_cn": "你说的「尽快」是什么意思？", "ex_src": "authored", "why": "听不懂时最直接、不尴尬的澄清问句", "trap": "by 后接名词或 doing，不接动词原形", "trap_tag": "by + doing", "read": "What do you mean by as soon as possible?"}, {"id": "f40", "cat": "c4", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["Do you mind if I", "frame"], [" ", "plain"], ["+ 句子？", "slot"], [" / ", "plain"], ["Would you mind", "frame"], [" ", "plain"], ["+ doing？", "slot"]], "frame_plain": "Do you mind if I + 句子？ / Would you mind + doing？", "frame_key": "Do you mind if IWould you mind", "cn": "你介意我……吗？", "example": [["Would you mind", "frame"], [" ", "plain"], ["opening the window", "instance"], ["?", "plain"]], "example_plain": "Would you mind opening the window?", "example_cn": "你介意开一下窗吗？", "ex_src": "authored", "why": "两种问法后面结构不同，常放在一起辨析", "trap": "Do you mind if I + 原形；Would you mind + doing", "trap_tag": "if I do / mind doing", "read": "Would you mind opening the window?"}, {"id": "f41", "cat": "c4", "kind": "frame", "level": "L4", "tier": "adult", "frame": [["How come", "frame"], [" ", "plain"], ["+ 句子？", "slot"]], "frame_plain": "How come + 句子？", "frame_key": "How come", "cn": "怎么会……？（口语高频）", "example": [["How come", "frame"], [" ", "plain"], ["you're so late", "instance"], ["?", "plain"]], "example_plain": "How come you're so late?", "example_cn": "你怎么这么晚？", "ex_src": "user", "why": "口语里比 Why 更自然，且直接用陈述语序", "trap": "How come 后用陈述语序，不加 do / did", "trap_tag": "不加助动词", "read": "How come you're so late?"}, {"id": "f42", "cat": "c4", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["What if", "frame"], [" ", "plain"], ["+ 句子？", "slot"]], "frame_plain": "What if + 句子？", "frame_key": "What if", "cn": "如果……怎么办？", "example": [["What if", "frame"], [" ", "plain"], ["it rains tomorrow", "instance"], ["?", "plain"]], "example_plain": "What if it rains tomorrow?", "example_cn": "万一明天下雨怎么办？", "ex_src": "authored", "why": "快速抛出一个假设与应对预案", "trap": "What if 后常用一般现在时表将来", "trap_tag": "一般现在时", "read": "What if it rains tomorrow?"}, {"id": "f43", "cat": "c4", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["Is it possible to", "frame"], [" ", "plain"], ["+ 动词原形？", "slot"]], "frame_plain": "Is it possible to + 动词原形？", "frame_key": "Is it possible to", "cn": "有可能……吗？", "example": [["Is it possible to", "frame"], [" ", "plain"], ["finish today", "instance"], ["?", "plain"]], "example_plain": "Is it possible to finish today?", "example_cn": "今天有可能完成吗？", "ex_src": "authored", "why": "礼貌询问可行性，结构短、好替换", "trap": "", "trap_tag": "", "read": "Is it possible to finish today?"}, {"id": "f44", "cat": "c4", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["Just to confirm,", "frame"], [" ", "plain"], ["+ 句子", "slot"]], "frame_plain": "Just to confirm, + 句子", "frame_key": "Just to confirm,", "cn": "只是想确认一下……", "example": [["Just to confirm,", "frame"], [" ", "plain"], ["the meeting is at ten", "instance"], [".", "plain"]], "example_plain": "Just to confirm, the meeting is at ten.", "example_cn": "只是确认一下，会议是十点。", "ex_src": "authored", "why": "邮件与会议避免误会的高频开场", "trap": "", "trap_tag": "", "read": "Just to confirm, the meeting is at ten."}, {"id": "f45", "cat": "c4", "kind": "frame", "level": "L4", "tier": "adult", "frame": [["Let me make sure I understand", "frame"], [" ", "plain"], ["+ 疑问词 + 陈述语序", "slot"], [".", "plain"]], "frame_plain": "Let me make sure I understand + 疑问词 + 陈述语序.", "frame_key": "Let me make sure I understand", "cn": "让我确认一下我理解得对不对……", "example": [["Let me make sure I understand", "frame"], [" ", "plain"], ["what you need", "instance"], [".", "plain"]], "example_plain": "Let me make sure I understand what you need.", "example_cn": "我确认一下我理解的对不对：您需要的是什么。", "ex_src": "authored", "why": "复述确认，比直接说 I don't understand 更专业", "trap": "后面同样用陈述语序", "trap_tag": "陈述语序", "read": "Let me make sure I understand what you need."}, {"id": "f46", "cat": "c4", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["How long does it take to", "frame"], [" ", "plain"], ["+ 动词原形？", "slot"]], "frame_plain": "How long does it take to + 动词原形？", "frame_key": "How long does it take to", "cn": "做……需要多久？", "example": [["How long does it take to", "frame"], [" ", "plain"], ["get to school", "instance"], ["?", "plain"]], "example_plain": "How long does it take to get to school?", "example_cn": "到学校要多久？", "ex_src": "authored", "why": "与 It takes ... to do 一问一答，儿童生活场景可用", "trap": "", "trap_tag": "", "read": "How long does it take to get to school?"}, {"id": "f47", "cat": "c4", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["What's the difference between", "frame"], [" ", "plain"], ["+ A and B", "slot"], ["?", "plain"]], "frame_plain": "What's the difference between + A and B?", "frame_key": "What's the difference between", "cn": "A 和 B 有什么区别？", "example": [["What's the difference between", "frame"], [" ", "plain"], ["these two words", "instance"], ["?", "plain"]], "example_plain": "What's the difference between these two words?", "example_cn": "这两个词有什么区别？", "ex_src": "authored", "why": "把「比较」变成可提问的骨架，学词时天天能用", "trap": "between 后用复数 / A and B", "trap_tag": "A and B", "read": "What's the difference between these two words?"}, {"id": "f48", "cat": "c5", "kind": "frame", "level": "L1", "tier": "kid", "frame": [["Would you like to", "frame"], [" ", "plain"], ["+ 动词原形？", "slot"]], "frame_plain": "Would you like to + 动词原形？", "frame_key": "Would you like to", "cn": "你想……吗？", "example": [["Would you like to", "frame"], [" ", "plain"], ["play with me", "instance"], ["?", "plain"]], "example_plain": "Would you like to play with me?", "example_cn": "你想和我一起玩吗？", "ex_src": "authored", "why": "最礼貌也最容易上手的邀请句，儿童第一学段可说", "trap": "Would you like to + 原形；Would you like + 名词", "trap_tag": "to + 原形", "read": "Would you like to play with me?"}, {"id": "f49", "cat": "c5", "kind": "frame", "level": "L1", "tier": "kid", "frame": [["Why don't you / we", "frame"], [" ", "plain"], ["+ 动词原形？", "slot"]], "frame_plain": "Why don't you / we + 动词原形？", "frame_key": "Why don't you / we", "cn": "为什么不……呢？（提建议）", "example": [["Why don't we", "frame"], [" ", "plain"], ["read this book", "instance"], ["?", "plain"]], "example_plain": "Why don't we read this book?", "example_cn": "我们读这本书怎么样？", "ex_src": "authored", "why": "用否定问句提建议，比 You should 更柔和", "trap": "后面用动词原形，不用 to", "trap_tag": "+ 原形", "read": "Why don't we read this book?"}, {"id": "f50", "cat": "c5", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["You'd better (not)", "frame"], [" ", "plain"], ["+ 动词原形", "slot"]], "frame_plain": "You'd better (not) + 动词原形", "frame_key": "You'd better (not)", "cn": "你最好（不要）……", "example": [["You'd better", "frame"], [" ", "plain"], ["take your umbrella", "instance"], [".", "plain"]], "example_plain": "You'd better take your umbrella.", "example_cn": "你最好带上雨伞。", "ex_src": "authored", "why": "提醒与劝告，带一点紧迫感", "trap": "had better 后接原形，否定是 better not", "trap_tag": "better (not) do", "read": "You'd better take your umbrella."}, {"id": "f51", "cat": "c5", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["I was wondering if you could", "frame"], [" ", "plain"], ["+ 动词原形", "slot"]], "frame_plain": "I was wondering if you could + 动词原形", "frame_key": "I was wondering if you could", "cn": "我想知道你是否能……（非常礼貌的请求）", "example": [["I was wondering if you could", "frame"], [" ", "plain"], ["send me the file", "instance"], [".", "plain"]], "example_plain": "I was wondering if you could send me the file.", "example_cn": "不知您能否把文件发给我。", "ex_src": "authored", "why": "过去进行时软化语气，职场邮件礼貌级别最高之一", "trap": "if 从句里用 could + 原形", "trap_tag": "could + 原形", "read": "I was wondering if you could send me the file."}, {"id": "f52", "cat": "c5", "kind": "frame", "level": "L4", "tier": "adult", "frame": [["I'd appreciate it if you could", "frame"], [" ", "plain"], ["+ 动词原形", "slot"]], "frame_plain": "I'd appreciate it if you could + 动词原形", "frame_key": "I'd appreciate it if you could", "cn": "如果你能……我将不胜感激", "example": [["I'd appreciate it if you could", "frame"], [" ", "plain"], ["reply by Friday", "instance"], [".", "plain"]], "example_plain": "I'd appreciate it if you could reply by Friday.", "example_cn": "若您能在周五前回复，我将不胜感激。", "ex_src": "authored", "why": "正式书面请求，邮件收尾极常用", "trap": "it 不可省：I'd appreciate it if ...", "trap_tag": "appreciate it", "read": "I'd appreciate it if you could reply by Friday."}, {"id": "f53", "cat": "c5", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["Would it be okay if", "frame"], [" ", "plain"], ["+ 句子？", "slot"]], "frame_plain": "Would it be okay if + 句子？", "frame_key": "Would it be okay if", "cn": "如果……可以吗？", "example": [["Would it be okay if", "frame"], [" ", "plain"], ["I sat here", "instance"], ["?", "plain"]], "example_plain": "Would it be okay if I sat here?", "example_cn": "我坐这儿可以吗？", "ex_src": "authored", "why": "征询许可的礼貌说法，比 Can I 更委婉", "trap": "if 从句常用过去式表委婉（I sat）", "trap_tag": "委婉过去式", "read": "Would it be okay if I sat here?"}, {"id": "f54", "cat": "c5", "kind": "frame", "level": "L4", "tier": "adult", "frame": [["Please feel free to", "frame"], [" ", "plain"], ["+ 动词原形", "slot"]], "frame_plain": "Please feel free to + 动词原形", "frame_key": "Please feel free to", "cn": "请随时……", "example": [["Please feel free to", "frame"], [" ", "plain"], ["ask any questions", "instance"], [".", "plain"]], "example_plain": "Please feel free to ask any questions.", "example_cn": "有任何问题请随时问。", "ex_src": "authored", "why": "给出许可与邀请，服务/协作场景高频", "trap": "", "trap_tag": "", "read": "Please feel free to ask any questions."}, {"id": "f55", "cat": "c5", "kind": "frame", "level": "L1", "tier": "kid", "frame": [["Let me know if", "frame"], [" ", "plain"], ["+ 句子", "slot"]], "frame_plain": "Let me know if + 句子", "frame_key": "Let me know if", "cn": "如果……请告诉我", "example": [["Let me know if", "frame"], [" ", "plain"], ["you need help", "instance"], [".", "plain"]], "example_plain": "Let me know if you need help.", "example_cn": "需要帮忙就告诉我。", "ex_src": "authored", "why": "短、暖、实用，孩子对家长/同伴也能说", "trap": "", "trap_tag": "", "read": "Let me know if you need help."}, {"id": "f56", "cat": "c5", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["Keep in mind that", "frame"], [" ", "plain"], ["+ 句子", "slot"]], "frame_plain": "Keep in mind that + 句子", "frame_key": "Keep in mind that", "cn": "请记住……", "example": [["Keep in mind that", "frame"], [" ", "plain"], ["the deadline is Friday", "instance"], [".", "plain"]], "example_plain": "Keep in mind that the deadline is Friday.", "example_cn": "请记住截止时间是周五。", "ex_src": "authored", "why": "提醒关键约束，语气比 Remember 更正式", "trap": "that 后接完整句子", "trap_tag": "that 从句", "read": "Keep in mind that the deadline is Friday."}, {"id": "f57", "cat": "c5", "kind": "frame", "level": "L1", "tier": "kid", "frame": [["Make sure (that)", "frame"], [" ", "plain"], ["+ 句子", "slot"]], "frame_plain": "Make sure (that) + 句子", "frame_key": "Make sure (that)", "cn": "确保……", "example": [["Make sure", "frame"], [" ", "plain"], ["you lock the door", "instance"], [".", "plain"]], "example_plain": "Make sure you lock the door.", "example_cn": "确保把门锁好。", "ex_src": "authored", "why": "家庭日常指令就能练，祈使句结构简单", "trap": "Make sure 后接句子，不是 to do", "trap_tag": "+ 句子", "read": "Make sure you lock the door."}, {"id": "f58", "cat": "c6", "kind": "frame", "level": "L5", "tier": "adult", "frame": [["If I were you, I would", "frame"], [" ", "plain"], ["+ 动词原形", "slot"]], "frame_plain": "If I were you, I would + 动词原形", "frame_key": "If I were you, I would", "cn": "如果我是你，我会……", "example": [["If I were you, I would", "frame"], [" ", "plain"], ["take the offer", "instance"], [".", "plain"]], "example_plain": "If I were you, I would take the offer.", "example_cn": "如果我是你，我会接受这个机会。", "ex_src": "authored", "why": "与事实相反的假设，虚拟语气代表作", "trap": "不管主语是谁都用 were，主句 would + 原形", "trap_tag": "were / would", "read": "If I were you, I would take the offer."}, {"id": "f59", "cat": "c6", "kind": "frame", "level": "L5", "tier": "adult", "frame": [["I wish I could / had", "frame"], [" ", "plain"], ["+ ...", "slot"]], "frame_plain": "I wish I could / had + ...", "frame_key": "I wish I could / had", "cn": "我希望我能 / 要是我有……就好了", "example": [["I wish I had", "frame"], [" ", "plain"], ["more time", "instance"], [".", "plain"]], "example_plain": "I wish I had more time.", "example_cn": "要是我有更多时间就好了。", "ex_src": "authored", "why": "表达愿望与遗憾；could 指现在、had 指过去", "trap": "wish 后不用 can / have，要用 could / had", "trap_tag": "could / had", "read": "I wish I had more time."}, {"id": "f60", "cat": "c6", "kind": "frame", "level": "L5", "tier": "adult", "frame": [["Should have done sth.", "frame"]], "frame_plain": "Should have done sth.", "frame_key": "Should have done sth.", "cn": "本应该做某事（但没做）", "example": [["I should have checked", "frame"], [" ", "plain"], ["the email earlier", "instance"], [".", "plain"]], "example_plain": "I should have checked the email earlier.", "example_cn": "我本该早点查那封邮件的。", "ex_src": "user", "why": "事后复盘与自责，情态动词 + have done 核心", "trap": "不是 should do，而是 should have + 过去分词", "trap_tag": "should have done", "read": "I should have checked the email earlier."}, {"id": "f61", "cat": "c6", "kind": "frame", "level": "L5", "tier": "adult", "frame": [["Could have done sth.", "frame"]], "frame_plain": "Could have done sth.", "frame_key": "Could have done sth.", "cn": "本来可以做某事（但没做）", "example": [["You could have told", "frame"], [" ", "plain"], ["me earlier", "instance"], [".", "plain"]], "example_plain": "You could have told me earlier.", "example_cn": "你本来可以早点告诉我的。", "ex_src": "authored", "why": "与 should have 区分「本该」与「本可」", "trap": "含「没做」的遗憾或轻微责备", "trap_tag": "could have done", "read": "You could have told me earlier."}, {"id": "f62", "cat": "c6", "kind": "frame", "level": "L5", "tier": "adult", "frame": [["Must have done sth.", "frame"]], "frame_plain": "Must have done sth.", "frame_key": "Must have done sth.", "cn": "一定做了某事（对过去的肯定推测）", "example": [["He must have left", "frame"], [" ", "plain"], ["already", "instance"], [".", "plain"]], "example_plain": "He must have left already.", "example_cn": "他一定已经走了。", "ex_src": "authored", "why": "对过去事实的强推测，叙事与推理常用", "trap": "否定推测不用 mustn't have，要用 can't / couldn't have", "trap_tag": "must have done", "read": "He must have left already."}, {"id": "f63", "cat": "c6", "kind": "frame", "level": "L5", "tier": "adult", "frame": [["Can't have done sth.", "frame"]], "frame_plain": "Can't have done sth.", "frame_key": "Can't have done sth.", "cn": "不可能做了某事（对过去的否定推测）", "example": [["She can't have forgotten", "frame"], [" ", "plain"], ["the meeting", "instance"], [".", "plain"]], "example_plain": "She can't have forgotten the meeting.", "example_cn": "她不可能忘了这场会议。", "ex_src": "authored", "why": "与 Must have done 成对，构成过去推测的正反两面", "trap": "过去否定推测用 can't have，不用 mustn't have", "trap_tag": "can't have done", "read": "She can't have forgotten the meeting."}, {"id": "f64", "cat": "c7", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["The + 比较级..., the + 比较级...", "frame"]], "frame_plain": "The + 比较级..., the + 比较级...", "frame_key": "The + 比较级..., the + 比较级...", "cn": "越……，越……", "example": [["The earlier", "frame"], [" ", "plain"], ["we start", "instance"], [", ", "plain"], ["the sooner", "frame"], [" ", "plain"], ["we finish", "instance"], [".", "plain"]], "example_plain": "The earlier we start, the sooner we finish.", "example_cn": "越早开始，越早结束。", "ex_src": "user", "why": "两句平行结构，用短动词就能练出节奏感", "trap": "两个分句都必须是「The + 比较级」开头", "trap_tag": "双 the + 比较级", "read": "The earlier we start, the sooner we finish."}, {"id": "f65", "cat": "c7", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["So + 形容词/副词", "frame"], [" ", "plain"], ["+ that + 句子", "slot"]], "frame_plain": "So + 形容词/副词 + that + 句子", "frame_key": "So + 形容词/副词", "cn": "如此……以至于……", "example": [["It was so cold", "frame"], [" ", "plain"], ["that", "slot"], [" ", "plain"], ["we stayed inside", "instance"], [".", "plain"]], "example_plain": "It was so cold that we stayed inside.", "example_cn": "天太冷了，以至于我们待在屋里。", "ex_src": "authored", "why": "程度与结果的经典配对，和 so that 形成对照", "trap": "so ... that 表程度结果；so that 表目的", "trap_tag": "so...that", "read": "It was so cold that we stayed inside."}, {"id": "f66", "cat": "c7", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["Too + 形容词", "frame"], [" ", "plain"], ["+ to do sth.", "slot"]], "frame_plain": "Too + 形容词 + to do sth.", "frame_key": "Too + 形容词", "cn": "太……而不能做某事", "example": [["The box is too heavy", "frame"], [" ", "plain"], ["to", "slot"], [" ", "plain"], ["carry", "instance"], [".", "plain"]], "example_plain": "The box is too heavy to carry.", "example_cn": "这个箱子太重了，搬不动。", "ex_src": "authored", "why": "用具体形容词练「太…而不能」，形式固定好记", "trap": "too ... to 本身含否定，别再加 not", "trap_tag": "不加 not", "read": "The box is too heavy to carry."}, {"id": "f67", "cat": "c7", "kind": "frame", "level": "L4", "tier": "adult", "frame": [["Not + 形容词", "frame"], [" ", "plain"], ["+ enough to do sth.", "slot"]], "frame_plain": "Not + 形容词 + enough to do sth.", "frame_key": "Not + 形容词", "cn": "不够……去做某事", "example": [["The light is not bright enough", "frame"], [" ", "plain"], ["to", "slot"], [" ", "plain"], ["read by", "instance"], [".", "plain"]], "example_plain": "The light is not bright enough to read by.", "example_cn": "光线不够亮，没法看书。", "ex_src": "authored", "why": "与 too ... to 表达相近结果，位置差异是考点", "trap": "enough 修饰形容词要放在形容词之后", "trap_tag": "adj + enough", "read": "The light is not bright enough to read by."}, {"id": "f68", "cat": "c7", "kind": "frame", "level": "L3", "tier": "adult", "frame": [["It is", "frame"], [" ", "plain"], ["+ 被强调部分", "slot"], [" ", "plain"], ["+ that + 其他", "frame"]], "frame_plain": "It is + 被强调部分 + that + 其他", "frame_key": "It is+ that + 其他", "cn": "正是……（强调句）", "example": [["It was", "frame"], [" ", "plain"], ["John", "instance"], [" ", "plain"], ["that", "frame"], [" ", "plain"], ["fixed the machine", "instance"], [".", "plain"]], "example_plain": "It was John that fixed the machine.", "example_cn": "正是约翰修好了那台机器。", "ex_src": "user", "why": "把「谁做了什么」换成强调焦点，写作提分明显", "trap": "去掉 It is ... that 后句子仍完整；强调人可用 who", "trap_tag": "It is ... that", "read": "It was John that fixed the machine."}, {"id": "f69", "cat": "c7", "kind": "frame", "level": "L2", "tier": "kid", "frame": [["As + 形容词/副词原级", "frame"], [" ", "plain"], ["+ as", "frame"], [" ", "plain"], ["+ ...", "slot"]], "frame_plain": "As + 形容词/副词原级 + as + ...", "frame_key": "As + 形容词/副词原级+ as", "cn": "和……一样……", "example": [["This book is as interesting as", "frame"], [" ", "plain"], ["that one", "instance"], [".", "plain"]], "example_plain": "This book is as interesting as that one.", "example_cn": "这本书和那本一样有趣。", "ex_src": "authored", "why": "原级比较，是进入比较级之前的台阶", "trap": "中间用原级，不用比较级", "trap_tag": "原级", "read": "This book is as interesting as that one."}, {"id": "f70", "cat": "c8", "kind": "phrase", "level": "L2", "tier": "kid", "frame": [["figure out", "frame"], [" ", "plain"], ["+ 难题 / 答案", "slot"]], "frame_plain": "figure out + 难题 / 答案", "frame_key": "figure out", "cn": "弄清楚 / 解决", "example": [["We need to figure out", "frame"], [" ", "plain"], ["the cost", "instance"], [".", "plain"]], "example_plain": "We need to figure out the cost.", "example_cn": "我们需要算清楚费用。", "ex_src": "user", "why": "「想明白」高频动词短语，搭配具体名词易上手", "trap": "宾语是代词时放中间：figure it out", "trap_tag": "代词放中间", "read": "We need to figure out the cost."}, {"id": "f71", "cat": "c8", "kind": "phrase", "level": "L2", "tier": "kid", "frame": [["work out", "frame"], [" ", "plain"], ["+ 问题 / 或单独用", "slot"]], "frame_plain": "work out + 问题 / 或单独用", "frame_key": "work out", "cn": "解决 / 进展顺利 / 健身", "example": [["Everything will work out", "frame"], [".", "plain"]], "example_plain": "Everything will work out.", "example_cn": "一切都会好起来的。", "ex_src": "user", "why": "多义高频；先记「进展顺利」再扩到「解决/健身」", "trap": "三个意思靠语境区分，别硬套一个中文", "trap_tag": "一词多义", "read": "Everything will work out."}, {"id": "f72", "cat": "c8", "kind": "phrase", "level": "L3", "tier": "adult", "frame": [["come up with", "frame"], [" ", "plain"], ["+ 主意 / 方案", "slot"]], "frame_plain": "come up with + 主意 / 方案", "frame_key": "come up with", "cn": "想出（主意/方案）", "example": [["He came up with", "frame"], [" ", "plain"], ["a good plan", "instance"], [".", "plain"]], "example_plain": "He came up with a good plan.", "example_cn": "他想出了一个好方案。", "ex_src": "user", "why": " brainstorm 后接产物，职场讨论必备", "trap": "with 后接「产物」，不是「问题」", "trap_tag": "+ 主意", "read": "He came up with a good plan."}, {"id": "f73", "cat": "c8", "kind": "phrase", "level": "L2", "tier": "kid", "frame": [["look into", "frame"], [" ", "plain"], ["+ 问题 / 情况", "slot"]], "frame_plain": "look into + 问题 / 情况", "frame_key": "look into", "cn": "调查 / 研究", "example": [["I'll look into", "frame"], [" ", "plain"], ["this issue", "instance"], [" today.", "plain"]], "example_plain": "I'll look into this issue today.", "example_cn": "我今天会调查一下这个问题。", "ex_src": "user", "why": "比 investigate 口语柔和，承诺跟进时常用", "trap": "into 是介词，代词放介词后：look into it，不能写 look it into", "trap_tag": "介词短语", "read": "I'll look into this issue today."}, {"id": "f74", "cat": "c8", "kind": "phrase", "level": "L3", "tier": "adult", "frame": [["carry out", "frame"], [" ", "plain"], ["+ 测试 / 计划", "slot"]], "frame_plain": "carry out + 测试 / 计划", "frame_key": "carry out", "cn": "执行 / 开展", "example": [["They carried out", "frame"], [" ", "plain"], ["a test", "instance"], [".", "plain"]], "example_plain": "They carried out a test.", "example_cn": "他们做了一项测试。", "ex_src": "user", "why": "正式动作词，书面与项目汇报高频", "trap": "宾语是代词时必须放中间：carry it out", "trap_tag": "代词放中间", "read": "They carried out a test."}, {"id": "f75", "cat": "c8", "kind": "phrase", "level": "L3", "tier": "adult", "frame": [["follow up (on)", "frame"], [" ", "plain"], ["+ 邮件 / 事项", "slot"]], "frame_plain": "follow up (on) + 邮件 / 事项", "frame_key": "follow up (on)", "cn": "跟进", "example": [["I'll follow up on", "frame"], [" ", "plain"], ["your email", "instance"], [".", "plain"]], "example_plain": "I'll follow up on your email.", "example_cn": "我会跟进您的邮件。", "ex_src": "user", "why": "邮件与项目管理高频，配合 look into 形成闭环", "trap": "follow up on + 名词；follow up 也可单独用", "trap_tag": "on + 名词", "read": "I'll follow up on your email."}, {"id": "f76", "cat": "c8", "kind": "phrase", "level": "L3", "tier": "adult", "frame": [["run out of", "frame"], [" ", "plain"], ["+ 时间 / 物品", "slot"]], "frame_plain": "run out of + 时间 / 物品", "frame_key": "run out of", "cn": "用完 / 耗尽", "example": [["We ran out of", "frame"], [" ", "plain"], ["time", "instance"], [".", "plain"]], "example_plain": "We ran out of time.", "example_cn": "我们时间用完了。", "ex_src": "user", "why": "具体资源耗尽，口语与书面都自然", "trap": "主语通常是人/组织；「时间用完了」不说 Time ran out of", "trap_tag": "sb. run out of", "read": "We ran out of time."}, {"id": "f77", "cat": "c8", "kind": "phrase", "level": "L3", "tier": "adult", "frame": [["get rid of", "frame"], [" ", "plain"], ["+ 杂物 / 习惯", "slot"]], "frame_plain": "get rid of + 杂物 / 习惯", "frame_key": "get rid of", "cn": "摆脱 / 去除", "example": [["It's hard to get rid of", "frame"], [" ", "plain"], ["bad habits", "instance"], [".", "plain"]], "example_plain": "It's hard to get rid of bad habits.", "example_cn": "改掉坏习惯很难。", "ex_src": "user", "why": "「去掉不想要的东西」，比 remove 更口语", "trap": "of 不可省", "trap_tag": "+ of", "read": "It's hard to get rid of bad habits."}, {"id": "f78", "cat": "c8", "kind": "phrase", "level": "L2", "tier": "kid", "frame": [["put off", "frame"], [" ", "plain"], ["+ 会议 / 任务", "slot"]], "frame_plain": "put off + 会议 / 任务", "frame_key": "put off", "cn": "推迟", "example": [["Let's put off", "frame"], [" ", "plain"], ["the meeting", "instance"], [".", "plain"]], "example_plain": "Let's put off the meeting.", "example_cn": "我们把会议推迟吧。", "ex_src": "user", "why": "时间管理高频；先记「推迟」再补「拖延」义", "trap": "put off + doing，不写 put off to do", "trap_tag": "off + doing", "read": "Let's put off the meeting."}, {"id": "f79", "cat": "c8", "kind": "phrase", "level": "L1", "tier": "kid", "frame": [["take care of", "frame"], [" ", "plain"], ["+ 人 / 事", "slot"]], "frame_plain": "take care of + 人 / 事", "frame_key": "take care of", "cn": "处理 / 照顾", "example": [["I'll take care of", "frame"], [" ", "plain"], ["it", "instance"], [".", "plain"]], "example_plain": "I'll take care of it.", "example_cn": "我来处理。", "ex_src": "user", "why": "一语双用（照顾人 / 处理事），儿童最早可用的万能短语", "trap": "代词放中间结构里仍有 of：take care of it", "trap_tag": "of it", "read": "I'll take care of it."}, {"id": "f80", "cat": "c8", "kind": "phrase", "level": "L2", "tier": "kid", "frame": [["keep up with", "frame"], [" ", "plain"], ["+ 变化 / 进度", "slot"]], "frame_plain": "keep up with + 变化 / 进度", "frame_key": "keep up with", "cn": "跟上", "example": [["It's hard to keep up with", "frame"], [" ", "plain"], ["the changes", "instance"], [".", "plain"]], "example_plain": "It's hard to keep up with the changes.", "example_cn": "很难跟上这些变化。", "ex_src": "user", "why": "谈节奏与进度，学习场景也能直接套用", "trap": "三个词连读，with 不可省", "trap_tag": "keep up with", "read": "It's hard to keep up with the changes."}, {"id": "f81", "cat": "c8", "kind": "phrase", "level": "L2", "tier": "kid", "frame": [["get along with", "frame"], [" ", "plain"], ["+ 人", "slot"]], "frame_plain": "get along with + 人", "frame_key": "get along with", "cn": "与……相处", "example": [["She gets along well with", "frame"], [" ", "plain"], ["everyone", "instance"], [".", "plain"]], "example_plain": "She gets along well with everyone.", "example_cn": "她和所有人都相处得很好。", "ex_src": "user", "why": "描述人际关系，可加 well / badly 细化", "trap": "well 常插在 along 与 with 之间", "trap_tag": "along well with", "read": "She gets along well with everyone."}, {"id": "f82", "cat": "c8", "kind": "phrase", "level": "L1", "tier": "kid", "frame": [["deal with", "frame"], [" ", "plain"], ["+ 问题 / 压力", "slot"]], "frame_plain": "deal with + 问题 / 压力", "frame_key": "deal with", "cn": "处理 / 应对", "example": [["How do you deal with", "frame"], [" ", "plain"], ["stress", "instance"], ["?", "plain"]], "example_plain": "How do you deal with stress?", "example_cn": "你怎么应对压力？", "ex_src": "user", "why": "问「怎么办」的高频动词短语，儿童也能问简单问题", "trap": "deal 过去式 dealt，不是 dealed", "trap_tag": "dealt", "read": "How do you deal with stress?"}, {"id": "f83", "cat": "c8", "kind": "phrase", "level": "L1", "tier": "kid", "frame": [["find out", "frame"], [" ", "plain"], ["+ 真相 / 答案", "slot"]], "frame_plain": "find out + 真相 / 答案", "frame_key": "find out", "cn": "查明 / 发现", "example": [["I want to find out", "frame"], [" ", "plain"], ["the truth", "instance"], [".", "plain"]], "example_plain": "I want to find out the truth.", "example_cn": "我想查明真相。", "ex_src": "user", "why": "与 figure out 对照：find out 偏「查到事实」", "trap": "find out 强调「查明」，find 只是「找到」", "trap_tag": "find out vs find", "read": "I want to find out the truth."}], "traps": [{"id": "t01", "level": "L3", "q": "Although it was raining, ______ we went out.", "options": ["we went out", "but we went out", "so we went out"], "answer": "we went out", "why": "Although / Even though 与 but 不能同时出现，中文的「虽然…但是」在英文里只留一个连词。"}, {"id": "t02", "level": "L3", "q": "Could you tell me ______?", "options": ["where the station is", "where is the station", "where does the station be"], "answer": "where the station is", "why": "间接疑问句用陈述语序：疑问词 + 主语 + 谓语，不再倒装。"}, {"id": "t03", "level": "L3", "q": "I used to ______ early, but now I get up late.", "options": ["wake up", "waking up", "woke up"], "answer": "wake up", "why": "used to do 表示过去习惯，后接动词原形；句中无 be。"}, {"id": "t04", "level": "L3", "q": "She is used to ______ under pressure.", "options": ["working", "work", "worked"], "answer": "working", "why": "be used to 中的 to 是介词，后接名词或 doing。"}, {"id": "t05", "level": "L3", "q": "I'm looking forward to ______ from you.", "options": ["hearing", "hear", "heard"], "answer": "hearing", "why": "look forward to 的 to 是介词，后接 doing。"}, {"id": "t06", "level": "L4", "q": "In spite of ______, we still went out.", "options": ["the heavy rain", "it rained heavily", "rain was heavy"], "answer": "the heavy rain", "why": "in spite of / despite 是介词短语，后接名词或 doing；接句子要用 although / even though。"}, {"id": "t07", "level": "L3", "q": "It's worth ______ the details twice.", "options": ["checking", "to check", "check"], "answer": "checking", "why": "worth 后固定接 doing，不能用不定式。"}, {"id": "t08", "level": "L1", "q": "Make sure ______ the door before you leave.", "options": ["you lock", "to lock", "locking"], "answer": "you lock", "why": "Make sure (that) + 完整句子，that 可省但不接 to do。"}, {"id": "t09", "level": "L3", "q": "Would you mind ______ the window?", "options": ["opening", "open", "to open"], "answer": "opening", "why": "Would you mind + doing；Do you mind if I + 原形，两种问法别串。"}, {"id": "t10", "level": "L5", "q": "If I ______ you, I would take the offer.", "options": ["were", "am", "was going to be"], "answer": "were", "why": "与现在事实相反的虚拟条件句，be 动词统一用 were，主句 would + 原形。"}, {"id": "t11", "level": "L5", "q": "I ______ have checked the email earlier — I completely forgot.", "options": ["should", "must", "would rather"], "answer": "should", "why": "should have done 表示「本应该做却没做」的遗憾/自责。"}, {"id": "t12", "level": "L5", "q": "He ______ have left already; his bag is gone.", "options": ["must", "can't", "shouldn't"], "answer": "must", "why": "must have done 是对过去事实的肯定推测；否定推测要用 can't have done。"}, {"id": "t13", "level": "L3", "q": "Neither the teacher nor the students ______ ready.", "options": ["were", "was", "is"], "answer": "were", "why": "Neither ... nor 并列作主语时谓语就近一致，靠近 students 用复数 were。"}, {"id": "t14", "level": "L2", "q": "The box is ______ heavy ______ carry.", "options": ["too ... to", "so ... that", "as ... as"], "answer": "too ... to", "why": "too + 形容词 + to do 本身含否定「太…而不能」，别再加 not。"}, {"id": "t15", "level": "L2", "q": "The flight was delayed ______ bad weather.", "options": ["due to", "due that", "because"], "answer": "due to", "why": "due to / because of 后接名词；because 后要接完整句子。"}]};
+(function(){
+  var es=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+  var sel=function(id){return document.getElementById(id);};
+  function load(k,d){return window.EnglishUpProfile?window.EnglishUpProfile.get(k,d):d;}
+  function save(k,v){if(window.EnglishUpProfile)window.EnglishUpProfile.set(k,v);}
+  var TIER='ipa48-level-v1', CNK='frames-cn-v1', READ='frames-read-v1', PRAC='frames-practice-v1',
+      WRONG='frames-wrong-v1', PROD='frames-produce-v1';
+  var tier=load(TIER,'kid'); if(tier!=='kid'&&tier!=='adult')tier='kid'; sel('tier').value=tier;
+  var showCn=!!load(CNK,false), read=new Set(load(READ,[])), prod=new Set(load(PROD,[])),
+      prac=load(PRAC,{right:0,wrong:0}), wrong=new Set(load(WRONG,[])), tab='cards',
+      qmode='match', curProduce=[], wrongOnly=false;
+  if(load('frames-scheme-v1','red')==='orange'){document.body.className='orange';sel('scheme').value='orange';}
+  function syncCn(){
+    document.body.classList.toggle('show-cn',showCn);
+    sel('cnbtn').className=showCn?'small on':'small';
+    sel('cnbtn').textContent=showCn?'🙈 隐藏中文':'🌐 显示中文';
+    save(CNK,showCn);
+  }
+  syncCn();
+  sel('gate').textContent=DATA.meta.gate_note;
+
+  var lvSel=sel('lv'), catSel=sel('cat');
+  DATA.levels.forEach(function(l){var o=document.createElement('option');o.value=l.id;o.textContent=l.id+' · '+l.name+'（'+'★'.repeat(l.stars)+'）';lvSel.appendChild(o);});
+  DATA.categories.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.name;catSel.appendChild(o);});
+
+  function filtered(){
+    var kw=sel('q').value.trim().toLowerCase(), lv=lvSel.value, ct=catSel.value;
+    return DATA.frames.filter(function(r){
+      if(tier==='kid'&&r.tier!=='kid')return false;
+      if(lv!=='all'&&r.level!==lv)return false;
+      if(ct!=='all'&&r.cat!==ct)return false;
+      if(!kw)return true;
+      return (r.frame_plain+' '+r.cn+' '+r.example_plain+' '+r.example_cn+' '+r.trap+' '+r.trap_tag+' '+r.why+' '+r.id).toLowerCase().indexOf(kw)>=0;
+    });
+  }
+  function segHtml(segs){
+    return segs.map(function(x){
+      var k={'frame':'f','slot':'s','instance':'g','trap':'p'}[x[1]]||'';
+      return '<span class="seg '+k+'">'+es(x[0])+'</span>';
+    }).join('');
+  }
+  function say(text){if(window.EnglishUpVoice)window.EnglishUpVoice.speak(text);}
+  function markRead(id){
+    if(!read.has(id)){read.add(id);save(READ,Array.from(read));}
+    if(window.EnglishUpProfile){
+      var f=DATA.frames.filter(function(x){return x.id===id;})[0];
+      window.EnglishUpProfile.touch('frames',id,f?f.frame_key:id,f?f.cn:'',null);
+    }
+    var el=sel('out').querySelector('[data-card="'+id+'"]'); if(el)el.classList.add('done');
+    stat();
+  }
+  function stat(){
+    var all=DATA.frames.filter(function(r){return tier==='adult'||r.tier==='kid';});
+    var d=all.filter(function(r){return read.has(r.id);}).length;
+    var p=all.filter(function(r){return prod.has(r.id);}).length;
+    sel('stat').innerHTML='本档 <b>'+all.length+'</b> 条 · 点读 <b>'+d+'</b> · 造句 <b>'+p+'</b> · 答对 <b>'+prac.right+'</b> / 错 <b>'+prac.wrong+'</b>';
+  }
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function sample(a,n,exclude){
+    var seen={}, pool=[];
+    shuffle(a).forEach(function(x){if(x!==exclude&&!seen[x]){seen[x]=1;pool.push(x);}});
+    return pool.slice(0,n);
+  }
+
+  function cardHtml(r){
+    var cat=DATA.categories.filter(function(c){return c.id===r.cat;})[0];
+    return '<article class="card'+(read.has(r.id)?' done':'')+'" data-card="'+r.id+'">'
+      +'<div class="cmeta"><span class="lv">'+r.level+'</span><span class="stars">'+'★'.repeat(DATA.levels.filter(function(l){return l.id===r.level;})[0].stars)+'</span>'
+      +'<span>'+(r.tier==='kid'?'👧':'🧑')+' '+es(cat.name)+'</span>'
+      +'<span class="badge '+(r.ex_src==='user'?'user':'auth')+'">'+(r.ex_src==='user'?'原句':'补例')+'</span>'
+      +'<span class="badge">'+r.id+'</span>'+(prod.has(r.id)?'<span class="badge" style="color:var(--ok)">✓ 造过句</span>':'')+'</div>'
+      +'<div class="frame">'+segHtml(r.frame)+'</div>'
+      +'<div class="cn">'+es(r.cn)+'</div>'
+      +'<div class="example"><span class="lbl">例句</span>'+segHtml(r.example)+'<div class="cn example-cn">'+es(r.example_cn)+'</div></div>'
+      +(r.trap?'<div class="trapline"><b>[!] '+es(r.trap_tag||'易错')+'</b> · '+es(r.trap)+'</div>':'')
+      +'<div class="why">分级依据：'+es(r.why)+'</div>'
+      +'<div class="acts"><button class="small" data-read="'+r.id+'" type="button">🔊 读骨架</button>'
+      +'<button class="small" data-ex="'+r.id+'" type="button">🔊 读例句</button>'
+      +'<button class="small" data-mark="'+r.id+'" type="button">'+(read.has(r.id)?'✓ 已点读':'○ 打卡')+'</button></div></article>';
+  }
+  function renderCards(){
+    var rows=filtered(), html='', shown=0;
+    DATA.categories.forEach(function(c){
+      var sub=rows.filter(function(r){return r.cat===c.id;}); if(!sub.length)return;
+      shown+=sub.length;
+      html+='<section class="catbox"><div class="chead"><h2>'+es(c.name)+'</h2><span class="cnt">'+sub.length+' 条</span></div>'
+        +'<p class="ctip">'+es(c.tip)+'</p>'+sub.map(cardHtml).join('')+'</section>';
+    });
+    sel('out').innerHTML=html||'<div class="panel empty">没有匹配的句式，换个分级或关键词试试</div>';
+    stat();
+  }
+
+  var MODES=[['match','看骨架选中文'],['cloze','骨架填空'],['trap','易错辨析'],['produce','抽 3 条造句']];
+  function renderQuiz(){
+    var rows=filtered(), pool=rows.length?rows:DATA.frames;
+    var h='<div class="qbox"><div class="qhead"><h2>✏️ 单元练习</h2><span class="stat">范围 '+pool.length+' 条 · 答对 <b>'+prac.right+'</b> / 答错 <b>'+prac.wrong+'</b></span></div>'
+      +'<div class="qmodes">'+MODES.map(function(m){return '<button class="'+(qmode===m[0]?'on':'')+'" data-mode="'+m[0]+'" type="button">'+m[1]+'</button>';}).join('')+'</div>'
+      +'<div id="qbody"></div>'
+      +'<div class="qfoot"><button id="nextq" type="button">🎲 下一题</button>'
+      +'<button id="wrongtoggle" type="button" class="'+(wrongOnly?'on':'')+'">📕 错题本 '+wrong.size+' 题'+(wrongOnly?'（只看错题）':'')+'</button>'
+      +'<button id="clearwrong" type="button" class="small">清空错题本</button></div></div>';
+    sel('out').innerHTML=h;
+    var body=sel('qbody');
+    if(qmode==='trap')drawTrap(body);
+    else if(qmode==='produce')drawProduce(body,pool);
+    else if(qmode==='cloze')drawCloze(body,pool);
+    else drawMatch(body,pool);
+    sel('nextq').onclick=function(){renderQuiz();};
+    sel('wrongtoggle').onclick=function(){wrongOnly=!wrongOnly;renderQuiz();};
+    sel('clearwrong').onclick=function(){wrong.clear();save(WRONG,[]);wrongOnly=false;renderQuiz();};
+    Array.prototype.forEach.call(sel('out').querySelectorAll('[data-mode]'),function(b){
+      b.onclick=function(){qmode=b.getAttribute('data-mode');wrongOnly=false;renderQuiz();};
+    });
+  }
+  function feedback(ok,text){
+    var fb=sel('fb'); fb.className='fb show '+(ok?'ok':'no'); fb.innerHTML=(ok?'✅ ':'❌ ')+es(text);
+    prac[ok?'right':'wrong']++; save(PRAC,prac); stat();
+  }
+  function drawMatch(body,pool){
+    var list=wrongOnly?pool.filter(function(r){return wrong.has('m:'+r.id);}):pool;
+    if(!list.length){body.innerHTML='<div class="empty">当前范围没有错题，切回全部练习吧</div>';return;}
+    var r=list[Math.floor(Math.random()*list.length)];
+    var opts=shuffle([r.cn].concat(sample(DATA.frames.map(function(x){return x.cn;}),3,r.cn)));
+    body.innerHTML='<div class="qtext">'+r.level+' · 这个骨架是什么意思？<br/><span class="frame">'+segHtml(r.frame)+'</span></div>'
+      +'<div class="opts">'+opts.map(function(o,i){return '<button type="button" data-opt="'+i+'">'+es(o)+'</button>';}).join('')+'</div>'
+      +'<div id="fb" class="fb"></div><div class="qfoot"><button class="small" data-say="'+es(r.read)+'" type="button">🔊 听示范</button></div>';
+    Array.prototype.forEach.call(body.querySelectorAll('[data-opt]'),function(b){
+      b.onclick=function(){
+        var ok=b.textContent===r.cn;
+        if(ok)b.className='ok'; else {b.className='no';wrong.add('m:'+r.id);save(WRONG,Array.from(wrong));}
+        feedback(ok,ok?'答对了！'+r.example_plain+' — '+r.example_cn:'正确答案：'+r.cn+'。'+r.example_plain+' — '+r.example_cn);
+      };
+    });
+    body.querySelector('[data-say]').onclick=function(){say(r.read);markRead(r.id);};
+  }
+  function drawCloze(body,pool){
+    var list=wrongOnly?pool.filter(function(r){return wrong.has('c:'+r.id);}):pool;
+    if(!list.length){body.innerHTML='<div class="empty">当前范围没有错题，切回全部练习吧</div>';return;}
+    var r=list[Math.floor(Math.random()*list.length)];
+    var blanked=r.example.map(function(x){return x[1]==='frame'?['______','frame']:x;});
+    var opts=shuffle([r.frame_key].concat(sample(DATA.frames.map(function(x){return x.frame_key;}),3,r.frame_key)));
+    body.innerHTML='<div class="qtext">'+r.level+' · '+es(r.cn)+'<br/><span class="example">'+segHtml(blanked)+'</span></div>'
+      +'<div class="opts">'+opts.map(function(o){return '<button type="button">'+es(o)+'</button>';}).join('')+'</div>'
+      +'<div id="fb" class="fb"></div><div class="qfoot"><button class="small" data-say="'+es(r.example_plain)+'" type="button">🔊 听整句</button></div>';
+    Array.prototype.forEach.call(body.querySelectorAll('.opts button'),function(b){
+      b.onclick=function(){
+        var ok=b.textContent===r.frame_key;
+        if(ok)b.className='ok'; else {b.className='no';wrong.add('c:'+r.id);save(WRONG,Array.from(wrong));}
+        feedback(ok,ok?'正确！骨架「'+r.frame_key+'」→ '+r.example_plain:'正确答案：'+r.frame_key+'。完整句：'+r.example_plain);
+      };
+    });
+    body.querySelector('[data-say]').onclick=function(){say(r.example_plain);markRead(r.id);};
+  }
+  function drawTrap(body){
+    var list=DATA.traps.filter(function(t){return tier==='adult'||t.level==='L1'||t.level==='L2';});
+    if(wrongOnly){var w=Array.from(wrong).filter(function(k){return k.indexOf('t:')===0;}).map(function(k){return k.slice(2);});
+      list=list.filter(function(t){return w.indexOf(t.id)>=0;});}
+    if(!list.length){body.innerHTML='<div class="empty">当前范围没有错题，切回全部练习吧</div>';return;}
+    var t=list[Math.floor(Math.random()*list.length)];
+    body.innerHTML='<div class="qtext">'+t.level+' · 选出最地道、语法正确的一项<br/>'+es(t.q).replace('______','<span class="blank">____</span>')+'</div>'
+      +'<div class="opts">'+t.options.map(function(o){return '<button type="button">'+es(o)+'</button>';}).join('')+'</div><div id="fb" class="fb"></div>';
+    Array.prototype.forEach.call(body.querySelectorAll('.opts button'),function(b){
+      b.onclick=function(){
+        var ok=b.textContent===t.answer;
+        if(ok)b.className='ok'; else {b.className='no';wrong.add('t:'+t.id);save(WRONG,Array.from(wrong));}
+        feedback(ok,t.why);
+      };
+    });
+  }
+  function drawProduce(body,pool){
+    if(!curProduce.length||curProduce[0].poolLen!==pool.length){curProduce=pickProduce(pool);}
+    body.innerHTML='<p class="ctip">每天挑 3–5 个，每个句式结合自己当天的生活或工作<b>各造 2 个新句子并大声读出来</b>。点「✓ 我造了 2 句」记录打卡。</p>'
+      +curProduce.items.map(function(r){
+        return '<div class="card"><div class="cmeta"><span class="lv">'+r.level+'</span><span>'+r.id+'</span>'
+          +(prod.has(r.id)?'<span class="badge" style="color:var(--ok)">✓ 已造过句</span>':'')+'</div>'
+          +'<div class="frame">'+segHtml(r.frame)+'</div><div class="cn">'+es(r.cn)+'</div>'
+          +'<div class="acts"><button class="small" data-say="'+es(r.read)+'" type="button">🔊 听示范</button>'
+          +'<button class="small" data-prod="'+r.id+'" type="button">'+(prod.has(r.id)?'✓ 已打卡':'○ 我造了 2 句')+'</button></div></div>';
+      }).join('')
+      +'<div id="fb" class="fb"></div><div class="qfoot"><button id="reroll" type="button">🎲 换 3 条</button></div>';
+    Array.prototype.forEach.call(body.querySelectorAll('[data-say]'),function(b){b.onclick=function(){say(b.getAttribute('data-say'));};});
+    Array.prototype.forEach.call(body.querySelectorAll('[data-prod]'),function(b){
+      b.onclick=function(){
+        var id=b.getAttribute('data-prod');
+        if(!prod.has(id)){prod.add(id);save(PROD,Array.from(prod));}
+        var r=curProduce.items.filter(function(x){return x.id===id;})[0];
+        say(r.read); markRead(id);
+        b.textContent='✓ 已打卡'; b.className='small on';
+        feedback(true,'已打卡！再大声读出自己造的 2 个句子，例如：'+r.example_plain);
+      };
+    });
+    sel('reroll').onclick=function(){curProduce=pickProduce(pool);renderQuiz();};
+  }
+  function pickProduce(pool){
+    var items=shuffle(pool).slice(0,Math.min(3,pool.length));
+    return {poolLen:pool.length,items:items};
+  }
+
+  function renderRoad(){
+    var h='<div class="route"><h2>🗺️ L1→L5 由易到难路线</h2><table><thead><tr><th>阶梯</th><th>主题</th><th>适用</th><th>条数</th><th>用法</th></tr></thead><tbody>';
+    DATA.levels.forEach(function(l){
+      var sub=DATA.frames.filter(function(r){return r.level===l.id;});
+      var kc=sub.filter(function(r){return r.tier==='kid';}).length;
+      h+='<tr><td><b>'+l.id+'</b> '+'★'.repeat(l.stars)+'</td><td>'+es(l.name)+'（'+es(l.en)+'）</td><td>'+es(l.stage)+'</td><td>'+sub.length+'（👧'+kc+'）</td><td>'+es(l.tip)+'</td></tr>';
+    });
+    h+='</tbody></table></div><div class="route"><h2>📌 怎么练最有效</h2>';
+    DATA.meta.how_to_practice.forEach(function(s,i){h+='<div class="rule"><b>'+(i+1)+'.</b> '+es(s)+'</div>';});
+    h+='<div class="rule"><b>四步闭环：</b>看骨架选中文 → 骨架填空 → 易错辨析（15 题）→ 抽 3 条造句打卡。答错自动进错题本，点读 / 打卡 / 中文开关都保存在浏览器本地。</div>';
+    h+='<div class="rule"><b>与课程排期的关系：</b>'+es(DATA.meta.gate_note)+'</div></div>';
+    sel('out').innerHTML=h;
+  }
+
+  function render(){
+    if(tab==='quiz')renderQuiz();
+    else if(tab==='road')renderRoad();
+    else renderCards();
+  }
+  function setTab(t){
+    tab=t;
+    ['cards','quiz','road'].forEach(function(k){sel('tab-'+k).className=k===t?'on':'';});
+    render();
+  }
+  ['cards','quiz','road'].forEach(function(k){sel('tab-'+k).onclick=function(){setTab(k);};});
+  sel('tier').addEventListener('change',function(){tier=sel('tier').value;save(TIER,tier);curProduce=[];render();});
+  lvSel.addEventListener('change',function(){curProduce=[];render();});
+  catSel.addEventListener('change',function(){curProduce=[];render();});
+  sel('q').addEventListener('input',function(){curProduce=[];render();});
+  sel('scheme').addEventListener('change',function(){
+    var orange=sel('scheme').value==='orange';
+    document.body.className=orange?'orange':'';save('frames-scheme-v1',orange?'orange':'red');
+  });
+  sel('cnbtn').addEventListener('click',function(){showCn=!showCn;syncCn();});
+  sel('mask').addEventListener('click',function(){
+    var m=!document.body.classList.contains('mask');document.body.classList.toggle('mask',m);
+    sel('mask').className=m?'small on':'small';
+    sel('mask').textContent=m?'👁 显示骨架答案':'🙈 遮住骨架自测';
+  });
+  sel('out').addEventListener('click',function(e){
+    var rd=e.target.closest('[data-read]'); if(rd){var r=DATA.frames.filter(function(x){return x.id===rd.getAttribute('data-read');})[0];say(r.read);markRead(r.id);return;}
+    var ex=e.target.closest('[data-ex]'); if(ex){var r2=DATA.frames.filter(function(x){return x.id===ex.getAttribute('data-ex');})[0];say(r2.example_plain);markRead(r2.id);return;}
+    var mk=e.target.closest('[data-mark]'); if(mk){markRead(mk.getAttribute('data-mark'));return;}
+  });
+  window.EnglishUpVoice.mount(sel('voice'),{sample:'There is a book on the desk. Would you like to play with me?'});
+  stat();
+  render();
+})();
+</script>
+</body>
+</html>

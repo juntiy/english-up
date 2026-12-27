@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>48 音标 × 自然拼读规律 · 对照点读</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#4338ca;--v:#0f766e;--c:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+h1{margin:0 0 6px;font-size:24px}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select,input{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;font-family:inherit;background:#fff;color:var(--ink)}
+label{font-size:12.5px;color:var(--muted);font-weight:700}
+.stat{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.hint{color:var(--muted);font-size:12.5px;margin-top:10px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ipa{font-size:22px;font-weight:700;color:var(--accent)}
+.badge{font-size:11px;padding:2px 7px;border-radius:99px;background:#f1f5f9;color:var(--muted);font-weight:700}
+.badge.v{background:#ccfbf1;color:var(--v)}
+.badge.c{background:#dbeafe;color:var(--c)}
+.say{border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.say.word{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.say.phone{margin-left:auto}
+.line{font-size:12.5px;margin-top:5px;color:var(--ink)}
+.line b{color:var(--muted)}
+.tip{font-size:12px;color:var(--muted);margin-top:6px}
+h2{margin:26px 0 10px;font-size:18px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:12.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.ok{color:#047857;font-weight:700}.later{color:#b45309;font-weight:700}.exc{color:#be123c;font-weight:700}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:10px;padding:8px 15px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.view{display:none}.view.on{display:block}
+.practice{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.practice h2{margin:0 0 12px;font-size:18px}
+.score{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.score b{color:var(--ink)}
+.qbox{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center;margin:14px 0}
+.qbig{font-size:46px;font-weight:800;color:var(--accent);line-height:1.3;letter-spacing:1px}
+.qword{font-size:34px;font-weight:800;color:var(--ink)}
+.qtip{font-size:13px;color:var(--muted);margin-top:8px}
+.playbig{border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 8px;font-size:20px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit}
+.opt:hover{border-color:var(--accent)}
+.opt.right{background:#d1fae5;border-color:#10b981;color:#065f46}
+.opt.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.fb{min-height:26px;font-size:13.5px;font-weight:700;margin-top:10px}
+.fb.ok{color:#047857}.fb.no{color:#be123c}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.dot{width:24px;height:24px;border-radius:6px;border:1px solid var(--line);background:#f1f5f9;color:var(--muted);font-size:10px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dot.done{background:#d1fae5;border-color:#6ee7b7;color:#065f46;font-weight:700}
+.dot.cur{outline:2px solid var(--accent)}
+.lvlrow{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.lvlhint{font-size:12px;color:var(--muted);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.chip:hover{background:#d1fae5}
+.chip.done{border-color:#6ee7b7;background:#d1fae5}
+.chip.done::after{content:' ✓'}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
+.col{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px}
+.colhd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.colhd .ipa{font-size:19px}
+.colhd .say{margin-left:auto}
+.secttl{font-size:14px;font-weight:800;color:var(--ink);margin:0 0 6px}
+.btn2{border:1px solid var(--line);background:#f8fafc;color:var(--ink);border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;margin:4px 4px 0 0}
+.btn2:hover{border-color:var(--accent)}
+.reveal{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-top:10px;text-align:left}
+.phrase{font-size:30px;font-weight:800;color:var(--ink);letter-spacing:.5px}
+footer{margin-top:30px;color:var(--muted);font-size:12px;line-height:1.8}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔤 48 个国际音标 × 自然拼读规律 · 对照点读</h1>
+  <p class="sub">48 音标（20 元音 + 28 辅音）<b>100% 全覆盖纯音独立发音</b>，另有 <code>/juː/ /ks/ /kw/</code> 三个拼读组合；可先做听音练习，再查点读与拼读规律对照。</p>
+  <div class="tabs">
+    <button class="tab on" data-view="practice">🎯 音标练习</button>
+    <button class="tab" data-view="browse">🔤 48 音标点读</button>
+    <button class="tab" data-view="rules">📋 拼读规律对照</button>
+  </div>
+
+  <div id="practice" class="view on">
+    <div class="practice">
+      <div class="row">
+        <label for="pmode">练习模式</label>
+        <select id="pmode"><option value="identify">听音辨标（4 选 1）</option><option value="minimal">最小对立辨音（2 选 1）</option><option value="contrast">易混对专项对比（10 组）</option><option value="phonics">自然拼读词跟读打卡</option><option value="follow">看标跟读打卡（48 格）</option><option value="selftest">专项自测（3 大题 / 9 小题）</option></select>
+        <label for="prange">范围</label>
+        <select id="prange"><option value="all">全部 48</option><option value="vowel">20 元音</option><option value="consonant">28 辅音</option><option value="wrong">错音本</option></select>
+        <button id="pnext" class="tab" type="button">↻ 换一题</button>
+        <button id="pclear" class="tab" type="button">清除错音本</button>
+        <span class="stat" id="pstat"></span>
+      </div>
+      <div class="row lvlrow">
+        <label for="plevel">分级</label>
+        <select id="plevel"><option value="kid">👧 儿童级（少量高频词）</option><option value="adult">🧑 成人级（核心词扩展）</option></select>
+        <span class="lvlhint" id="plevelHint"></span>
+      </div>
+      <div id="pbody"></div>
+      <div class="score" id="pscore"></div>
+    </div>
+  </div>
+
+  <div id="browse" class="view">
+  <div class="panel">
+    <div class="row">
+      <label for="kind">范围</label>
+      <select id="kind"><option value="all">全部 48</option><option value="vowel">20 元音</option><option value="consonant">28 辅音</option></select>
+      <label for="cat">分类</label>
+      <select id="cat"><option value="all">全部分类</option></select>
+      <input id="q" type="search" placeholder="搜索音标 / 例词 / 字素 / 要领"/>
+      <span class="stat" id="stat"></span>
+    </div>
+    <div class="hint">💡 <b>🔉 纯音</b>＝音标独立发音（Web Audio 合成，无 /ə/ 尾音、离线可用）；<b>🔊 例词</b>＝女声 0.70× 慢速朗读。<code>/tr/ /dr/ /ts/ /dz/</code> 按国内 48 音标口径收录，实为连缀，读时一口气不插音。</div>
+  </div>
+  <div class="grid" id="grid"></div>
+  </div>
+
+  <div id="rules" class="view">
+  <h2>📋 五大拼读板块 · 覆盖对照（50 条）</h2>
+  <div class="panel" style="padding:10px 14px">
+    <div class="row">
+      <label for="st">状态</label>
+      <select id="st"><option value="all">全部</option><option value="in_gpc">✅ 已在 14 周 GPC</option><option value="later">⏭️ 后续阶段</option><option value="exception">⚠️ 多读例外</option></select>
+      <span class="stat" id="stStat"></span>
+    </div>
+  </div>
+  <div id="tables"></div>
+  </div>
+  <footer>
+    真相源 <code>data/ipa48-phonics-map.json</code> + <code>data/gpc-scope.json</code> + <code>data/english-up-phoneme.js</code>；生成脚本 <code>data/build_ipa48.py</code>；完整文字版见 <code>14-48音标与自然拼读规律对照.md</code>。<br/>
+    ⚠️ 资料是「目标地图」，进度表是「14 周执行顺序」：标 ⏭️ 的规律刻意后置，不提前塞进 W1–W5，以免破坏可解码性门禁。合成音非真人，双元音与 r 色彩元音请以家长口型为准。
+  </footer>
+</div>
+<script>/*!
+ * english-up · 多档案隔离 + 记忆曲线复习调度（唯一真相源）
+ * ------------------------------------------------------------------
+ * 全局对象：window.EnglishUpProfile
+ *   - 一个浏览器里可建多个使用者档案（👧 孩子 A / 👧 孩子 B / 🧑 成人）
+ *   - 每个档案的打卡、错音本、错题本、发音设置、复习计划完全独立，互不覆盖
+ *   - 第一次启用时，把旧版全局 localStorage 记录自动迁移到「默认档案」（不删旧键）
+ *   - 记忆曲线：首次学完次日复习，之后 1 → 2 → 4 → 7 → 15 → 30 → 60 天递进；
+ *     答错回退两级并次日重来（艾宾浩斯间隔 + SM-2 简化）
+ *
+ * 用法：
+ *   EnglishUpProfile.get(k, d) / set(k, v)         替代 localStorage.getItem/setItem
+ *   EnglishUpProfile.touch(unit, id, label, cn, ok) 登记一次学习/复习结果
+ *   EnglishUpProfile.dueList() / stats()            取今日到期与统计
+ *   EnglishUpProfile.mountBar()                     六页通用顶部档案条（自动调用）
+ */
+(function (w) {
+  'use strict';
+  if (!w) return;
+
+  var INDEX_KEY = 'english-up-profiles-v1';
+  var REVIEW_KEY = 'review-v1';
+  var STEPS = [1, 2, 4, 7, 15, 30, 60];
+  var UNITS = {
+    topic:      { name: '主题词',   page: 'topic-spreads-demo.html' },
+    phonics:    { name: '拼读词卡', page: 'phonics-reader.html' },
+    frames:     { name: '高频句式', page: 'sentence-frames.html' },
+    ipa:        { name: '48 音标',  page: 'ipa48-demo.html' },
+    mnemonics:  { name: '字母助记', page: 'mnemonics-demo.html' },
+    articulation:{ name: '发音技巧', page: 'articulation-demo.html' }
+  };
+  // 旧版全局键：迁移到默认档案后仍保留原键，方便回滚
+  var LEGACY = [
+    'english-up-voice-v1', 'topic-cn-v1', 'topic-read-v1',
+    'phonics-cn-v1', 'phonics-read-v1', 'phonics-scheme-v1', 'ipa48-level-v1',
+    'frames-cn-v1', 'frames-read-v1', 'frames-practice-v1', 'frames-produce-v1',
+    'frames-scheme-v1', 'frames-wrong-v1',
+    'ipa48-wrong-v1', 'ipa48-done-v1', 'ipa48-words-v1', 'ipa48-selftest-v1',
+    'articulation-level-v1'
+  ];
+  var STORE_SYNC = [
+    { k: 'topic-read-v1', unit: 'topic' },
+    { k: 'phonics-read-v1', unit: 'phonics' },
+    { k: 'frames-read-v1', unit: 'frames' },
+    { k: 'ipa48-done-v1', unit: 'ipa' },
+    { k: 'ipa48-words-v1', unit: 'ipa' }
+  ];
+
+  function ls() { try { return w.localStorage; } catch (e) { return null; } }
+  function readRaw(k) { var s = ls(); return s ? s.getItem(k) : null; }
+  function writeRaw(k, v) { var s = ls(); if (s) { try { s.setItem(k, v); } catch (e) {} } }
+  function parse(s, d) { try { return s ? JSON.parse(s) : d; } catch (e) { return d; } }
+  function uid() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function readIndex() {
+    var x = parse(readRaw(INDEX_KEY), null);
+    if (!x || !Array.isArray(x.list) || !x.list.length) {
+      x = { list: [{ id: 'default', name: '默认档案', tier: 'kid', created: today() }], current: 'default', migrated: false };
+      writeRaw(INDEX_KEY, JSON.stringify(x));
+    }
+    return x;
+  }
+  function writeIndex(x) { writeRaw(INDEX_KEY, JSON.stringify(x)); }
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function addDays(base, n) {
+    var p = String(base || today()).split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    d.setDate(d.getDate() + n);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function diffDays(a, b) {
+    var pa = String(a).split('-'), pb = String(b).split('-');
+    var da = new Date(Number(pa[0]), Number(pa[1]) - 1, Number(pa[2]));
+    var db = new Date(Number(pb[0]), Number(pb[1]) - 1, Number(pb[2]));
+    return Math.round((db - da) / 86400000);
+  }
+
+  function migrate() {
+    var idx = readIndex();
+    if (idx.migrated) return;
+    for (var i = 0; i < LEGACY.length; i++) {
+      var k = LEGACY[i], old = readRaw(k);
+      if (old === null) continue;
+      var scoped = 'eu:p:default:' + k;
+      if (readRaw(scoped) === null) writeRaw(scoped, old);
+    }
+    idx.migrated = true;
+    writeIndex(idx);
+    syncStores('default');
+  }
+
+  function key(k) { return 'eu:p:' + readIndex().current + ':' + k; }
+  function get(k, d) { return parse(readRaw(key(k)), d); }
+  function set(k, v) {
+    writeRaw(key(k), JSON.stringify(v));
+    if (k === REVIEW_KEY && w.EnglishUpReview && w.EnglishUpReview.refresh) w.EnglishUpReview.refresh();
+  }
+  function current() { return readIndex().current; }
+  function list() { return readIndex().list.slice(); }
+  function currentProfile() {
+    var idx = readIndex();
+    for (var i = 0; i < idx.list.length; i++) if (idx.list[i].id === idx.current) return idx.list[i];
+    return idx.list[0];
+  }
+  function create(name, tier) {
+    var idx = readIndex();
+    var p = { id: uid(), name: String(name || '新档案').trim().slice(0, 20) || '新档案',
+              tier: tier === 'adult' ? 'adult' : 'kid', created: today() };
+    idx.list.push(p);
+    idx.current = p.id;
+    writeIndex(idx);
+    return p;
+  }
+  function switchTo(id) {
+    var idx = readIndex();
+    for (var i = 0; i < idx.list.length; i++) if (idx.list[i].id === id) {
+      idx.current = id; writeIndex(idx); return true;
+    }
+    return false;
+  }
+  function rename(id, name) {
+    var idx = readIndex(), n = String(name || '').trim().slice(0, 20);
+    if (!n) return false;
+    for (var i = 0; i < idx.list.length; i++) if (idx.list[i].id === id) { idx.list[i].name = n; writeIndex(idx); return true; }
+    return false;
+  }
+  function remove(id) {
+    var idx = readIndex();
+    if (idx.list.length <= 1 || id === 'default') return false;
+    idx.list = idx.list.filter(function (p) { return p.id !== id; });
+    if (idx.current === id) idx.current = idx.list[0].id;
+    writeIndex(idx);
+    // 删除该档案的全部隔离键
+    var prefix = 'eu:p:' + id + ':', s = ls();
+    if (s) {
+      var del = [];
+      for (var i = 0; i < s.length; i++) { var k = s.key(i); if (k && k.indexOf(prefix) === 0) del.push(k); }
+      for (var j = 0; j < del.length; j++) s.removeItem(del[j]);
+    }
+    return true;
+  }
+
+  function readReview(pid) {
+    var raw = readRaw('eu:p:' + (pid || current()) + ':' + REVIEW_KEY);
+    return parse(raw, {});
+  }
+  function writeReview(obj, pid) {
+    writeRaw('eu:p:' + (pid || current()) + ':' + REVIEW_KEY, JSON.stringify(obj));
+  }
+  function rid(unit, id) { return unit + '::' + String(id); }
+
+  /** ok=null 首次学习；ok=true 答对；ok=false 答错 */
+  function touch(unit, id, label, cn, ok) {
+    if (!UNITS[unit] || id == null || id === '') return null;
+    var all = readReview(), rk = rid(unit, id), t = today();
+    var r = all[rk] || { unit: unit, id: String(id), label: String(label || id), cn: String(cn || ''),
+                         step: -1, due: t, last: '', reps: 0, lapses: 0 };
+    // 同一天重复点读不推迟复习到期日（防止反复点读把曲线一直往后推）
+    if (ok === null && r.last === t) return r;
+    if (label) r.label = String(label);
+    if (cn) r.cn = String(cn);
+    r.last = t;
+    r.reps = (r.reps || 0) + 1;
+    if (ok === true) {
+      r.step = Math.min((r.step < 0 ? 0 : r.step) + 1, STEPS.length - 1);
+      r.due = addDays(t, STEPS[r.step]);
+    } else if (ok === false) {
+      r.step = Math.max((r.step < 0 ? 0 : r.step) - 2, 0);
+      r.lapses = (r.lapses || 0) + 1;
+      r.due = addDays(t, 1);
+    } else {
+      r.step = 0;
+      r.due = addDays(t, STEPS[0]);
+    }
+    all[rk] = r;
+    writeReview(all);
+    return r;
+  }
+  function grade(unit, id, ok) {
+    var all = readReview(), rk = rid(unit, id);
+    if (!all[rk]) return touch(unit, id, id, '', ok);
+    return touch(unit, all[rk].id, all[rk].label, all[rk].cn, ok);
+  }
+  function dueList(opts) {
+    opts = opts || {};
+    var t = today(), all = readReview(opts.pid), out = [];
+    for (var k in all) if (Object.prototype.hasOwnProperty.call(all, k)) {
+      var r = all[k];
+      if (r.due && r.due <= t) {
+        if (opts.unit && r.unit !== opts.unit) continue;
+        out.push(r);
+      }
+    }
+    out.sort(function (a, b) { return a.due === b.due ? a.unit.localeCompare(b.unit) : a.due.localeCompare(b.due); });
+    return out;
+  }
+  function stats() {
+    var t = today(), all = readReview(), s = { total: 0, due: 0, overdue: 0, learnedToday: 0, byUnit: {} };
+    for (var k in all) if (Object.prototype.hasOwnProperty.call(all, k)) {
+      var r = all[k];
+      s.total++;
+      s.byUnit[r.unit] = (s.byUnit[r.unit] || 0) + 1;
+      if (r.due <= t) { s.due++; if (r.due < t) s.overdue++; }
+      if (r.last === t) s.learnedToday++;
+    }
+    return s;
+  }
+  /** 把旧打卡集合同步进复习表：只补新条目，不覆盖已有的间隔与到期日 */
+  function syncStores(pid) {
+    var all = readReview(pid), t = today(), added = 0;
+    for (var i = 0; i < STORE_SYNC.length; i++) {
+      var spec = STORE_SYNC[i];
+      var arr = parse(readRaw('eu:p:' + (pid || current()) + ':' + spec.k), []);
+      if (!Array.isArray(arr)) continue;
+      for (var j = 0; j < arr.length; j++) {
+        var id = arr[j], rk = rid(spec.unit, id);
+        if (!all[rk]) {
+          all[rk] = { unit: spec.unit, id: String(id), label: String(id), cn: '',
+                      step: 0, due: t, last: '', reps: 1, lapses: 0 };
+          added++;
+        }
+      }
+    }
+    if (added) writeReview(all, pid);
+    return added;
+  }
+
+  function exportData() {
+    var idx = readIndex(), out = { app: 'english-up', version: 1, exportedAt: today(), profiles: {} };
+    for (var i = 0; i < idx.list.length; i++) {
+      var pid = idx.list[i].id, prefix = 'eu:p:' + pid + ':', bag = {}, s = ls();
+      if (s) for (var j = 0; j < s.length; j++) {
+        var k = s.key(j);
+        if (k && k.indexOf(prefix) === 0) bag[k.slice(prefix.length)] = parse(s.getItem(k), null);
+      }
+      out.profiles[pid] = { profile: idx.list[i], data: bag };
+    }
+    return JSON.stringify(out);
+  }
+  function importData(text) {
+    var obj = parse(text, null);
+    if (!obj || !obj.profiles) return 0;
+    var idx = readIndex(), n = 0;
+    for (var pid in obj.profiles) if (Object.prototype.hasOwnProperty.call(obj.profiles, pid)) {
+      var p = obj.profiles[pid], exists = idx.list.some(function (x) { return x.id === pid; });
+      if (!exists && p.profile && p.profile.name) { idx.list.push(p.profile); n++; }
+      var bag = p.data || {};
+      for (var k in bag) if (Object.prototype.hasOwnProperty.call(bag, k)) {
+        var target = 'eu:p:' + pid + ':' + k;
+        if (readRaw(target) === null) writeRaw(target, JSON.stringify(bag[k]));
+      }
+    }
+    writeIndex(idx);
+    return n;
+  }
+
+  // ---------- 六页通用的顶部档案条 ----------
+  var barMounted = false;
+  function mountBar() {
+    if (barMounted || !w.document) return;
+    barMounted = true;
+    var d = w.document;
+    function inject() {
+      if (!d.body || d.getElementById('eu-profile-bar')) return;
+      var s = stats(), p = currentProfile();
+      var bar = d.createElement('div');
+      bar.id = 'eu-profile-bar';
+      bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#0f172a;color:#f8fafc;'
+        + 'font:13px/1.4 system-ui,-apple-system,"Microsoft YaHei",sans-serif;display:flex;align-items:center;'
+        + 'gap:10px;padding:7px 14px;box-shadow:0 2px 8px rgba(15,23,42,.18);flex-wrap:wrap';
+      var opts = list().map(function (x) {
+        return '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>'
+          + (x.tier === 'adult' ? '🧑 ' : '👧 ') + esc(x.name) + '</option>';
+      }).join('');
+      bar.innerHTML = '<span style="opacity:.75">👤 使用者</span>'
+        + '<select id="eu-p-sel" style="border:1px solid #475569;background:#1e293b;color:#f8fafc;'
+        + 'border-radius:6px;padding:3px 8px;font-size:13px">' + opts + '</select>'
+        + '<button id="eu-p-add" type="button" style="border:1px solid #475569;background:#1e293b;color:#f8fafc;'
+        + 'border-radius:6px;padding:3px 9px;cursor:pointer">＋ 新建档案</button>'
+        + '<span style="flex:1"></span>'
+        + '<button id="eu-p-due" type="button" style="border:0;border-radius:999px;padding:4px 12px;cursor:pointer;'
+        + 'background:' + (s.due ? '#f59e0b' : '#334155') + ';color:' + (s.due ? '#1c1917' : '#e2e8f0')
+        + ';font-weight:700">🔔 今日待复习 ' + s.due + ' 项</button>'
+        + '<a href="review-hub.html" style="color:#93c5fd;text-decoration:none;font-weight:600">📅 复习中心 →</a>'
+        + ' <a href="/english-up/kids/labs" style="color:#cbd5e1;text-decoration:none;font-weight:600">← 工具箱</a>';
+      d.body.insertBefore(bar, d.body.firstChild);
+      if (parseInt(d.body.style.paddingTop || '0', 10) < 44) d.body.style.paddingTop = '46px';
+      var sel = d.getElementById('eu-p-sel');
+      sel.addEventListener('change', function () {
+        if (switchTo(sel.value)) w.location.reload();
+      });
+      d.getElementById('eu-p-add').addEventListener('click', function () {
+        var name = w.prompt('新使用者的名字（例如：妹妹 / 爸爸）：', '');
+        if (!name) return;
+        var tier = w.confirm('这是成人档案吗？\n确定 = 🧑 成人（默认全量）\n取消 = 👧 儿童（默认分级）') ? 'adult' : 'kid';
+        var p2 = create(name, tier);
+        if (p2) w.location.reload();
+      });
+      d.getElementById('eu-p-due').addEventListener('click', function () { w.location.href = 'review-hub.html'; });
+    }
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', inject);
+    else inject();
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  migrate();
+  syncStores();
+  if (!w.EnglishUpProfileNoBar) mountBar();
+
+  w.EnglishUpProfile = {
+    STEPS: STEPS, UNITS: UNITS, today: today, addDays: addDays, diffDays: diffDays,
+    key: key, get: get, set: set, list: list, current: current, currentProfile: currentProfile,
+    create: create, switchTo: switchTo, rename: rename, remove: remove,
+    touch: touch, grade: grade, dueList: dueList, stats: stats, syncStores: syncStores,
+    exportData: exportData, importData: importData, mountBar: mountBar
+  };
+})(window);
+
+/*!
+ * english-up · 少儿点读发音设置（唯一真相源）
+ * ------------------------------------------------------------------
+ * 用法：
+ *   1) 离线 demo：由 build_mnemonics.py / build_topic_spreads.py 内联进单文件 HTML
+ *   2) 网站：作为 /english-up/english-up-voice.js 由 VitePress head 引入
+ *   全局对象：window.EnglishUpVoice
+ *
+ * 设计要点：
+ *   - 只列 lang 以 en 开头的语音；按名字推断性别，默认「女声」
+ *   - 默认语速 0.70（比原来的 0.80 慢一档），音高 1.00 不变声
+ *   - 默认优先离线语音（file:// 打开也能读），可一键切「自然语音（需联网）」
+ *   - 设置存 localStorage，同一个浏览器里 demo / 网站各自记住自己的选择
+ *   - getVoices() 在 Chrome/Edge 异步填充，监听 voiceschanged 自动重选
+ */
+(function (w) {
+  'use strict';
+  if (!w) return;
+
+  var KEY = 'english-up-voice-v1'; // 无多档案模块时的回落键（站点 / 旧版兼容）
+  function storageKey() {
+    return (w.EnglishUpProfile && w.EnglishUpProfile.key)
+      ? w.EnglishUpProfile.key(KEY) : KEY;
+  }
+  var DEFAULTS = {
+    gender: 'female',   // female | male | all
+    voiceURI: '',       // 空 = 按偏好自动选
+    rate: 0.70,
+    pitch: 1.00,
+    preferLocal: true   // true=离线优先, false=自然语音优先
+  };
+
+  // 常见系统语音的性别线索（名称小写子串）。未知的一律标「未标注」，不猜测。
+  var FEMALE = ('zira|aria|jenny|ana|samantha|karen|victoria|serena|moira|tessa|fiona|susan|'
+    + 'allison|ava|zoe|salli|joanna|kimberly|kendra|ivy|emma|hazel|libby|sonya|michelle|'
+    + 'catherine|nora|clara|grace|lily|sophia|eva|female|google us english|女声').split('|');
+  var MALE = ('david|mark|guy|alex|daniel|george|ryan|oliver|thomas|james|william|benjamin|'
+    + 'richard|christopher|eric|paul|michael|google uk english male|male|男声').split('|');
+
+  var state = read();
+  var panels = [];
+  var readyCbs = [];
+  var lastText = '';
+  var ready = false;
+
+  function read() {
+    try {
+      return Object.assign({}, DEFAULTS, JSON.parse(w.localStorage.getItem(storageKey()) || '{}'));
+    } catch (e) { return Object.assign({}, DEFAULTS); }
+  }
+  function save() { try { w.localStorage.setItem(storageKey(), JSON.stringify(state)); } catch (e) {} }
+  function clamp(x, a, b) { return Math.min(b, Math.max(a, x)); }
+  function hasTTS() { return !!(w.speechSynthesis && w.SpeechSynthesisUtterance); }
+
+  function genderOf(name) {
+    var n = (name || '').toLowerCase();
+    if (/female|woman|girl|女声/.test(n)) return 'female';
+    if (/\bmale\b|\bman\b|\bboy\b|男声/.test(n)) return 'male';
+    for (var i = 0; i < FEMALE.length; i++) if (n.indexOf(FEMALE[i]) >= 0) return 'female';
+    for (var j = 0; j < MALE.length; j++) if (n.indexOf(MALE[j]) >= 0) return 'male';
+    return 'unknown';
+  }
+  function accentOf(lang) {
+    var s = (lang || '').toLowerCase();
+    if (s.indexOf('en-us') === 0) return '美式';
+    if (s.indexOf('en-gb') === 0) return '英式';
+    if (s.indexOf('en-au') === 0) return '澳式';
+    if (s.indexOf('en-ca') === 0) return '加式';
+    return s.indexOf('en') === 0 ? '英语' : '其他';
+  }
+  function genderLabel(g) { return { female: '女声', male: '男声', unknown: '未标注' }[g] || g; }
+
+  function voices() {
+    if (!hasTTS()) return [];
+    var all = [];
+    try { all = w.speechSynthesis.getVoices() || []; } catch (e) { return []; }
+    return all.filter(function (v) { return /^en([-_]|$)/i.test(v.lang || ''); })
+      .map(function (v) {
+        var name = v.name || '';
+        return {
+          voice: v,
+          voiceURI: v.voiceURI || name,
+          name: name,
+          lang: v.lang || 'en-US',
+          gender: genderOf(name),
+          accent: accentOf(v.lang),
+          natural: /natural|neural|online|premium|enhanced/i.test(name),
+          local: !!v.localService
+        };
+      });
+  }
+
+  function score(x) {
+    var s = 0;
+    if (x.local && state.preferLocal) s += 5;
+    if (x.natural && !state.preferLocal) s += 5;
+    if (x.local) s += 2;
+    if (x.natural) s += 1;
+    if (/^en[-_]us/i.test(x.lang)) s += 3;
+    else if (/^en[-_]gb/i.test(x.lang)) s += 2;
+    if (state.gender !== 'all' && x.gender === state.gender) s += 4;
+    return s;
+  }
+
+  function pick() {
+    var list = voices();
+    if (!list.length) return null;
+    var saved = state.voiceURI && list.filter(function (x) { return x.voiceURI === state.voiceURI; })[0];
+    if (saved) return saved;
+    var pool = state.gender === 'all' ? list : list.filter(function (x) { return x.gender === state.gender; });
+    // 选了女声但系统没有：退回全部英语语音，绝不悄悄换成男声；UI 会给出安装提示
+    if (!pool.length) pool = list;
+    return pool.slice().sort(function (a, b) { return score(b) - score(a); })[0];
+  }
+
+  function speak(text, opts) {
+    if (!text || !hasTTS()) return false;
+    opts = opts || {};
+    lastText = String(text);
+    var u = new w.SpeechSynthesisUtterance(lastText);
+    var v = pick();
+    if (v) { u.voice = v.voice; u.lang = v.lang; } else { u.lang = 'en-US'; }
+    u.rate = clamp(opts.rate != null ? opts.rate : state.rate, 0.4, 1.2);
+    u.pitch = clamp(opts.pitch != null ? opts.pitch : state.pitch, 0.5, 1.5);
+    u.volume = 1;
+    try { w.speechSynthesis.cancel(); } catch (e) {}
+    try { w.speechSynthesis.speak(u); } catch (e) { return false; }
+    return true;
+  }
+  function speakSlower() { if (lastText) return speak(lastText, { rate: Math.max(0.45, state.rate - 0.12) }); return false; }
+
+  function set(patch) {
+    Object.assign(state, patch || {});
+    state.rate = clamp(Number(state.rate) || DEFAULTS.rate, 0.5, 1.1);
+    state.pitch = clamp(Number(state.pitch) || DEFAULTS.pitch, 0.8, 1.3);
+    save(); refresh();
+  }
+  function reset() { state = Object.assign({}, DEFAULTS); save(); refresh(); }
+  function get() { return Object.assign({}, state); }
+  function onReady(cb) { if (ready) { try { cb(); } catch (e) {} } else readyCbs.push(cb); }
+  function refresh() { panels.forEach(function (f) { try { f(); } catch (e) {} }); }
+
+  /* ── 面板 UI ─────────────────────────────────────────────── */
+  var CSS = [
+    '.vs-panel{--vs-bg:#fff;--vs-ink:#1f2937;--vs-mut:#64748b;--vs-line:#e2e8f0;--vs-soft:#f8fafc;--vs-acc:#3451b2;',
+    'background:var(--vs-bg);color:var(--vs-ink);border:1px solid var(--vs-line);border-radius:14px;',
+    'padding:16px 18px;margin:0 0 20px;font:14px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}',
+    '.dark .vs-panel{--vs-bg:#1e2430;--vs-ink:#e5e9f0;--vs-mut:#94a3b8;--vs-line:#394152;--vs-soft:#252c3a;--vs-acc:#8fa8ff}',
+    '.vs-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}',
+    '.vs-title{font-weight:700;font-size:15px}.vs-state{font-size:12px;color:var(--vs-mut)}',
+    '.vs-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0}',
+    '.vs-f{display:flex;align-items:center;gap:8px;font-size:13px;flex:1;min-width:230px}',
+    '.vs-f>span{white-space:nowrap;color:var(--vs-mut)}',
+    '.vs-panel select,.vs-panel input[type=range]{font:inherit;color:var(--vs-ink);background:var(--vs-soft);',
+    'border:1px solid var(--vs-line);border-radius:8px;padding:5px 8px;flex:1;min-width:0}',
+    '.vs-panel input[type=range]{padding:0;accent-color:var(--vs-acc);height:22px}',
+    '.vs-val{font-size:12px;font-weight:700;color:var(--vs-acc);min-width:46px;text-align:right}',
+    '.vs-btns{gap:8px}.vs-panel button{border:1px solid var(--vs-line);background:var(--vs-soft);color:var(--vs-ink);',
+    'border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}',
+    '.vs-panel button:hover{border-color:var(--vs-acc)}.vs-panel button.vs-pri{background:var(--vs-acc);color:#fff;border-color:var(--vs-acc)}',
+    '.vs-chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--vs-mut);cursor:pointer;white-space:nowrap}',
+    '.vs-tip{font-size:12px;color:var(--vs-mut);line-height:1.7;margin:8px 0 0}',
+    '.vs-warn{font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:8px 12px;margin:8px 0 0}'
+  ].join('');
+
+  function ensureCSS() {
+    if (document.getElementById('english-up-voice-style')) return;
+    var s = document.createElement('style');
+    s.id = 'english-up-voice-style'; s.textContent = CSS;
+    (document.head || document.body).appendChild(s);
+  }
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+
+  function mount(target, opts) {
+    if (!w.document) return null;
+    opts = opts || {};
+    ensureCSS();
+    var host = typeof target === 'string' ? document.querySelector(target) : (target || null);
+    if (!host) {
+      // 没给容器时，插在最外层内容区之前；单文件 demo 与 VitePress 页面都适用
+      host = document.querySelector('.wrap, .vp-doc, main, body');
+    }
+    var box = el('div', 'vs-panel');
+    var head = el('div', 'vs-head');
+    var title = el('span', 'vs-title', opts.title || '🔊 发音设置');
+    var status = el('span', 'vs-state', '');
+    head.appendChild(title); head.appendChild(status); box.appendChild(head);
+
+    var row1 = el('div', 'vs-row');
+    var fG = el('label', 'vs-f'); fG.appendChild(el('span', '', '声音偏好'));
+    var selG = el('select');
+    [['female', '女声（默认）'], ['male', '男声'], ['all', '全部语音']].forEach(function (p) {
+      var o = el('option', '', p[1]); o.value = p[0]; selG.appendChild(o);
+    });
+    fG.appendChild(selG); row1.appendChild(fG);
+    var fV = el('label', 'vs-f'); fV.appendChild(el('span', '', '发音人'));
+    var selV = el('select'); fV.appendChild(selV); row1.appendChild(fV);
+    box.appendChild(row1);
+
+    var row2 = el('div', 'vs-row');
+    var fR = el('label', 'vs-f'); fR.appendChild(el('span', '', '语速'));
+    var rngR = el('input'); rngR.type = 'range'; rngR.min = '0.5'; rngR.max = '1.1'; rngR.step = '0.05';
+    var valR = el('b', 'vs-val', '');
+    fR.appendChild(rngR); fR.appendChild(valR); row2.appendChild(fR);
+    var fP = el('label', 'vs-f'); fP.appendChild(el('span', '', '音调'));
+    var rngP = el('input'); rngP.type = 'range'; rngP.min = '0.8'; rngP.max = '1.3'; rngP.step = '0.05';
+    var valP = el('b', 'vs-val', '');
+    fP.appendChild(rngP); fP.appendChild(valP); row2.appendChild(fP);
+    box.appendChild(row2);
+
+    var row3 = el('div', 'vs-row vs-btns');
+    var bTest = el('button', 'vs-pri', '🔊 试听一句');
+    var bSlow = el('button', '', '🐢 更慢重听');
+    var b06 = el('button', '', '慢速 0.60×');
+    var bReset = el('button', '', '↺ 恢复默认');
+    var chk = el('label', 'vs-chk');
+    var cb = el('input'); cb.type = 'checkbox';
+    chk.appendChild(cb); chk.appendChild(document.createTextNode('优先离线语音'));
+    [bTest, bSlow, b06, bReset, chk].forEach(function (x) { row3.appendChild(x); });
+    box.appendChild(row3);
+
+    var tip = el('p', 'vs-tip',
+      '发音人来自浏览器/系统自带的语音库，不上传任何音频；选择会被记住。'
+      + '想要更自然的女声，可在 Windows「设置 → 时间和语言 → 语音」添加 English (United States) 语音，'
+      + '或改用 Edge 浏览器获得 Aria / Jenny 等自然语音（取消勾选「优先离线语音」即可优先选用）。');
+    box.appendChild(tip);
+    var warn = el('p', 'vs-warn');
+    warn.style.display = 'none'; box.appendChild(warn);
+
+    // 放在宿主内容最前面
+    host.insertBefore(box, host.firstChild);
+
+    function fillVoices() {
+      var list = voices();
+      var cur = pick();
+      selV.innerHTML = '';
+      if (!list.length) {
+        var o = el('option', '', '浏览器未提供英语语音'); o.value = ''; selV.appendChild(o);
+      }
+      list.forEach(function (x) {
+        var o = el('option', '', x.name + ' · ' + genderLabel(x.gender) + ' · ' + x.accent
+          + (x.natural ? ' · 自然语音' : '') + (x.local ? ' · 离线' : ' · 在线'));
+        o.value = x.voiceURI; selV.appendChild(o);
+      });
+      if (cur) selV.value = cur.voiceURI;
+
+      var femaleCount = list.filter(function (x) { return x.gender === 'female'; }).length;
+      if (state.gender === 'female' && femaleCount === 0) {
+        warn.style.display = '';
+        warn.textContent = '⚠️ 当前浏览器没有识别到英语女声，已退回系统默认英语语音。'
+          + '添加英语语音包或换用 Edge 后，回到本页刷新即可出现女声选项。';
+      } else { warn.style.display = 'none'; warn.textContent = ''; }
+
+      status.textContent = '当前：' + (cur ? cur.name + '（' + genderLabel(cur.gender) + ' · ' + cur.accent + '）' : '系统默认')
+        + ' · ' + Number(state.rate).toFixed(2) + '×';
+      selG.value = state.gender;
+      rngR.value = String(state.rate); rngP.value = String(state.pitch);
+      valR.textContent = Number(state.rate).toFixed(2) + '×';
+      valP.textContent = Number(state.pitch).toFixed(2);
+      cb.checked = !!state.preferLocal;
+    }
+    panels.push(fillVoices);
+    fillVoices();
+
+    selG.addEventListener('change', function () { set({ gender: selG.value, voiceURI: '' }); });
+    selV.addEventListener('change', function () { set({ voiceURI: selV.value }); });
+    rngR.addEventListener('input', function () { set({ rate: parseFloat(rngR.value) }); });
+    rngP.addEventListener('input', function () { set({ pitch: parseFloat(rngP.value) }); });
+    cb.addEventListener('change', function () { set({ preferLocal: cb.checked, voiceURI: '' }); });
+    bTest.addEventListener('click', function () { speak(opts.sample || 'Hello! I see a rabbit.'); });
+    bSlow.addEventListener('click', function () { if (!speakSlower()) speak(opts.sample || 'Hello! I see a rabbit.'); });
+    b06.addEventListener('click', function () { set({ rate: 0.60 }); speak(opts.sample || 'Hello! I see a rabbit.'); });
+    bReset.addEventListener('click', reset);
+    return box;
+  }
+
+  function initVoices() {
+    var list = voices();
+    if (list.length && !ready) {
+      ready = true;
+      readyCbs.splice(0).forEach(function (cb) { try { cb(); } catch (e) {} });
+    }
+    refresh();
+  }
+  if (hasTTS()) {
+    w.speechSynthesis.addEventListener
+      ? w.speechSynthesis.addEventListener('voiceschanged', initVoices)
+      : (w.speechSynthesis.onvoiceschanged = initVoices);
+    // Chrome 有时不触发 voiceschanged，用一次短轮询兜底（最多 ~2 秒）
+    var tries = 0;
+    var timer = w.setInterval(function () {
+      tries++;
+      if (voices().length || tries > 20) { w.clearInterval(timer); initVoices(); }
+    }, 100);
+  }
+
+  w.EnglishUpVoice = {
+    get: get, set: set, reset: reset, voices: voices, pick: pick,
+    speak: speak, speakSlower: speakSlower, mount: mount, onReady: onReady, DEFAULTS: DEFAULTS
+  };
+})(typeof window !== 'undefined' ? window : null);
+</script>
+<script>/*!
+ * english-up · 纯音标独立发音引擎（唯一真相源）
+ * ------------------------------------------------------------------
+ * 用途：覆盖国内教学口径的 48 个国际音标（RP 基准）＋ 3 个拼读组合（/juː/ /ks/ /kw/），
+ *       为 articulation.json / 13 / 14 提供「不带 /ə/ 尾巴」的独立示范音，与 TTS 例词朗读互补。
+ *
+ * 为什么不用 speechSynthesis 念单个音标：
+ *   浏览器 TTS 输入 "p" 会读成 /piː/，输入 "/p/" 常读成 "slash p" 或 "puh"，
+ *   正好示范了我们要避免的「辅音带元音尾巴」错误。故改用 Web Audio 源-滤波器
+ *   （source-filter）参数化合成：声带谐波源 / 白噪声源 → 共振峰或带通滤波 → 包络。
+ *
+ * 使用：
+ *   window.EnglishUpPhoneme.play('/p/')       // 返回 Promise，播放纯音
+ *   window.EnglishUpPhoneme.play('/p/', {volume:0.7})
+ *   window.EnglishUpPhoneme.has('/p/')        // 是否支持该 IPA
+ *   window.EnglishUpPhoneme.ipas              // 已覆盖音标列表
+ *
+ * 边界（不夸大）：
+ *   这是「合成示范音」，用于建立纯音概念、听辨清浊/摩擦/送气与口型对照；
+ *   音色不是真人，双元音与 r 色彩元音尤其需要家长按四格口型亲自示范。
+ *   儿童听力以真人语音为准，本引擎仅作辅助，不替代 UFLI/家长口型示范。
+ */
+(function (w) {
+  'use strict';
+  if (!w) return;
+
+  var F0 = 205;          // 温和的女声/童声基频，避免低沉压迫
+  var MASTER = 0.42;     // 总音量，保护儿童耳朵
+  var ctx = null, noiseBuf = null;
+
+  // 44 个 IPA 参数表。基准：英式 RP（与 gpc-scope.json 一致）。
+  // kind: stop 爆破 | fric 摩擦 | affricate 塞擦 | nasal 鼻音
+  //       liquid 流音 | glide 滑音 | vowel 元音 | diph 双元音 | seq 连读
+  // f: [F1,F2,F3] 共振峰；f2: 双元音终点；bp: 噪声带通 [中心Hz, Q]；
+  // hp/lp: 噪声高通/低通；burst: 除阻爆破 [中心Hz, Q]；asp: 送气 ms；
+  // dur: 时长 ms；v: 声带振动
+  var PHONES = {
+    // ── 爆破音：闭塞 45ms + 除阻 18ms +（清音）送气 65ms，绝无元音尾 ──
+    '/p/': {kind:'stop', v:0, burst:[900,1.1],  asp:65, hp:800,  dur:130},
+    '/b/': {kind:'stop', v:1, burst:[800,1.1],  asp:0,  dur:115},
+    '/t/': {kind:'stop', v:0, burst:[3800,1.2], asp:70, hp:1800, dur:135},
+    '/d/': {kind:'stop', v:1, burst:[3600,1.2], asp:0,  dur:115},
+    '/k/': {kind:'stop', v:0, burst:[1900,1.0], asp:75, hp:1200, dur:140},
+    '/g/': {kind:'stop', v:1, burst:[1800,1.0], asp:0,  dur:120},
+
+    // ── 摩擦音：持续气流，窄缝越靠前频率越高 ──
+    '/s/': {kind:'fric', v:0, bp:[6600,1.2], hp:3500, lp:11000, dur:320, amp:0.20},
+    '/z/': {kind:'fric', v:1, bp:[6200,1.2], hp:3200, lp:10000, dur:320, amp:0.18, f:[350,1500,2500]},
+    '/ʃ/': {kind:'fric', v:0, bp:[2800,0.9], hp:1600, lp:6000,  dur:320, amp:0.24},
+    '/ʒ/': {kind:'fric', v:1, bp:[2600,0.9], hp:1500, lp:5800,  dur:320, amp:0.20, f:[350,1450,2500]},
+    '/θ/': {kind:'fric', v:0, bp:[7000,1.5], hp:4500, lp:11000, dur:300, amp:0.11},
+    '/ð/': {kind:'fric', v:1, bp:[6500,1.5], hp:4200, lp:10000, dur:300, amp:0.10, f:[350,1450,2450]},
+    '/f/': {kind:'fric', v:0, bp:[3400,0.6], hp:1000, lp:8000,  dur:320, amp:0.13},
+    '/v/': {kind:'fric', v:1, bp:[3200,0.6], hp:900,  lp:7500,  dur:320, amp:0.12, f:[350,1400,2450]},
+    '/h/': {kind:'fric', v:0, bp:[2200,0.4], hp:700,  lp:5500,  dur:240, amp:0.11},
+
+    // ── 塞擦音：爆破除阻后立刻接同部位摩擦 ──
+    '/tʃ/': {kind:'affricate', v:0, burst:[3600,1.2], hp:1600, bp:[2800,0.9], lp:6000, dur:300, amp:0.22},
+    '/dʒ/': {kind:'affricate', v:1, burst:[3400,1.2], hp:1500, bp:[2600,0.9], lp:6000, dur:300, amp:0.20, f:[350,1450,2500]},
+
+    // ── 鼻音／流音／滑音：声带源 + 低 F1 与特征共振峰 ──
+    '/m/': {kind:'nasal',  v:1, f:[250,1050,2250], dur:280, nasal:1},
+    '/n/': {kind:'nasal',  v:1, f:[250,1650,2650], dur:280, nasal:1},
+    '/ŋ/': {kind:'nasal',  v:1, f:[260,1150,2200], dur:280, nasal:1},
+    '/l/': {kind:'liquid', v:1, f:[350,1100,2850], dur:260},
+    '/r/': {kind:'liquid', v:1, f:[400,1300,1600], dur:270},
+    '/w/': {kind:'glide',  v:1, f:[300,700,2250],  dur:230},
+    '/j/': {kind:'glide',  v:1, f:[280,2300,3000], dur:230},
+
+    // ── 短元音（RP）：短促有力，F1 高＝下巴开，F2 高＝舌位前 ──
+    '/æ/': {kind:'vowel', v:1, f:[700,1700,2500], dur:190},
+    '/e/': {kind:'vowel', v:1, f:[530,1850,2500], dur:190},
+    '/ɪ/': {kind:'vowel', v:1, f:[400,1950,2550], dur:170},
+    '/ɒ/': {kind:'vowel', v:1, f:[570,900,2500],  dur:190},
+    '/ʊ/': {kind:'vowel', v:1, f:[400,950,2250],  dur:180},
+    '/ʌ/': {kind:'vowel', v:1, f:[650,1250,2500], dur:190},
+    '/ə/': {kind:'vowel', v:1, f:[500,1500,2500], dur:160},
+
+    // ── 长元音：拉足时长，不靠加元音滑动 ──
+    '/iː/': {kind:'vowel', v:1, f:[280,2250,3000], dur:340},
+    '/ɑː/': {kind:'vowel', v:1, f:[730,1100,2550], dur:340},
+    '/ɔː/': {kind:'vowel', v:1, f:[500,850,2500],  dur:340},
+    '/uː/': {kind:'vowel', v:1, f:[300,870,2250],  dur:340},
+    '/ɜː/': {kind:'vowel', v:1, f:[500,1350,1700], dur:340},
+
+    // ── 双元音：前重后轻，共振峰平滑滑动（前 60% 为主，后 40% 收） ──
+    '/eɪ/': {kind:'diph', v:1, f:[530,1850,2500], f2:[320,2200,2950], dur:360},
+    '/aɪ/': {kind:'diph', v:1, f:[730,1150,2500], f2:[380,2100,2850], dur:360},
+    '/ɔɪ/': {kind:'diph', v:1, f:[500,850,2500],  f2:[380,2100,2850], dur:360},
+    '/aʊ/': {kind:'diph', v:1, f:[730,1150,2500], f2:[320,850,2250],  dur:360},
+    '/əʊ/': {kind:'diph', v:1, f:[500,1500,2500], f2:[350,900,2250],  dur:360},
+    '/ɪə/': {kind:'diph', v:1, f:[400,1950,2550], f2:[500,1400,1700], dur:360},
+    '/eə/': {kind:'diph', v:1, f:[530,1850,2500], f2:[500,1400,1700], dur:360},
+    '/ʊə/': {kind:'diph', v:1, f:[400,950,2250],  f2:[500,1500,2500], dur:360},
+
+    // ── 字素组合与连缀：两段纯音连读（按国内 48 音标口径收录 /tr/ /dr/ /ts/ /dz/，
+    //    但语音学上它们是连缀/塞擦而非独立音位，读时一口气不插 /ə/） ──
+    '/juː/': {kind:'seq', seq:['/j/','/uː/']},
+    '/ks/':  {kind:'seq', seq:['/k/','/s/'], shorten:0.65},
+    '/kw/':  {kind:'seq', seq:['/k/','/w/'], shorten:0.75},
+    '/tr/':  {kind:'seq', seq:['/t/','/r/'], shorten:0.55},
+    '/dr/':  {kind:'seq', seq:['/d/','/r/'], shorten:0.55},
+    '/ts/':  {kind:'seq', seq:['/t/','/s/'], shorten:0.55},
+    '/dz/':  {kind:'seq', seq:['/d/','/z/'], shorten:0.55}
+  };
+
+  function ensureCtx() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return ctx; }
+    var AC = w.AudioContext || w.webkitAudioContext;
+    if (!AC) return null;
+    ctx = new AC();
+    var n = Math.floor(ctx.sampleRate * 1.2);
+    noiseBuf = ctx.createBuffer(1, n, ctx.sampleRate);
+    var ch = noiseBuf.getChannelData(0);
+    for (var i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1;
+    return ctx;
+  }
+
+  function env(g, t0, dur, peak, atk, rel) {
+    var a = atk == null ? 0.014 : atk;
+    var r = rel == null ? 0.025 : rel;
+    var off = Math.max(t0 + a, t0 + dur - r);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(peak, t0 + a);
+    g.gain.setValueAtTime(peak, off);
+    g.gain.linearRampToValueAtTime(0.0001, t0 + dur + 0.012);
+  }
+
+  // 声带谐波源 → 3 个并联共振峰带通 → out
+  function voiceSource(c, t0, dur, f, gain, out) {
+    var osc = c.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(F0, t0);
+    osc.frequency.linearRampToValueAtTime(F0 * 0.96, t0 + dur);
+
+    var soft = c.createBiquadFilter();
+    soft.type = 'lowpass';
+    soft.frequency.value = 2600;
+
+    var g = c.createGain();
+    env(g, t0, dur, gain, 0.018, 0.03);
+    osc.connect(soft); soft.connect(g);
+
+    var qs = [8, 10, 12], ws = [1.0, 0.62, 0.30];
+    for (var i = 0; i < 3; i++) {
+      var bp = c.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(f[i], t0);
+      bp.Q.value = qs[i];
+      var vg = c.createGain();
+      vg.gain.value = ws[i];
+      g.connect(bp); bp.connect(vg); vg.connect(out);
+    }
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.05);
+    return {osc: osc, filters: []};
+  }
+
+  // 双元音：在时长内把 3 个共振峰平滑滑到终点
+  function diphVoice(c, t0, dur, f1, f2, gain, out) {
+    var osc = c.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(F0, t0);
+    osc.frequency.linearRampToValueAtTime(F0 * 0.92, t0 + dur);
+
+    var soft = c.createBiquadFilter();
+    soft.type = 'lowpass';
+    soft.frequency.value = 2600;
+
+    var g = c.createGain();
+    env(g, t0, dur, gain, 0.02, 0.04);
+    osc.connect(soft); soft.connect(g);
+
+    var qs = [8, 10, 12], ws = [1.0, 0.62, 0.30];
+    var split = t0 + dur * 0.60;
+    for (var i = 0; i < 3; i++) {
+      var bp = c.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(f1[i], t0);
+      bp.frequency.setValueAtTime(f1[i], split);
+      bp.frequency.linearRampToValueAtTime(f2[i], t0 + dur);
+      bp.Q.value = qs[i];
+      var vg = c.createGain();
+      vg.gain.value = ws[i];
+      g.connect(bp); bp.connect(vg); vg.connect(out);
+    }
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.05);
+  }
+
+  function noiseSource(c, t0, dur, cfg, gain, out) {
+    var src = c.createBufferSource();
+    src.buffer = noiseBuf;
+    src.loop = true;
+    var node = src;
+    if (cfg.hp) {
+      var hp = c.createBiquadFilter();
+      hp.type = 'highpass'; hp.frequency.value = cfg.hp;
+      node.connect(hp); node = hp;
+    }
+    if (cfg.lp) {
+      var lp = c.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = cfg.lp;
+      node.connect(lp); node = lp;
+    }
+    if (cfg.bp) {
+      var bp = c.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = cfg.bp[0];
+      bp.Q.value = cfg.bp[1];
+      node.connect(bp); node = bp;
+    }
+    var g = c.createGain();
+    env(g, t0, dur, gain, cfg.atk == null ? 0.008 : cfg.atk, cfg.rel == null ? 0.02 : cfg.rel);
+    node.connect(g); g.connect(out);
+    src.start(t0);
+    src.stop(t0 + dur + 0.05);
+  }
+
+  // 渲染单个音，返回时长（秒）
+  function render(c, master, t0, ipa, scale) {
+    var p = PHONES[ipa];
+    if (!p) return 0;
+    scale = scale || 1;
+    var d = p.dur / 1000 * scale;
+
+    if (p.kind === 'seq') {
+      var t = t0;
+      p.seq.forEach(function (sub, i) {
+        t += render(c, master, t, sub, i === p.seq.length - 1 ? scale : (p.shorten || 1) * scale);
+      });
+      return t - t0;
+    }
+    if (p.kind === 'diph') {
+      diphVoice(c, t0, d, p.f, p.f2, 0.55, master);
+      return d;
+    }
+    if (p.kind === 'vowel' || p.kind === 'liquid' || p.kind === 'glide' || p.kind === 'nasal') {
+      voiceSource(c, t0, d, p.f, p.nasal ? 0.42 : 0.55, master);
+      if (p.nasal) {
+        // 鼻腔低通旁路，让 /m n ŋ/ 更闷、不滑向元音
+        var osc = c.createOscillator();
+        osc.type = 'sine'; osc.frequency.value = 240;
+        var g = c.createGain(); env(g, t0, d, 0.10, 0.02, 0.03);
+        osc.connect(g); g.connect(master);
+        osc.start(t0); osc.stop(t0 + d + 0.05);
+      }
+      return d;
+    }
+    if (p.kind === 'fric') {
+      noiseSource(c, t0, d, p, p.amp || 0.18, master);
+      if (p.v) voiceSource(c, t0, d, p.f || [350,1450,2500], 0.14, master);
+      return d;
+    }
+    if (p.kind === 'affricate') {
+      var bt = 0.045, bu = 0.020, fr = d - bt - bu;
+      noiseSource(c, t0 + bt, bu, {bp:p.burst, hp:p.hp, atk:0.002, rel:0.006}, 0.26, master);
+      noiseSource(c, t0 + bt + bu, fr, p, p.amp || 0.20, master);
+      if (p.v) {
+        voiceSource(c, t0, bt, [300,900,2200], 0.06, master);
+        voiceSource(c, t0 + bt + bu, fr, p.f || [350,1450,2500], 0.16, master);
+      }
+      return d;
+    }
+    if (p.kind === 'stop') {
+      var hold = 0.045, burst = 0.020, asp = (p.asp || 0) / 1000;
+      if (p.v) voiceSource(c, t0, hold, [280,900,2200], 0.05, master);
+      noiseSource(c, t0 + hold, burst, {bp:p.burst, hp:p.hp, atk:0.002, rel:0.006}, 0.28, master);
+      if (asp > 0) {
+        noiseSource(c, t0 + hold + burst, asp, {hp:p.hp || 900, lp:9000, atk:0.004, rel:0.02}, 0.11, master);
+      } else {
+        // 浊塞音：除阻后极短声带共振（~45ms），只用于区分清浊，不构成 /ə/
+        voiceSource(c, t0 + hold + burst, 0.045, [400,1300,2400], 0.10, master);
+      }
+      return hold + burst + asp + (asp > 0 ? 0 : 0.045);
+    }
+    return 0;
+  }
+
+  function play(ipa, opts) {
+    opts = opts || {};
+    if (!PHONES[ipa]) return Promise.resolve(false);
+    var c = ensureCtx();
+    if (!c) return Promise.resolve(false);
+    var master = c.createGain();
+    master.gain.value = (opts.volume == null ? MASTER : opts.volume);
+    master.connect(c.destination);
+    var t0 = c.currentTime + 0.02;
+    var dur = render(c, master, t0, ipa, 1);
+    return new Promise(function (res) {
+      w.setTimeout(function () { try { master.disconnect(); } catch (e) {} res(true); }, (dur + 0.12) * 1000);
+    });
+  }
+
+  w.EnglishUpPhoneme = {
+    play: play,
+    has: function (ipa) { return !!PHONES[ipa]; },
+    ipas: Object.keys(PHONES),
+    table: PHONES
+  };
+})(window);
+</script>
+<script>
+var DATA = {"meta": {"version": "1.0", "date": "2026-12-27", "basis": "用户提供的 48 国际音标（IPA）＋自然拼读五大板块对照资料，经语音学与本项目 gpc-scope.json 逐项核对；例词与要领沿用用户提供口径并标注必要校正", "accent": "英式 RP 基准；美式差异逐条标注", "count": "20 元音 + 28 辅音 = 48 音标（国内教学口径）", "phoneme_engine": "data/english-up-phoneme.js（48 音标 100% 覆盖 + /juː/ /ks/ /kw/ 三个拼读组合，共 51 键）", "caveats": ["/tr/ /dr/ /ts/ /dz/ 按国内 48 音标口径列入 28 辅音；语音学上它们是辅音连缀/塞擦而非独立音位，拼读时一口气连读、中间不插 /ə/。纯音引擎以 seq 两段连读实现。", "/ʊə/ 在现代英式 RP 已很少使用（poor /pɔː/、tour /tɔː/、sure /ʃɔː/ 或 /ʃɔːr/），作为音标认知保留。", "/ʒ/ 在启蒙词表中几乎不单独出现（measure /ˈmeʒə/、vision /ˈvɪʒən/ 属高年级词），音标层可听辨，不进 W1–W14 解码文本。", "/h/ 在传统 48 音标中归入摩擦音（喉部摩擦），无浊音配对。", "资料是「目标地图」，gpc-scope.json 的 59 字素是「14 周执行顺序」：表中 status=later 的规律是刻意后置，不是遗漏；不得提前塞进 W1–W5，否则破坏可解码性门禁。", "发音要领校正：/iː/ 嘴角自然微展即可，不必夸张咧开；/ɑː/ 不可用汉语「啊」顶替（舌位更后、喉部放松）；/ə/ 是全松弱读，不是「呃」的加重版。"]}, "vowels": [{"c": "单元音·前", "ipa": "/iː/", "tip": "嘴角自然微展，舌尖抵下齿，长音拉足", "ex": "see, me, tea", "gpc": ["ee@7", "e_e@8"], "us": "与英式一致", "fix": "嘴角别刻意咧紧；对比 sheep / ship"}, {"c": "单元音·前", "ipa": "/ɪ/", "tip": "嘴微张，舌位比 /iː/ 略低且靠后，肌肉放松短促", "ex": "sit, pig, big", "gpc": ["i@1"], "us": "与英式一致", "fix": "短音靠松不靠短促硬收；对比 ship / sheep"}, {"c": "单元音·前", "ipa": "/e/", "tip": "上下齿间可容一指，嘴角微咧，短音", "ex": "bed, pen, egg", "gpc": ["e@3"], "us": "与英式一致", "fix": "开口比 /æ/ 小，别用汉语「诶」顶替"}, {"c": "单元音·前", "ipa": "/æ/", "tip": "下巴明显打开，嘴角向两侧拉开，短音", "ex": "cat, bag, map", "gpc": ["a@1"], "us": "更靠前、部分词带轻微鼻化", "fix": "对镜看下巴确实掉下来；对比 bad / bed"}, {"c": "单元音·中", "ipa": "/ɜː/", "tip": "舌身平放，嘴微张，长音", "ex": "bird, her, work", "gpc": ["ir@11", "ur@11"], "us": "卷舌 /ɝː/（常写 /ɜːr/）", "fix": "her 单独读 /hɜː/，句中常弱读 /hə/；舌尖不卷"}, {"c": "单元音·中", "ipa": "/ə/", "tip": "最放松的弱读音，短促轻读", "ex": "about, teacher, sofa", "gpc": ["er@11"], "us": "卷舌 /ɚ/（常写 /ər/）", "fix": "轻而短，气息一掠而过，不加重读「呃」"}, {"c": "单元音·中", "ipa": "/ʌ/", "tip": "嘴张开，舌身放低，短促有力", "ex": "cup, bus, love", "gpc": ["u@6"], "us": "与英式一致", "fix": "别和 /ɑː/ 混（cup / carp）；不圆唇"}, {"c": "单元音·后", "ipa": "/ɑː/", "tip": "嘴张大，舌头后缩，发长音", "ex": "car, father, park", "gpc": ["ar@11"], "us": "与英式一致", "fix": "不用汉语「啊」顶替，喉部放松、舌根不挤压"}, {"c": "单元音·后", "ipa": "/ɒ/", "tip": "嘴张圆，短音", "ex": "hot, dog, box", "gpc": ["o@5"], "us": "多读接近 /ɑ/（不圆唇）", "fix": "英式短促圆唇，美式开口不圆唇"}, {"c": "单元音·后", "ipa": "/ɔː/", "tip": "嘴唇收圆突出，长音", "ex": "door, saw, ball", "gpc": ["or@11", "au@14", "aw@14"], "us": "常带卷舌 /ɔːr/", "fix": "唇形比 /ɒ/ 更收圆、时长拉足"}, {"c": "单元音·后", "ipa": "/ʊ/", "tip": "嘴唇略收圆，短促放松", "ex": "book, good, put", "gpc": [], "us": "与英式一致", "fix": "原 44 音标引擎补齐项；book/good 在 W1 属 tricky 整体认读，不要求拼读"}, {"c": "单元音·后", "ipa": "/uː/", "tip": "嘴唇收得很圆并向前突出，长音", "ex": "zoo, food, blue", "gpc": ["oo@13", "ue@14"], "us": "与英式一致", "fix": "长音拉足；对比 fool / full"}, {"c": "双元音·合口", "ipa": "/eɪ/", "tip": "从 /e/ 滑向 /ɪ/，前重后轻，类似字母 A", "ex": "day, cake, rain", "gpc": ["a_e@8", "ai@10", "ay@10"], "us": "与英式一致", "fix": "不是一个静止的长 /e/，要有滑动"}, {"c": "双元音·合口", "ipa": "/aɪ/", "tip": "从 /a/ 滑向 /ɪ/，前重后轻，类似字母 I", "ex": "by, bike, kite", "gpc": ["i_e@8", "igh@9", "ie@9"], "us": "与英式一致", "fix": "起点下巴打开，别用汉语「爱」顶替"}, {"c": "双元音·合口", "ipa": "/ɔɪ/", "tip": "从 /ɔ/ 滑向 /ɪ/", "ex": "boy, toy, coin", "gpc": ["oi@14", "oy@14"], "us": "与英式一致", "fix": "圆唇起、展唇收"}, {"c": "双元音·合口", "ipa": "/əʊ/", "tip": "从 /ə/ 滑向 /ʊ/", "ex": "go, home, boat", "gpc": ["o_e@8", "oa@10", "ow@10"], "us": "常写 /oʊ/，起点更圆", "fix": "别读成汉语「欧」的静止单音"}, {"c": "双元音·合口", "ipa": "/aʊ/", "tip": "从 /a/ 滑向 /ʊ/", "ex": "how, now, house", "gpc": ["ou@14"], "us": "与英式一致", "fix": "ow 表 /aʊ/ 的规律在后续周次；与 ow /əʊ/ 分两周分辨"}, {"c": "双元音·集中", "ipa": "/ɪə/", "tip": "从 /ɪ/ 滑向 /ə/", "ex": "ear, here, deer", "gpc": ["ear@14"], "us": "/ɪr/ 卷舌", "fix": "eer /ɪə/ 字素在后续周次"}, {"c": "双元音·集中", "ipa": "/eə/", "tip": "从 /e/ 滑向 /ə/", "ex": "air, hair, pear", "gpc": ["air@14"], "us": "/er/ 卷舌", "fix": "are 表 /eə/ 的规律在后续周次"}, {"c": "双元音·集中", "ipa": "/ʊə/", "tip": "从 /ʊ/ 滑向 /ə/", "ex": "poor, tour, sure", "gpc": [], "us": "/ʊr/ 卷舌", "fix": "原 44 音标引擎补齐项；现代 RP 多已并入 /ɔː/，仅作音标认知"}], "consonants": [{"c": "爆破音", "ipa": "/p/", "voice": "清", "pair": "/b/", "ex": "pig, pen", "gpc": ["p@1"], "note": "送气、无 /ə/ 尾；/s/ 后（spin）不送气"}, {"c": "爆破音", "ipa": "/b/", "voice": "浊", "pair": "/p/", "ex": "big, bed", "gpc": ["b@1"], "note": "手放喉部验振动"}, {"c": "爆破音", "ipa": "/t/", "voice": "清", "pair": "/d/", "ex": "tea, top", "gpc": ["t@1"], "note": "舌尖弹上齿龈；词中常闪音化（美式 better）"}, {"c": "爆破音", "ipa": "/d/", "voice": "浊", "pair": "/t/", "ex": "dog, day", "gpc": ["d@3"], "note": "不送气"}, {"c": "爆破音", "ipa": "/k/", "voice": "清", "pair": "/g/", "ex": "cat, key", "gpc": ["c@1", "k@1", "ck@12"], "note": "c 在 e/i/y 前软读 /s/（city/face）属后续规则"}, {"c": "爆破音", "ipa": "/g/", "voice": "浊", "pair": "/k/", "ex": "go, get", "gpc": ["g@2"], "note": "g 在 e/i/y 前常软读 /dʒ/（giraffe/age）属后续规则"}, {"c": "摩擦音", "ipa": "/f/", "voice": "清", "pair": "/v/", "ex": "fish, five", "gpc": ["f@1"], "note": "唇齿轻咬，气流持续；ph 表 /f/ 属后续字素"}, {"c": "摩擦音", "ipa": "/v/", "voice": "浊", "pair": "/f/", "ex": "van, love", "gpc": ["v@1"], "note": "切忌读成 /w/ 或 /b/"}, {"c": "摩擦音", "ipa": "/θ/", "voice": "清", "pair": "/ð/", "ex": "think, three", "gpc": ["th@12"], "note": "舌尖轻触上下齿背，不卷舌成 /s/"}, {"c": "摩擦音", "ipa": "/ð/", "voice": "浊", "pair": "/θ/", "ex": "this, that", "gpc": ["th（补充读音，the/this/that 在 W1 tricky）"], "note": "与 /θ/ 同形，先听辨再发音"}, {"c": "摩擦音", "ipa": "/s/", "voice": "清", "pair": "/z/", "ex": "sun, see", "gpc": ["s@1"], "note": "舌尖近齿龈后；s 在词尾/元音间读 /z/ 属后续规则"}, {"c": "摩擦音", "ipa": "/z/", "voice": "浊", "pair": "/s/", "ex": "zoo, zip", "gpc": ["z@13"], "note": "声带振动明显"}, {"c": "摩擦音", "ipa": "/ʃ/", "voice": "清", "pair": "/ʒ/", "ex": "she, fish", "gpc": ["sh@12"], "note": "双唇略前突，舌身后收；she 在 W1 tricky"}, {"c": "摩擦音", "ipa": "/ʒ/", "voice": "浊", "pair": "/ʃ/", "ex": "measure, vision", "gpc": [], "note": "原 44 音标引擎补齐项；启蒙词表几乎不出现，仅音标认知，不进 W1–W14"}, {"c": "摩擦音", "ipa": "/h/", "voice": "清", "pair": "—", "ex": "hat, hello", "gpc": ["h@1"], "note": "喉部轻送气，不摩擦过度"}, {"c": "破擦音", "ipa": "/tʃ/", "voice": "清", "pair": "/dʒ/", "ex": "chair, watch", "gpc": ["ch@12"], "note": "先爆破立即转摩擦，不插 /ə/"}, {"c": "破擦音", "ipa": "/dʒ/", "voice": "浊", "pair": "/tʃ/", "ex": "jump, gem", "gpc": ["j@13"], "note": "声带振动"}, {"c": "破擦/连缀", "ipa": "/tr/", "voice": "清", "pair": "/dr/", "ex": "tree, train", "gpc": [], "note": "国内 48 音标口径列入；语音学上是 /t/+/r/ 连缀，一口气不插 /ə/；GPC 后置"}, {"c": "破擦/连缀", "ipa": "/dr/", "voice": "浊", "pair": "/tr/", "ex": "dress, drum", "gpc": [], "note": "同上，/d/+/r/ 连缀，GPC 后置"}, {"c": "破擦/连缀", "ipa": "/ts/", "voice": "清", "pair": "/dz/", "ex": "cats, hats", "gpc": [], "note": "同上，/t/+/s/ 词尾连缀，GPC 后置"}, {"c": "破擦/连缀", "ipa": "/dz/", "voice": "浊", "pair": "/ts/", "ex": "beds, hands", "gpc": [], "note": "同上，/d/+/z/ 词尾连缀，GPC 后置"}, {"c": "鼻音", "ipa": "/m/", "voice": "浊", "pair": "—", "ex": "map", "gpc": ["m@1"], "note": "双唇闭合，鼻腔共鸣"}, {"c": "鼻音", "ipa": "/n/", "voice": "浊", "pair": "—", "ex": "net", "gpc": ["n@1"], "note": "舌尖抵上齿龈，嘴微张"}, {"c": "鼻音", "ipa": "/ŋ/", "voice": "浊", "pair": "—", "ex": "sing, ng", "gpc": ["ng@12"], "note": "舌根抬软腭，别读成 /n/ 或 /ŋg/"}, {"c": "舌侧音", "ipa": "/l/", "voice": "浊", "pair": "—", "ex": "leg, ball", "gpc": ["l@2"], "note": "词首清晰音、词尾模糊音（ball 不要发成「欧」）"}, {"c": "近音", "ipa": "/r/", "voice": "浊", "pair": "—", "ex": "red, run", "gpc": ["r@1"], "note": "舌尖卷近上齿龈后不接触；美式卷舌更强"}, {"c": "半元音", "ipa": "/j/", "voice": "浊", "pair": "—", "ex": "yes, yellow", "gpc": ["y@13"], "note": "舌面抬向硬腭，快速滑向元音"}, {"c": "半元音", "ipa": "/w/", "voice": "浊", "pair": "—", "ex": "water, window", "gpc": ["w@2", "wh@12"], "note": "双唇收圆，快速滑向元音；wh 在 o 前 /h/ 属后续规则"}], "sections": [{"name": "1. 26 个字母基础发音", "rows": [{"item": "a /æ/", "ipa": "/æ/", "ex": "apple, ant, cat", "status": "in_gpc", "gpc": ["a@1"]}, {"item": "e /e/", "ipa": "/e/", "ex": "egg, elephant, bed", "status": "in_gpc", "gpc": ["e@3"]}, {"item": "i /ɪ/", "ipa": "/ɪ/", "ex": "insect, ink, pig", "status": "in_gpc", "gpc": ["i@1"]}, {"item": "o /ɒ/（美 /ɑː/）", "ipa": "/ɒ/", "ex": "orange, ox, dog", "status": "in_gpc", "gpc": ["o@5"]}, {"item": "u /ʌ/", "ipa": "/ʌ/", "ex": "umbrella, up, cup", "status": "in_gpc", "gpc": ["u@6"]}, {"item": "c 软读 /s/（e/i/y 前）", "ipa": "/s/", "ex": "city, face", "status": "exception", "note": "多拼一音规则，不进 GPC 主表；在词族/词句层按整体认读处理"}, {"item": "g 软读 /dʒ/（e/i/y 前）", "ipa": "/dʒ/", "ex": "giraffe, age", "status": "exception", "note": "同上，避免过早引入双规则"}, {"item": "s 词尾/元音间 /z/", "ipa": "/z/", "ex": "is, rose", "status": "exception", "note": "同上；is 在 W1 tricky 整体认读"}, {"item": "q（常与 u 连用 qu /kw/）", "ipa": "/kw/", "ex": "queen", "status": "in_gpc", "gpc": ["qu@12"]}, {"item": "x /ks/", "ipa": "/ks/", "ex": "fox, box", "status": "in_gpc", "gpc": ["x@13"]}, {"item": "y 词尾 /aɪ/ 或 /i/", "ipa": "/aɪ/", "ex": "fly, happy", "status": "later", "note": "y 既有辅音 /j/（W13）又有词尾元音功能，后置避免混淆"}]}, {"name": "2. 辅音字母组合（Digraphs / Blends）", "rows": [{"item": "sh /ʃ/", "ipa": "/ʃ/", "ex": "ship, fish, shop", "status": "in_gpc", "gpc": ["sh@12"]}, {"item": "ch /tʃ/", "ipa": "/tʃ/", "ex": "chair, chip, much", "status": "in_gpc", "gpc": ["ch@12"]}, {"item": "th 清 /θ/ · 浊 /ð/", "ipa": "/θ/", "ex": "think, bath / this, that", "status": "in_gpc", "gpc": ["th@12"], "note": "/ð/ 以 the/this/that 在 W1 tricky 先行口头接触"}, {"item": "ph /f/", "ipa": "/f/", "ex": "phone, photo, elephant", "status": "later", "note": "Greek 词源组合，W12 之后引入"}, {"item": "wh /w/（o 前 /h/）", "ipa": "/w/", "ex": "what, where, whale / who", "status": "in_gpc", "gpc": ["wh@12"], "note": "what/where 在 W3 tricky 整体认读；o 前 /h/ 例外后置"}, {"item": "ck /k/", "ipa": "/k/", "ex": "duck, clock, back", "status": "in_gpc", "gpc": ["ck@12"]}, {"item": "ng /ŋ/", "ipa": "/ŋ/", "ex": "sing, ring, long", "status": "in_gpc", "gpc": ["ng@12"]}, {"item": "nk /ŋk/", "ipa": "/ŋk/", "ex": "pink, thank, ink", "status": "later", "note": "可解码但需先稳固 ng；后续周次补"}, {"item": "kn /n/ · wr /r/ · mb /m/（不发音字母）", "ipa": "/n/", "ex": "knee, write, lamb", "status": "later", "note": "含不发音字母，属「不规则拼写」层，后置"}, {"item": "l/r/s 二合连缀（bl cl fl… / br cr dr… / sk sm st…）", "ipa": "", "ex": "black, brown, star", "status": "later", "note": "每个字母保留原音快速连读；门禁要求所有组成音已学，W6+ 逐步上"}, {"item": "三辅音连缀（str spr scr spl）", "ipa": "", "ex": "street, spring", "status": "later", "note": "高年级拼读层，不进 W1–W14"}]}, {"name": "3. 魔法 E（Magic E / 相对开音节）", "rows": [{"item": "a_e /eɪ/", "ipa": "/eɪ/", "ex": "cake, lake, name", "status": "in_gpc", "gpc": ["a_e@8"]}, {"item": "i_e /aɪ/", "ipa": "/aɪ/", "ex": "bike, kite, five", "status": "in_gpc", "gpc": ["i_e@8"]}, {"item": "o_e /əʊ/", "ipa": "/əʊ/", "ex": "home, nose, bone", "status": "in_gpc", "gpc": ["o_e@8"]}, {"item": "u_e /juː/ 或 /uː/", "ipa": "/juː/", "ex": "cute, tube, rule", "status": "in_gpc", "gpc": ["u_e@8"], "note": "rule /ruːl/ 的第二读音属后续规则"}, {"item": "e_e /iː/", "ipa": "/iː/", "ex": "these, Pete", "status": "in_gpc", "gpc": ["e_e@8"]}]}, {"name": "4. 元音字母组合（Vowel Teams）", "rows": [{"item": "ai, ay /eɪ/", "ipa": "/eɪ/", "ex": "rain, train, day, play", "status": "in_gpc", "gpc": ["ai@10", "ay@10"]}, {"item": "ee /iː/", "ipa": "/iː/", "ex": "bee, tree", "status": "in_gpc", "gpc": ["ee@7"]}, {"item": "ea /iː/（及短音 /e/）", "ipa": "/iː/", "ex": "tea, sea / bread, head", "status": "later", "note": "ea 两读是高频难点，W6+ 先长后短，分两周教"}, {"item": "ey /iː/ · ie /iː/", "ipa": "/iː/", "ex": "key, field", "status": "later", "note": "ie 在 W9 只表 /aɪ/（pie/tie），/iː/ 后置"}, {"item": "igh, ie, y /aɪ/", "ipa": "/aɪ/", "ex": "night, light, pie, fly", "status": "in_gpc", "gpc": ["igh@9", "ie@9"], "note": "y 词尾 /aɪ/ 后置"}, {"item": "oa, ow, oe /əʊ/", "ipa": "/əʊ/", "ex": "boat, snow, toe", "status": "in_gpc", "gpc": ["oa@10", "ow@10"], "note": "oe 后置"}, {"item": "oo /uː/ · ue /uː/ · ew /juː/", "ipa": "/uː/", "ex": "moon, zoo, blue, new", "status": "in_gpc", "gpc": ["oo@13", "ue@14", "ew@14"]}, {"item": "oo 短音 /ʊ/", "ipa": "/ʊ/", "ex": "book, look, good, cook", "status": "later", "note": "book/good 在 W1 tricky 整体认读；oo 两读 W13+ 分辨"}, {"item": "ui /uː/ · ew /uː/ · ue /juː/", "ipa": "/uː/", "ex": "fruit, flew, cute", "status": "later", "note": "同音多形后置"}, {"item": "au, aw, al, all /ɔː/", "ipa": "/ɔː/", "ex": "autumn, draw, talk, ball", "status": "in_gpc", "gpc": ["au@14", "aw@14"], "note": "al/all 后置"}, {"item": "oi, oy /ɔɪ/", "ipa": "/ɔɪ/", "ex": "coin, oil, boy, toy", "status": "in_gpc", "gpc": ["oi@14", "oy@14"]}, {"item": "ou, ow /aʊ/", "ipa": "/aʊ/", "ex": "house, mouse, cow, now", "status": "in_gpc", "gpc": ["ou@14"], "note": "ow /aʊ/ 后置，与 ow /əʊ/ 分开教"}, {"item": "ea 特例短音 /e/", "ipa": "/e/", "ex": "bread, head, heavy", "status": "later", "note": "高频不规则，与 ea /iː/ 对照教"}]}, {"name": "5. R 控制元音与高频词尾", "rows": [{"item": "ar /ɑː/（美 /ɑːr/）", "ipa": "/ɑː/", "ex": "car, star, park", "status": "in_gpc", "gpc": ["ar@11"]}, {"item": "or /ɔː/（美 /ɔːr/）", "ipa": "/ɔː/", "ex": "fork, horse, corn", "status": "in_gpc", "gpc": ["or@11"]}, {"item": "er, ir, ur /ɜː/（美 /ɜːr/）", "ipa": "/ɜː/", "ex": "term, bird, girl, nurse", "status": "in_gpc", "gpc": ["ir@11", "ur@11"], "note": "er 在 W11 记弱读 /ə/（teacher），重读 /ɜː/ 后续分辨"}, {"item": "air, are, ear /eə/", "ipa": "/eə/", "ex": "chair, care, pear", "status": "in_gpc", "gpc": ["air@14"], "note": "are 后置"}, {"item": "eer, ear /ɪə/", "ipa": "/ɪə/", "ex": "deer, ear, near", "status": "in_gpc", "gpc": ["ear@14"], "note": "eer 后置"}, {"item": "-tion / -sion /ʃən/", "ipa": "/ʃən/", "ex": "station, action, mission", "status": "later", "note": "拉丁词源高频后缀，属高年级词法层"}, {"item": "-ture /tʃər/", "ipa": "/tʃər/", "ex": "picture, future", "status": "later", "note": "同上"}, {"item": "-ous /əs/", "ipa": "/əs/", "ex": "famous, dangerous", "status": "later", "note": "同上"}, {"item": "-ful /fʊl/", "ipa": "/fʊl/", "ex": "helpful, beautiful", "status": "later", "note": "含 /ʊ/，需先学 /ʊ/"}, {"item": "-le /əl/", "ipa": "/əl/", "ex": "apple, table, little", "status": "later", "note": "成音节辅音 + 弱读，高年级词法层"}]}], "wordbank": {"meta": {"version": "1.0", "date": "2026-12-27", "basis": "用户整理的「音标易混对专项例词库（10 组）」「自然拼读核心词扩展库（5 板块）」「专项自测小练习（3 大题）」；按儿童级/成人级两档分级", "accent": "英式 RP 基准；/ʃɜːrt/ 等美式卷舌记法在题注说明", "levels": {"kid": {"label": "👧 儿童级", "desc": "少量高频具体词，3–5 字母为主，优先 W1–W5 可解码与 G1–G2 词表；只练最清晰的易混对与基础拼读板块"}, "adult": {"label": "🧑 成人级", "desc": "完整核心词扩展：10 组易混对全量例词 + 五大板块全部核心词，含魔法 E、连缀、元音组合、R 音节与高频词尾"}}, "grading_rule": "kid 词表均为 adult 词表的子集；成人级在每组/每行上追加 1–3 倍核心词并解锁成人专属板块（如 -tion/-sion）"}, "minimal_groups": [{"id": "m1", "name": "/iː/ vs /ɪ/", "tip": "长音拉足、短音放松；嘴角微展 vs 肌肉放松", "cols": [{"ipa": "/iː/", "kid": ["sheep", "seat", "beat", "team"], "adult": ["sheep", "seat", "beat", "feel", "leave", "cheap", "peach", "team"]}, {"ipa": "/ɪ/", "kid": ["ship", "sit", "bit", "chip"], "adult": ["ship", "sit", "bit", "fill", "live", "chip", "pitch", "Tim"]}]}, {"id": "m2", "name": "/e/ vs /æ/", "tip": "一指开口 vs 下巴明显打开，对镜看下颌", "cols": [{"ipa": "/e/", "kid": ["bed", "pen", "ten", "pet"], "adult": ["bed", "pen", "men", "ten", "head", "said", "bread", "pet"]}, {"ipa": "/æ/", "kid": ["bad", "pan", "man", "sad", "pat"], "adult": ["bad", "pan", "man", "tan", "had", "sad", "Brad", "pat"]}]}, {"id": "m3", "name": "/ɜː/ vs /ə/ vs /ʌ/", "tip": "长音重读 / 弱读最松 / 短促有力不圆唇", "cols": [{"ipa": "/ɜː/", "kid": ["bird", "girl", "work", "turn"], "adult": ["bird", "girl", "shirt", "work", "word", "turn", "burn", "nurse"]}, {"ipa": "/ə/", "kid": ["about", "teacher", "sofa", "banana"], "adult": ["ago", "about", "teacher", "doctor", "sofa", "banana", "camera", "soda"]}, {"ipa": "/ʌ/", "kid": ["cup", "bus", "sun", "come", "love"], "adult": ["cup", "bus", "sun", "luck", "love", "come", "money", "brother"]}]}, {"id": "m4", "name": "/ɒ/（美 /ɑː/） vs /ɔː/", "tip": "短促圆唇 vs 长音更收圆突出", "cols": [{"ipa": "/ɒ/", "kid": ["hot", "pot", "box", "fox", "clock"], "adult": ["hot", "pot", "lot", "box", "fox", "clock", "stop", "job"]}, {"ipa": "/ɔː/", "kid": ["saw", "walk", "talk", "door", "floor"], "adult": ["port", "bought", "law", "saw", "walk", "talk", "door", "floor"]}]}, {"id": "m5", "name": "/ʊ/ vs /uː/", "tip": "短促略圆 vs 长音收圆前突", "cols": [{"ipa": "/ʊ/", "kid": ["book", "look", "cook", "foot", "good"], "adult": ["book", "look", "cook", "foot", "good", "wood", "push", "pull"]}, {"ipa": "/uː/", "kid": ["food", "moon", "room", "school", "blue"], "adult": ["boot", "food", "moon", "pool", "room", "school", "blue", "true"]}]}, {"id": "m6", "name": "/eɪ/ vs /e/", "tip": "双元音要有滑动，不是静止长 /e/", "cols": [{"ipa": "/eɪ/", "kid": ["late", "gate", "rain", "tail"], "adult": ["late", "mate", "gate", "pain", "main", "rain", "sail", "tail"]}, {"ipa": "/e/", "kid": ["let", "get", "pen", "tell", "bell"], "adult": ["let", "met", "get", "pen", "men", "sell", "tell", "bell"]}]}, {"id": "m7", "name": "/aɪ/ vs /æ/", "tip": "起点下巴打开再滑向 /ɪ/，别用汉语「爱」顶替", "cols": [{"ipa": "/aɪ/", "kid": ["bike", "hike", "fine", "ride", "light"], "adult": ["light", "right", "sight", "bike", "hike", "fine", "mine", "ride"]}, {"ipa": "/æ/", "kid": ["rat", "sat", "back", "fan", "man"], "adult": ["lat", "rat", "sat", "back", "hack", "fan", "man", "rad"]}]}, {"id": "m8", "name": "/θ/ vs /ð/ vs /s/", "tip": "清咬舌 / 浊咬舌 / 舌尖后缩，咬舌不要把 /θ/ 读成 /s/", "cols": [{"ipa": "/θ/", "kid": ["think", "thank", "three", "bath", "mouth"], "adult": ["think", "thank", "three", "throw", "bath", "math", "teeth", "mouth"]}, {"ipa": "/ð/", "kid": ["this", "that", "they", "them", "brother"], "adult": ["this", "that", "they", "them", "there", "weather", "brother", "breathe"]}, {"ipa": "/s/", "kid": ["sink", "see", "face", "mouse"], "adult": ["sink", "sank", "see", "Sue", "bass", "mass", "face", "mouse"]}]}, {"id": "m9", "name": "/f/ vs /v/ vs /w/", "tip": "唇齿清擦 / 声带振动 / 双唇收圆滑出；重点对照 fan↔van、fine↔vine", "cols": [{"ipa": "/f/", "kid": ["fan", "fine", "fast", "leaf"], "adult": ["fan", "fine", "fast", "leaf", "safe", "wife", "coffee"]}, {"ipa": "/v/", "kid": ["van", "vest", "leave", "five"], "adult": ["van", "vine", "vest", "vote", "leave", "save", "five", "clever"]}, {"ipa": "/w/", "kid": ["wet", "we", "way", "water", "window"], "adult": ["wine", "west", "wet", "we", "way", "water", "window"]}]}, {"id": "m10", "name": "/n/ vs /ŋ/", "tip": "舌尖抵齿龈 vs 舌根抬软腭，后鼻音不读成 /n/ 或 /ŋg/", "cols": [{"ipa": "/n/", "kid": ["sun", "thin", "win", "pan", "ran"], "adult": ["sin", "sun", "thin", "win", "ban", "ran", "pan", "ton"]}, {"ipa": "/ŋ/", "kid": ["sing", "thing", "wing", "bang", "rang"], "adult": ["sing", "sung", "thing", "wing", "bang", "rang", "pang", "tongue"]}]}], "phonics_boards": [{"id": "p1", "name": "1. 短元音 CVC 词族", "rows": [{"item": "-at / -an / -ap", "ipa": "/æ/", "kid": ["cat", "bat", "hat", "mat", "man", "pan", "cap", "map"], "adult": ["cat", "bat", "hat", "mat", "flat", "man", "pan", "plan", "cap", "map", "clap", "trap"]}, {"item": "-ed / -en / -et", "ipa": "/e/", "kid": ["bed", "red", "pen", "ten", "hen", "pet", "net", "wet"], "adult": ["bed", "red", "shed", "pen", "ten", "hen", "pet", "net", "wet", "jet"]}, {"item": "-ig / -in / -ip", "ipa": "/ɪ/", "kid": ["big", "pig", "dig", "win", "pin", "lip", "tip", "ship"], "adult": ["big", "pig", "dig", "win", "pin", "spin", "lip", "tip", "ship", "flip"]}, {"item": "-og / -ot / -op", "ipa": "/ɒ/", "kid": ["dog", "log", "hot", "pot", "top", "hop", "stop", "shop"], "adult": ["dog", "log", "frog", "hot", "pot", "spot", "top", "hop", "stop", "shop"]}, {"item": "-ug / -un / -ut", "ipa": "/ʌ/", "kid": ["bug", "hug", "rug", "sun", "run", "fun", "cut", "nut"], "adult": ["bug", "hug", "rug", "sun", "run", "fun", "cut", "nut", "shut"]}]}, {"id": "p2", "name": "2. 魔法 E（Magic E）", "rows": [{"item": "a_e /eɪ/", "ipa": "/eɪ/", "kid": ["cake", "make", "bake", "lake", "name", "game"], "adult": ["cake", "make", "bake", "lake", "name", "game", "same", "date", "plate", "plane", "trade", "grade"]}, {"item": "i_e /aɪ/", "ipa": "/aɪ/", "kid": ["bike", "hike", "like", "time", "line", "kite"], "adult": ["bike", "hike", "like", "time", "line", "mine", "fine", "nine", "kite", "bite", "drive", "prize"]}, {"item": "o_e /əʊ/", "ipa": "/əʊ/", "kid": ["home", "hope", "note", "rose", "nose"], "adult": ["home", "hope", "note", "vote", "rose", "nose", "close", "globe", "stone", "smoke", "phone"]}, {"item": "u_e /juː/ · /uː/", "ipa": "/juː/", "kid": ["cute", "mute", "huge", "tube", "cube"], "adult": ["cute", "mute", "huge", "tube", "cube", "rule", "June", "flute", "tune", "excuse"]}]}, {"id": "p3", "name": "3. 辅音组合与连缀（Blends & Digraphs）", "rows": [{"item": "sh /ʃ/", "ipa": "/ʃ/", "kid": ["ship", "shop", "shell", "fish", "dish", "wish"], "adult": ["ship", "shop", "shell", "shirt", "shoe", "fish", "dish", "wish", "wash", "brush", "crash"]}, {"item": "ch / tch /tʃ/", "ipa": "/tʃ/", "kid": ["chip", "chin", "chair", "check", "match", "watch", "catch"], "adult": ["chip", "chin", "chess", "chair", "check", "match", "watch", "catch", "ditch", "pitch"]}, {"item": "th /θ/ · /ð/", "ipa": "/θ/", "kid": ["thin", "thick", "thumb", "this", "that", "father"], "adult": ["thin", "thick", "thumb", "thorn", "cloth", "path", "this", "that", "those", "father", "gather"]}, {"item": "ph /f/ · wh /w/", "ipa": "/f/", "kid": ["phone", "photo", "whale", "wheel", "white"], "adult": ["phone", "photo", "phase", "graph", "whale", "wheel", "wheat", "white", "whip", "whisper"]}, {"item": "ck /k/ · ng /ŋ/ · nk /ŋk/", "ipa": "/k/", "kid": ["duck", "luck", "sing", "king", "ring", "bank", "pink"], "adult": ["duck", "luck", "truck", "brick", "sing", "king", "ring", "spring", "bank", "pink", "drink", "think"]}, {"item": "l / r / s 连缀", "ipa": "", "kid": ["black", "clean", "flag", "glass", "plan", "slip", "sleep", "brain", "crab", "dress", "frog", "green", "prize", "train", "star", "swim"], "adult": ["black", "blank", "clean", "clear", "flag", "flame", "glass", "glad", "plan", "plate", "slip", "sleep", "brain", "brick", "crab", "crisp", "dress", "drink", "frog", "frame", "green", "grand", "prize", "print", "train", "track", "skirt", "skill", "smart", "smell", "snake", "snack", "spoon", "sport", "star", "storm", "swim", "swing"]}]}, {"id": "p4", "name": "4. 元音组合（Vowel Teams）", "rows": [{"item": "ai / ay /eɪ/", "ipa": "/eɪ/", "kid": ["rain", "train", "day", "play", "stay"], "adult": ["rain", "train", "paint", "wait", "claim", "day", "play", "stay", "clay", "spray"]}, {"item": "ee / ea /iː/", "ipa": "/iː/", "kid": ["tree", "free", "green", "sleep", "sheep", "tea", "sea", "read", "clean"], "adult": ["tree", "free", "green", "sleep", "sheep", "tea", "sea", "read", "clean", "speak", "dream", "team"]}, {"item": "igh / ie /aɪ/", "ipa": "/aɪ/", "kid": ["high", "night", "light", "right", "pie", "tie"], "adult": ["high", "night", "light", "fight", "right", "flight", "pie", "tie", "lie", "die"]}, {"item": "oa / ow /əʊ/", "ipa": "/əʊ/", "kid": ["boat", "coat", "road", "snow", "slow", "grow", "show", "yellow"], "adult": ["boat", "coat", "road", "soap", "toast", "goal", "snow", "slow", "grow", "show", "blow", "yellow"]}, {"item": "oo 长 /uː/ · 短 /ʊ/", "ipa": "/uː/", "kid": ["moon", "spoon", "room", "book", "cook", "look", "wood"], "adult": ["moon", "spoon", "room", "cool", "roof", "zoom", "book", "cook", "look", "hook", "wood", "wool"]}, {"item": "au / aw / al /ɔː/", "ipa": "/ɔː/", "kid": ["draw", "call", "fall", "tall", "wall", "walk", "talk"], "adult": ["auto", "haul", "pause", "fault", "draw", "claw", "lawn", "hawk", "call", "fall", "tall", "wall", "walk", "talk"]}, {"item": "oi / oy /ɔɪ/", "ipa": "/ɔɪ/", "kid": ["coin", "join", "point", "boy", "toy", "joy"], "adult": ["coin", "join", "point", "boil", "soil", "voice", "boy", "toy", "joy", "enjoy", "royal"]}, {"item": "ou / ow /aʊ/", "ipa": "/aʊ/", "kid": ["house", "mouse", "mouth", "cloud", "cow", "how", "now", "town", "brown"], "adult": ["house", "mouse", "mouth", "cloud", "round", "shout", "sound", "cow", "how", "now", "town", "brown", "crown"]}]}, {"id": "p5", "name": "5. R 音节与常见词尾", "rows": [{"item": "ar /ɑː/", "ipa": "/ɑː/", "kid": ["car", "park", "dark", "card", "hard", "farm", "start"], "adult": ["car", "park", "dark", "mark", "card", "hard", "farm", "barn", "start", "smart", "chart"]}, {"item": "or /ɔː/", "ipa": "/ɔː/", "kid": ["fork", "form", "storm", "sport", "short", "north"], "adult": ["fork", "pork", "cord", "form", "storm", "sport", "short", "north", "order", "corner"]}, {"item": "er / ir / ur /ɜː/", "ipa": "/ɜː/", "kid": ["bird", "girl", "turn", "burn", "hurt", "nurse"], "adult": ["term", "herd", "verb", "fern", "bird", "girl", "firm", "skirt", "third", "turn", "burn", "hurt", "surf", "nurse"]}, {"item": "air / are / ear /eə/", "ipa": "/eə/", "kid": ["hair", "pair", "chair", "fair", "care", "bear", "pear"], "adult": ["hair", "pair", "chair", "fair", "care", "dare", "rare", "share", "spare", "bear", "pear", "wear", "tear"]}, {"item": "-tion / -sion /ʃən/", "ipa": "/ʃən/", "kid": [], "adult": ["action", "nation", "station", "motion", "option", "section", "mission", "vision", "session"]}, {"item": "-ture / -ous / -ful / -le", "ipa": "", "kid": ["picture", "table", "apple", "little"], "adult": ["picture", "future", "nature", "culture", "famous", "nervous", "serious", "helpful", "careful", "hopeful", "table", "apple", "little", "bottle", "simple"]}]}], "ipa_extra": {"/m/": {"kid": ["map", "man", "mat", "moon"], "adult": ["map", "man", "mat", "milk", "moon", "mouse", "mother", "swim"]}, "/h/": {"kid": ["hat", "hen", "hot", "hand"], "adult": ["hat", "hello", "hen", "hot", "house", "hand", "head", "happy"]}, "/z/": {"kid": ["zoo", "zip"], "adult": ["zoo", "zip", "is", "rose", "eyes", "buzz", "size", "lazy"]}, "/j/": {"kid": ["yes", "yellow"], "adult": ["yes", "yellow", "you", "young", "joy", "June", "yogurt"]}, "/dʒ/": {"kid": ["jump", "jam"], "adult": ["jump", "gem", "jam", "joy", "bridge", "page", "giant"]}, "/ʒ/": {"kid": [], "adult": ["measure", "vision", "pleasure", "treasure"]}, "/ʊə/": {"kid": [], "adult": ["poor", "tour", "sure"]}, "/tr/": {"kid": ["tree", "train", "truck"], "adult": ["tree", "train", "truck", "try", "track", "true"]}, "/dr/": {"kid": ["dress", "drum", "drink"], "adult": ["dress", "drum", "drink", "dream", "drop", "drive"]}, "/ts/": {"kid": ["cats", "hats"], "adult": ["cats", "hats", "bats", "lots", "bits", "spots"]}, "/dz/": {"kid": ["beds", "hands"], "adult": ["beds", "hands", "heads", "birds", "words", "kids"]}}, "selftests": [{"id": "s1", "type": "choose", "level": "kid", "title": "① 听音 / 看词挑不同发音", "prompt": "read / head / seat / meat —— 哪一个不是 /iː/？", "say": ["read", "head", "seat", "meat"], "options": ["read", "head", "seat", "meat"], "answer": "head", "ipa": "/e/", "explain": "head /hed/ 是 /e/；read /riːd/、seat /siːt/、meat /miːt/ 都是 /iː/。"}, {"id": "s2a", "type": "choose", "level": "adult", "title": "② 拼读反推（1/5）", "prompt": "/trʌk/ 对应哪个词？", "say": [], "options": ["truck", "track", "trick", "drag"], "answer": "truck", "ipa": "/tr/", "explain": "/trʌk/ = tr + u + ck → truck；track 是 /træk/，trick 是 /trɪk/。"}, {"id": "s2b", "type": "choose", "level": "adult", "title": "② 拼读反推（2/5）", "prompt": "/ʃɜːrt/ 对应哪个词？", "say": [], "options": ["shirt", "short", "shoot", "sheet"], "answer": "shirt", "ipa": "/ɜː/", "explain": "英式 RP 常记 /ʃɜːt/，美式带卷舌 /ʃɜːrt/，答案为 shirt；short 是 /ʃɔːt/。"}, {"id": "s2c", "type": "choose", "level": "adult", "title": "② 拼读反推（3/5）", "prompt": "/flɔːr/ 对应哪个词？", "say": [], "options": ["floor", "flour", "flower", "follow"], "answer": "floor", "ipa": "/ɔː/", "explain": "/flɔːr/ → floor；flour / flower 常读 /ˈflaʊə/（/aʊ/）。"}, {"id": "s2d", "type": "choose", "level": "adult", "title": "② 拼读反推（4/5）", "prompt": "/kɔɪn/ 对应哪个词？", "say": [], "options": ["coin", "corn", "cone", "join"], "answer": "coin", "ipa": "/ɔɪ/", "explain": "/kɔɪn/ → coin；/ɔɪ/ 圆唇起、展唇收；corn 是 /kɔːn/，cone 是 /kəʊn/。"}, {"id": "s2e", "type": "choose", "level": "adult", "title": "② 拼读反推（5/5）", "prompt": "/ˈsteɪʃn/ 对应哪个词？", "say": [], "options": ["station", "action", "nation", "motion"], "answer": "station", "ipa": "/eɪ/", "explain": "/ˈsteɪʃn/ → station（/steɪ/ + -tion /ʃən/）；action 是 /ˈækʃn/。"}, {"id": "s3a", "type": "link", "level": "adult", "title": "③ 快速连读（1/3）", "prompt": "pack a bag", "say": ["pack a bag"], "ipa": "/pæk‿ə bæɡ/", "explain": "pack 尾 /k/ 直接接 a 的元音，中间不停顿、不加 /ə/；重音落在 pack 和 bag 上。"}, {"id": "s3b", "type": "link", "level": "adult", "title": "③ 快速连读（2/3）", "prompt": "get a bike", "say": ["get a bike"], "ipa": "/ɡet‿ə baɪk/", "explain": "get 尾 /t/ 轻接 a，bike /aɪ/ 滑动到位，别把 get 读成 /ɡetə/。"}, {"id": "s3c", "type": "link", "level": "adult", "title": "③ 快速连读（3/3）", "prompt": "turn it on", "say": ["turn it on"], "ipa": "/tɜːn‿ɪt‿ɒn/", "explain": "turn 尾 /n/ 连到 it，it 尾 /t/ 连到 on；美式 turn 带卷舌 /tɜːrn/。"}]}, "ipa_words": {"/iː/": {"kid": ["sheep", "seat", "beat", "team", "tree", "free", "green", "sleep", "tea", "sea", "read", "clean", "see", "me"], "adult": ["sheep", "seat", "beat", "feel", "leave", "cheap", "peach", "team", "tree", "free", "green", "sleep", "tea", "sea", "read", "clean", "speak", "dream", "see", "me"]}, "/ɪ/": {"kid": ["ship", "sit", "bit", "chip", "big", "pig", "dig", "win", "pin", "lip", "tip"], "adult": ["ship", "sit", "bit", "fill", "live", "chip", "pitch", "Tim", "big", "pig", "dig", "win", "pin", "spin", "lip", "tip", "flip"]}, "/e/": {"kid": ["bed", "pen", "ten", "pet", "let", "get", "tell", "bell", "red", "hen", "net", "wet", "egg"], "adult": ["bed", "pen", "men", "ten", "head", "said", "bread", "pet", "let", "met", "get", "sell", "tell", "bell", "red", "shed", "hen", "net", "wet", "jet", "egg"]}, "/æ/": {"kid": ["bad", "pan", "man", "sad", "pat", "rat", "sat", "back", "fan", "cat", "bat", "hat", "mat", "cap", "map", "bag"], "adult": ["bad", "pan", "man", "tan", "had", "sad", "Brad", "pat", "lat", "rat", "sat", "back", "hack", "fan", "rad", "cat", "bat", "hat", "mat", "flat", "plan", "cap", "map", "clap", "trap", "bag"]}, "/ɜː/": {"kid": ["bird", "girl", "work", "turn", "burn", "hurt", "nurse", "her"], "adult": ["bird", "girl", "shirt", "work", "word", "turn", "burn", "nurse", "term", "herd", "verb", "fern", "firm", "skirt", "third", "hurt", "surf", "her"]}, "/ə/": {"kid": ["about", "teacher", "sofa", "banana"], "adult": ["ago", "about", "teacher", "doctor", "sofa", "banana", "camera", "soda"]}, "/ʌ/": {"kid": ["cup", "bus", "sun", "come", "love", "bug", "hug", "rug", "run", "fun", "cut", "nut"], "adult": ["cup", "bus", "sun", "luck", "love", "come", "money", "brother", "bug", "hug", "rug", "run", "fun", "cut", "nut", "shut"]}, "/ɑː/": {"kid": ["car", "park", "dark", "card", "hard", "farm", "start", "father"], "adult": ["car", "park", "dark", "mark", "card", "hard", "farm", "barn", "start", "smart", "chart", "father"]}, "/ɒ/": {"kid": ["hot", "pot", "box", "fox", "clock", "dog", "log", "top", "hop", "stop", "shop"], "adult": ["hot", "pot", "lot", "box", "fox", "clock", "stop", "job", "dog", "log", "frog", "spot", "top", "hop", "shop"]}, "/ɔː/": {"kid": ["saw", "walk", "talk", "door", "floor", "draw", "call", "fall", "tall", "wall", "fork", "form", "storm", "sport", "short", "north", "ball"], "adult": ["port", "bought", "law", "saw", "walk", "talk", "door", "floor", "auto", "haul", "pause", "fault", "draw", "claw", "lawn", "hawk", "call", "fall", "tall", "wall", "fork", "pork", "cord", "form", "storm", "sport", "short", "north", "order", "corner", "ball"]}, "/ʊ/": {"kid": ["book", "look", "cook", "foot", "good", "put"], "adult": ["book", "look", "cook", "foot", "good", "wood", "push", "pull", "put"]}, "/uː/": {"kid": ["food", "moon", "room", "school", "blue", "spoon", "book", "cook", "look", "wood", "zoo"], "adult": ["boot", "food", "moon", "pool", "room", "school", "blue", "true", "spoon", "cool", "roof", "zoom", "book", "cook", "look", "hook", "wood", "wool", "zoo"]}, "/eɪ/": {"kid": ["late", "gate", "rain", "tail", "cake", "make", "bake", "lake", "name", "game", "train", "day", "play", "stay"], "adult": ["late", "mate", "gate", "pain", "main", "rain", "sail", "tail", "cake", "make", "bake", "lake", "name", "game", "same", "date", "plate", "plane", "trade", "grade", "train", "paint", "wait", "claim", "day", "play", "stay", "clay", "spray"]}, "/aɪ/": {"kid": ["bike", "hike", "fine", "ride", "light", "like", "time", "line", "kite", "high", "night", "right", "pie", "tie", "by"], "adult": ["light", "right", "sight", "bike", "hike", "fine", "mine", "ride", "like", "time", "line", "nine", "kite", "bite", "drive", "prize", "high", "night", "fight", "flight", "pie", "tie", "lie", "die", "by"]}, "/ɔɪ/": {"kid": ["coin", "join", "point", "boy", "toy", "joy"], "adult": ["coin", "join", "point", "boil", "soil", "voice", "boy", "toy", "joy", "enjoy", "royal"]}, "/əʊ/": {"kid": ["home", "hope", "note", "rose", "nose", "boat", "coat", "road", "snow", "slow", "grow", "show", "yellow", "go"], "adult": ["home", "hope", "note", "vote", "rose", "nose", "close", "globe", "stone", "smoke", "phone", "boat", "coat", "road", "soap", "toast", "goal", "snow", "slow", "grow", "show", "blow", "yellow", "go"]}, "/aʊ/": {"kid": ["house", "mouse", "mouth", "cloud", "cow", "how", "now", "town", "brown"], "adult": ["house", "mouse", "mouth", "cloud", "round", "shout", "sound", "cow", "how", "now", "town", "brown", "crown"]}, "/ɪə/": {"kid": ["ear", "here", "deer"], "adult": ["ear", "here", "deer"]}, "/eə/": {"kid": ["hair", "pair", "chair", "fair", "care", "bear", "pear", "air"], "adult": ["hair", "pair", "chair", "fair", "care", "dare", "rare", "share", "spare", "bear", "pear", "wear", "tear", "air"]}, "/ʊə/": {"kid": ["poor", "tour", "sure"], "adult": ["poor", "tour", "sure"]}, "/p/": {"kid": ["pig", "pen"], "adult": ["pig", "pen"]}, "/b/": {"kid": ["big", "bed"], "adult": ["big", "bed"]}, "/t/": {"kid": ["tea", "top"], "adult": ["tea", "top"]}, "/d/": {"kid": ["dog", "day"], "adult": ["dog", "day"]}, "/k/": {"kid": ["duck", "luck", "sing", "king", "ring", "bank", "pink", "cat", "key"], "adult": ["duck", "luck", "truck", "brick", "sing", "king", "ring", "spring", "bank", "pink", "drink", "think", "cat", "key"]}, "/g/": {"kid": ["go", "get"], "adult": ["go", "get"]}, "/f/": {"kid": ["fan", "fine", "fast", "leaf", "phone", "photo", "whale", "wheel", "white", "fish", "five"], "adult": ["fan", "fine", "fast", "leaf", "safe", "wife", "coffee", "phone", "photo", "phase", "graph", "whale", "wheel", "wheat", "white", "whip", "whisper", "fish", "five"]}, "/v/": {"kid": ["van", "vest", "leave", "five", "love"], "adult": ["van", "vine", "vest", "vote", "leave", "save", "five", "clever", "love"]}, "/θ/": {"kid": ["think", "thank", "three", "bath", "mouth", "thin", "thick", "thumb", "this", "that", "father"], "adult": ["think", "thank", "three", "throw", "bath", "math", "teeth", "mouth", "thin", "thick", "thumb", "thorn", "cloth", "path", "this", "that", "those", "father", "gather"]}, "/ð/": {"kid": ["this", "that", "they", "them", "brother"], "adult": ["this", "that", "they", "them", "there", "weather", "brother", "breathe"]}, "/s/": {"kid": ["sink", "see", "face", "mouse", "sun"], "adult": ["sink", "sank", "see", "Sue", "bass", "mass", "face", "mouse", "sun"]}, "/z/": {"kid": ["zoo", "zip"], "adult": ["zoo", "zip", "is", "rose", "eyes", "buzz", "size", "lazy"]}, "/ʃ/": {"kid": ["ship", "shop", "shell", "fish", "dish", "wish", "she"], "adult": ["ship", "shop", "shell", "shirt", "shoe", "fish", "dish", "wish", "wash", "brush", "crash", "she"]}, "/ʒ/": {"kid": ["measure", "vision"], "adult": ["measure", "vision", "pleasure", "treasure"]}, "/h/": {"kid": ["hat", "hello", "hen", "hot", "hand"], "adult": ["hat", "hello", "hen", "hot", "house", "hand", "head", "happy"]}, "/tʃ/": {"kid": ["chip", "chin", "chair", "check", "match", "watch", "catch"], "adult": ["chip", "chin", "chess", "chair", "check", "match", "watch", "catch", "ditch", "pitch"]}, "/dʒ/": {"kid": ["jump", "gem", "jam"], "adult": ["jump", "gem", "jam", "joy", "bridge", "page", "giant"]}, "/tr/": {"kid": ["tree", "train", "truck"], "adult": ["tree", "train", "truck", "try", "track", "true"]}, "/dr/": {"kid": ["dress", "drum", "drink"], "adult": ["dress", "drum", "drink", "dream", "drop", "drive"]}, "/ts/": {"kid": ["cats", "hats"], "adult": ["cats", "hats", "bats", "lots", "bits", "spots"]}, "/dz/": {"kid": ["beds", "hands"], "adult": ["beds", "hands", "heads", "birds", "words", "kids"]}, "/m/": {"kid": ["map", "man", "mat", "moon"], "adult": ["map", "man", "mat", "milk", "moon", "mouse", "mother", "swim"]}, "/n/": {"kid": ["sun", "thin", "win", "pan", "ran", "net"], "adult": ["sin", "sun", "thin", "win", "ban", "ran", "pan", "ton", "net"]}, "/ŋ/": {"kid": ["sing", "thing", "wing", "bang", "rang", "ng"], "adult": ["sing", "sung", "thing", "wing", "bang", "rang", "pang", "tongue", "ng"]}, "/l/": {"kid": ["leg", "ball"], "adult": ["leg", "ball"]}, "/r/": {"kid": ["red", "run"], "adult": ["red", "run"]}, "/j/": {"kid": ["yes", "yellow"], "adult": ["yes", "yellow", "you", "young", "joy", "June", "yogurt"]}, "/w/": {"kid": ["wet", "we", "way", "water", "window"], "adult": ["wine", "west", "wet", "we", "way", "water", "window"]}}};
+(function(){
+  var es=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+  var sel=function(id){return document.getElementById(id);};
+  var ALL=DATA.vowels.map(function(x){return Object.assign({kind:'vowel'},x);})
+    .concat(DATA.consonants.map(function(x){return Object.assign({kind:'consonant'},x);}));
+  var cats=[]; ALL.forEach(function(x){if(cats.indexOf(x.c)<0)cats.push(x.c);});
+  cats.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;sel('cat').appendChild(o);});
+  function gpcOf(x){return (x.gpc||[]).filter(function(g){return /^[a-z_]+@\d+$/.test(g);})
+    .map(function(g){var p=g.split('@');return p[0]+'(W'+p[1]+')';}).join('、')||'—';}
+  function fw(s){var a=String(s||'').split(/[,，/]/)[0].trim().split(/\s+/);return a[0]?a[0].toLowerCase():'';}
+  function card(x){
+    var isV=x.kind==='vowel';
+    return '<div class="card"><div class="hd"><span class="ipa">'+es(x.ipa)+'</span>'
+      +'<span class="badge '+(isV?'v':'c')+'">'+es(x.c)+'</span>'
+      +(x.voice?'<span class="badge">'+es(x.voice)+'</span>':'')
+      +'<button class="say phone" data-ipa="'+es(x.ipa)+'">🔉 纯音</button>'
+      +'<button class="say word" data-say="'+es(fw(x.ex))+'">🔊 '+es(fw(x.ex))+'</button></div>'
+      +'<div class="line"><b>例词：</b>'+es(x.ex)+'</div>'
+      +'<div class="line"><b>要领：</b>'+es(x.tip||x.note||'')+'</div>'
+      +'<div class="tip"><b>对应字素：</b>'+es(gpcOf(x))+(x.us?'<br/><b>🇺🇸 美式：</b>'+es(x.us):'')+'</div></div>';
+  }
+  function render(){
+    var k=sel('kind').value,c=sel('cat').value,kw=sel('q').value.trim().toLowerCase();
+    var list=ALL.filter(function(x){
+      if(k!=='all'&&x.kind!==k)return false;
+      if(c!=='all'&&x.c!==c)return false;
+      if(kw){var b=[x.ipa,x.c,x.ex,x.tip,x.note,x.us,(x.gpc||[]).join(' ')].join(' ').toLowerCase();if(b.indexOf(kw)<0)return false;}
+      return true;
+    });
+    sel('stat').textContent='显示 '+list.length+' / '+ALL.length+' 个音标';
+    sel('grid').innerHTML=list.map(card).join('');
+  }
+  var ST={'in_gpc':'✅ 已在 GPC','later':'⏭️ 后续阶段','exception':'⚠️ 多读例外'};
+  function renderTables(){
+    var st=sel('st').value,total=0,shown=0,html='';
+    DATA.sections.forEach(function(s){
+      var rs=s.rows.filter(function(r){total++;if(st!=='all'&&r.status!==st)return false;shown++;return true;});
+      if(!rs.length)return;
+      html+='<table><thead><tr><th style="width:26%">规律</th><th>音标</th><th style="width:22%">例词</th><th style="width:16%">覆盖状态</th><th>对应字素 / 说明</th></tr></thead><tbody>';
+      rs.forEach(function(r){
+        var g=(r.gpc||[]).filter(function(x){return /^[a-z_]+@\d+$/.test(x);}).map(function(x){var p=x.split('@');return p[0]+'(W'+p[1]+')';}).join('、');
+        html+='<tr><td><b>'+es(r.item)+'</b></td><td>'+es(r.ipa||'—')+'</td><td>'+es(r.ex)+'</td><td class="'+(r.status==='in_gpc'?'ok':(r.status==='later'?'later':'exc'))+'">'+ST[r.status]+'</td><td>'+es(g||r.note||'—')+'</td></tr>';
+      });
+      html+='</tbody></table>';
+    });
+    sel('tables').innerHTML=html;
+    sel('stStat').textContent='显示 '+shown+' / '+total+' 条规律';
+  }
+  sel('kind').addEventListener('change',function(){sel('cat').value='all';render();});
+  [sel('cat'),sel('q')].forEach(function(e){e.addEventListener('input',render);e.addEventListener('change',render);});
+  sel('st').addEventListener('change',renderTables);
+  document.getElementById('grid').addEventListener('click',function(e){
+    var p=e.target.closest('[data-ipa]');
+    if(p){if(window.speechSynthesis&&window.speechSynthesis.cancel)window.speechSynthesis.cancel();window.EnglishUpPhoneme.play(p.getAttribute('data-ipa'));return;}
+    var b=e.target.closest('[data-say]');
+    if(b&&window.EnglishUpVoice)window.EnglishUpVoice.speak(b.getAttribute('data-say'));
+  });
+  render();renderTables();
+
+  // ── 音标练习：分级词库 + 6 模式 + 错音本 / 打卡 ──
+  var WB=DATA.wordbank, IW=DATA.ipa_words;
+  var WK='ipa48-wrong-v1', DK='ipa48-done-v1', LV='ipa48-level-v1', WD='ipa48-words-v1', SD='ipa48-selftest-v1';
+  function loadSet(k){return new Set(window.EnglishUpProfile?window.EnglishUpProfile.get(k,[]):[]);}
+  var wrong=loadSet(WK), done=loadSet(DK), wordsDone=loadSet(WD), stDone=loadSet(SD);
+  function saveSet(k,s){if(window.EnglishUpProfile)window.EnglishUpProfile.set(k,Array.from(s));}
+  try{var savedLv=window.EnglishUpProfile?window.EnglishUpProfile.get(LV,''):'';if(savedLv==='kid'||savedLv==='adult')sel('plevel').value=savedLv;}catch(e){}
+  var answered=0, correct=0, streak=0, cur=null, timer=null, seqTimers=[];
+  var followCur=null, contrastCur=null, phonicsCur=null;
+  var MINIMAL=[
+    ['sheep','/iː/','ship','/ɪ/','长音拉足、短音放松',true],
+    ['bad','/æ/','bed','/e/','下巴开大 vs 一指开口',true],
+    ['full','/ʊ/','fool','/uː/','短促略圆 vs 长音收圆',true],
+    ['fan','/f/','van','/v/','唇齿清擦 vs 声带振动',true],
+    ['think','/θ/','sink','/s/','咬舌送气 vs 舌尖后缩',true],
+    ['think','/θ/','this','/ð/','清咬舌 vs 浊咬舌',true],
+    ['see','/s/','she','/ʃ/','舌尖近齿龈 vs 舌身后收',true],
+    ['cap','/p/','cab','/b/','词尾清爆破 vs 浊爆破',false],
+    ['tin','/t/','din','/d/','清舌尖弹 vs 浊舌尖弹',false],
+    ['light','/l/','right','/r/','舌尖抵齿龈 vs 卷舌不碰',false],
+    ['rice','/r/','lice','/l/','卷舌 vs 舌尖抵住',false],
+    ['catch','/tʃ/','cash','/ʃ/','先爆破再摩擦 vs 纯摩擦',false],
+    ['boat','/əʊ/','bought','/ɔː/','双元音滑动 vs 长单元音',false],
+    ['cat','/æ/','cut','/ʌ/','前低展唇 vs 中低不圆唇',true]
+  ];
+  var RANGES={
+    identify:[['all','全部 48'],['vowel','20 元音'],['consonant','28 辅音'],['wrong','错音本']],
+    minimal:[['all','全部对立组'],['wrong','错音本']],
+    contrast:[['all','全部 10 组'],['vowel','元音易混（1–7）'],['consonant','辅音易混（8–10）']],
+    phonics:[['all','全部 5 板块'],['p1','1 短元音 CVC'],['p2','2 魔法 E'],['p3','3 辅音组合与连缀'],['p4','4 元音组合'],['p5','5 R 音节与词尾']],
+    follow:[['all','全部 48']],
+    selftest:[['all','全部题目']]
+  };
+  function level(){return sel('plevel').value;}
+  function switchRange(){
+    var opts=RANGES[sel('pmode').value]||RANGES.identify;
+    var box=sel('prange'), old=box.value;
+    box.innerHTML=opts.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('');
+    if(opts.some(function(o){return o[0]===old;}))box.value=old;
+    var hint=sel('plevelHint');
+    hint.textContent=level()==='kid'
+      ? '儿童级：少量高频具体词，先听清、读准，不追词量'
+      : '成人级：完整核心词扩展，含易混对全量例词与高频词尾';
+  }
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function shuffle(a){return a.slice().sort(function(){return Math.random()-0.5;});}
+  function sayWord(s){if(window.EnglishUpVoice)window.EnglishUpVoice.speak(s);}
+  function playIpa(i){if(window.EnglishUpPhoneme)window.EnglishUpPhoneme.play(i);}
+  function clearSeq(){seqTimers.forEach(function(t){clearTimeout(t);});seqTimers=[];}
+  function saySeq(words){
+    clearSeq();
+    if(window.speechSynthesis&&window.speechSynthesis.cancel)window.speechSynthesis.cancel();
+    words.forEach(function(w,i){
+      seqTimers.push(window.setTimeout(function(){sayWord(w);},i*680));
+    });
+  }
+  function wordChips(words){
+    return '<div class="chips">'+words.map(function(w){
+      return '<button class="chip'+(wordsDone.has(w.toLowerCase())?' done':'')+'" type="button" data-say="'+es(w)+'">'+es(w)+'</button>';
+    }).join('')+'</div>';
+  }
+  function allLevelWords(lv){
+    var s=new Set();
+    WB.phonics_boards.forEach(function(b){b.rows.forEach(function(r){(r[lv]||[]).forEach(function(w){s.add(w.toLowerCase());});});});
+    return s;
+  }
+  function stItems(){return WB.selftests.filter(function(t){return level()==='adult'||t.level==='kid';});}
+  function scoreBar(){
+    var tw=allLevelWords(level()).size, its=stItems();
+    var sd=its.filter(function(t){return stDone.has(t.id);}).length;
+    var wd=wordsDone.size;
+    if(level()==='kid')wd=Array.from(wordsDone).filter(function(w){return allLevelWords('kid').has(w);}).length;
+    sel('pscore').innerHTML='<span>本轮已答 <b>'+answered+'</b></span><span>正确 <b>'+correct+'</b></span>'
+      +'<span>正确率 <b>'+(answered?Math.round(correct*100/answered):0)+'%</b></span>'
+      +'<span>连对 <b>'+streak+'</b></span><span>错音本 <b>'+wrong.size+'</b> 个</span>'
+      +'<span>拼读词打卡 <b>'+wd+'</b> / '+tw+'</span>'
+      +'<span>48 音标打卡 <b>'+done.size+'</b> / 48</span>'
+      +'<span>自测 <b>'+sd+'</b> / '+its.length+'</span>';
+  }
+  function pool(){
+    var r=sel('prange').value;
+    if(r==='wrong') return ALL.filter(function(x){return wrong.has(x.ipa);});
+    if(r==='all') return ALL;
+    return ALL.filter(function(x){return x.kind===r;});
+  }
+  function emptyBox(msg){
+    sel('pbody').innerHTML='<div class="qbox"><div class="qtip">'+es(msg)+'</div></div>';
+    sel('pstat').textContent='';scoreBar();
+  }
+  function renderFollow(){
+    var x=ALL.filter(function(a){return a.ipa===followCur;})[0]||ALL[0];
+    followCur=x.ipa;
+    var lv=level(), ws=(IW[x.ipa]||{})[lv]||[];
+    var note=ws.length?'':'<span class="later">（该音标仅成人级例词，可切成人级查看）</span>';
+    if(!ws.length)ws=[fw(x.ex)];
+    var dots=ALL.map(function(a,i){
+      return '<button class="dot '+(done.has(a.ipa)?'done':'')+(a.ipa===x.ipa?' cur':'')+'" data-i="'+i+'" title="'+es(a.ipa)+'">'+es(a.ipa.replace(/[:/]/g,''))+'</button>';
+    }).join('');
+    sel('pstat').textContent='跟读打卡 '+done.size+' / 48 · 当前 '+es(lv==='kid'?'👧 儿童级':'🧑 成人级')+'例词';
+    sel('pbody').innerHTML='<div class="qbox"><div class="qbig">'+es(x.ipa)+'</div>'
+      +'<div class="qtip">'+es(x.tip||x.note||'')+' ｜ 对应字素：<b>'+es(gpcOf(x))+'</b> '+note+'</div>'
+      +'<button class="playbig" id="pplay" type="button">🔉 听纯音</button> <button class="say word" id="pword" type="button">🔊 听例词</button>'
+      +'<div class="secttl" style="margin-top:14px">'+(lv==='kid'?'👧 儿童级':'🧑 成人级')+'拼读/例词（点词朗读）</div>'
+      +wordChips(ws)
+      +'<button class="btn2" id="pseq" type="button">▶ 连读本行（'+ws.length+' 词）</button>'
+      +'<div style="margin-top:12px"><button class="playbig" id="pdone" type="button">✓ 我读对了，打卡</button></div>'
+      +'<div class="dots">'+dots+'</div></div>';
+    playIpa(x.ipa);
+    sel('pbody').querySelector('#pplay').onclick=function(){playIpa(x.ipa);};
+    sel('pbody').querySelector('#pword').onclick=function(){sayWord(fw(x.ex));};
+    sel('pbody').querySelector('#pseq').onclick=function(){saySeq(ws);};
+    sel('pbody').querySelector('#pdone').onclick=function(){
+      done.add(x.ipa);saveSet(DK,done);
+      if(window.EnglishUpProfile)window.EnglishUpProfile.touch('ipa',x.ipa,x.ipa,'',null);
+      var idx=ALL.indexOf(x), next=null;
+      for(var i=0;i<ALL.length;i++){var c=ALL[(idx+1+i)%ALL.length];if(!done.has(c.ipa)){next=c;break;}}
+      followCur=next?next.ipa:x.ipa;
+      renderFollow();
+    };
+    Array.prototype.forEach.call(sel('pbody').querySelectorAll('.dot'),function(b){
+      b.onclick=function(){followCur=ALL[+b.getAttribute('data-i')].ipa;renderFollow();};
+    });
+  }
+  function renderContrast(){
+    var r=sel('prange').value;
+    var groups=WB.minimal_groups.filter(function(g){
+      if(r==='vowel')return +g.id.slice(1)<=7;
+      if(r==='consonant')return +g.id.slice(1)>=8;
+      return true;
+    });
+    var lv=level(), g=pick(groups);
+    if(groups.length>1&&g.id===contrastCur)g=pick(groups.filter(function(z){return z.id!==contrastCur;}));
+    contrastCur=g.id;
+    var cols=g.cols.map(function(c){return {ipa:c.ipa,words:(c[lv]||[]).slice()};});
+    var html='<div class="qbox" style="text-align:left"><div class="secttl">'+es((lv==='kid'?'👧 儿童级':'🧑 成人级')+' · '+g.name)+'</div>'
+      +'<div class="qtip" style="margin:0 0 8px">'+es(g.tip)+'</div><div class="cols">';
+    cols.forEach(function(c){
+      html+='<div class="col"><div class="colhd"><span class="ipa">'+es(c.ipa)+'</span>'
+        +'<button class="say" type="button" data-ipa="'+es(c.ipa)+'">🔉 纯音</button></div>'
+        +wordChips(c.words)+'</div>';
+    });
+    html+='</div><div class="secttl" style="margin-top:14px">🎧 听词归类：下面这个词属于哪个音标？</div>'
+      +'<button class="playbig" id="pplay" type="button">▶ 再听一次</button>'
+      +'<div class="opts">'+cols.map(function(c){
+        return '<button class="opt" data-ipa="'+es(c.ipa)+'" style="font-size:19px">'+es(c.ipa)+'</button>';}).join('')+'</div>'
+      +'<div class="fb" id="pfb"></div><div class="qtip">点上方词芯片可逐词跟读；点 🔉 可对比纯音。</div></div>';
+    sel('pbody').innerHTML=html;
+    sel('pstat').textContent='易混对 '+groups.length+' 组 · '+es(g.name)+' · 每列 '+cols.map(function(c){return c.words.length;}).join('/')+' 词';
+    var col=pick(cols), target=pick(col.words);
+    sayWord(target);
+    sel('pbody').querySelector('#pplay').onclick=function(){sayWord(target);};
+    Array.prototype.forEach.call(sel('pbody').querySelectorAll('.opts .opt'),function(b){
+      b.onclick=function(){
+        answered++;
+        var ok=b.getAttribute('data-ipa')===col.ipa;
+        if(ok){correct++;streak++;b.className='opt right';}else{streak=0;b.className='opt wrong';wrong.add(col.ipa);saveSet(WK,wrong);}
+        if(!ok)Array.prototype.forEach.call(sel('pbody').querySelectorAll('.opts .opt'),function(z){
+          if(z.getAttribute('data-ipa')===col.ipa)z.className='opt right';});
+        sel('pfb').className='fb '+(ok?'ok':'no');
+        sel('pfb').innerHTML=(ok?'✅ 对了！':'❌ 是 ')+'<b>'+es(target)+'</b> '+es(col.ipa)+' · '+es(g.tip);
+        scoreBar();
+        timer=setTimeout(renderPractice,1900);
+      };
+    });
+  }
+  function renderPhonics(){
+    var r=sel('prange').value, lv=level();
+    var boards=WB.phonics_boards.filter(function(b){return r==='all'||b.id===r;});
+    var rows=[];
+    boards.forEach(function(b){b.rows.forEach(function(row){
+      var ws=row[lv]||[];
+      if(ws.length)rows.push({b:b,r:row,ws:ws});
+    });});
+    if(!rows.length){emptyBox('当前分级没有可练的拼读行，切「成人级」可练高频词尾。');return;}
+    var ent=pick(rows);
+    if(rows.length>1&&ent.r.item===phonicsCur)ent=pick(rows.filter(function(z){return z.r.item!==phonicsCur;}));
+    phonicsCur=ent.r.item;
+    var total=allLevelWords(lv).size;
+    sel('pstat').textContent='自然拼读 '+boards.length+' 板块 / '+rows.length+' 行 · 本分级 '+total+' 个词';
+    sel('pbody').innerHTML='<div class="qbox" style="text-align:left">'
+      +'<div class="secttl">'+es((lv==='kid'?'👧 儿童级':'🧑 成人级')+' · '+ent.b.name)+'</div>'
+      +'<div class="qbig" style="font-size:28px">'+es(ent.r.item)
+      +(ent.r.ipa?' <button class="say" type="button" data-ipa="'+es(ent.r.ipa)+'">🔉 '+es(ent.r.ipa)+'</button>':'')+'</div>'
+      +'<div class="qtip">点词朗读，读准后点「打卡」；绿色 ✓ 表示已读过。</div>'
+      +wordChips(ent.ws)
+      +'<button class="btn2" id="pseq" type="button">▶ 连读本行（'+ent.ws.length+' 词）</button>'
+      +'<button class="btn2" id="pdone" type="button">✓ 本行读完了</button>'
+      +'<div class="qtip" id="pfb"></div></div>';
+    sel('pbody').querySelector('#pseq').onclick=function(){saySeq(ent.ws);};
+    sel('pbody').querySelector('#pdone').onclick=function(){
+      ent.ws.forEach(function(w){wordsDone.add(w.toLowerCase());
+        if(window.EnglishUpProfile)window.EnglishUpProfile.touch('ipa',w.toLowerCase(),w,'',null);});
+      saveSet(WD,wordsDone);
+      sel('pfb').innerHTML='✅ 已打卡本行 '+ent.ws.length+' 词，累计 '+wordsDone.size+' / '+total+' 词。';
+      scoreBar();
+      timer=setTimeout(renderPractice,1400);
+    };
+  }
+  function renderSelfTest(){
+    var items=stItems(), pending=items.filter(function(t){return !stDone.has(t.id);});
+    var t=pick(pending.length?pending:items);
+    if(!t){emptyBox('当前分级没有自测题。');return;}
+    var html='<div class="qbox" style="text-align:left"><div class="secttl">'+es((t.level==='kid'?'👧 儿童级 · ':'🧑 成人级 · ')+t.title)+'</div>'
+      +'<div class="qbig" style="font-size:26px">'+es(t.prompt)+'</div>';
+    if(t.type==='choose'){
+      html+='<button class="playbig" id="pplay" type="button">▶ 听题中所有词</button>'
+        +'<div class="opts">'+shuffle(t.options).map(function(o){
+          return '<button class="opt" data-w="'+es(o)+'" style="font-size:19px">'+es(o)+'</button>';}).join('')+'</div>'
+        +'<div class="fb" id="pfb"></div>';
+      sel('pbody').innerHTML=html;
+      saySeq(t.say.length?t.say:t.options);
+      sel('pbody').querySelector('#pplay').onclick=function(){saySeq(t.say.length?t.say:t.options);};
+      Array.prototype.forEach.call(sel('pbody').querySelectorAll('[data-w]'),function(b){
+        b.onclick=function(){
+          answered++;
+          var ok=b.getAttribute('data-w')===t.answer;
+          if(ok){correct++;streak++;b.className='opt right';}else{streak=0;b.className='opt wrong';wrong.add(t.ipa);saveSet(WK,wrong);}
+          if(!ok)Array.prototype.forEach.call(sel('pbody').querySelectorAll('[data-w]'),function(z){
+            if(z.getAttribute('data-w')===t.answer)z.className='opt right';});
+          stDone.add(t.id);saveSet(SD,stDone);
+          sel('pfb').className='fb '+(ok?'ok':'no');
+          sel('pfb').innerHTML=(ok?'✅ 对了！':'❌ 答案 ')+'<b>'+es(t.answer)+'</b> '+es(t.ipa)+' · '+es(t.explain);
+          scoreBar();
+          timer=setTimeout(renderPractice,2400);
+        };
+      });
+    }else{
+      html+='<div class="phrase">'+es(t.prompt)+'</div>'
+        +'<button class="playbig" id="pplay" type="button">▶ 听连读</button>'
+        +'<button class="btn2" id="preveal" type="button">👀 看连读提示</button>'
+        +'<div id="prev"></div></div>';
+      sel('pbody').innerHTML=html;
+      sayWord(t.prompt);
+      sel('pbody').querySelector('#pplay').onclick=function(){sayWord(t.prompt);};
+      sel('pbody').querySelector('#preveal').onclick=function(){
+        sel('prev').innerHTML='<div class="reveal"><b>'+es(t.ipa)+'</b><br/>'+es(t.explain)+'</div>';
+        stDone.add(t.id);saveSet(SD,stDone);scoreBar();
+      };
+    }
+    sel('pstat').textContent='专项自测 '+items.length+' 题 · 已完成 '+(items.length-pending.length)+' 题';
+  }
+  function renderPractice(){
+    if(timer){clearTimeout(timer);timer=null;}
+    clearSeq();
+    scoreBar();
+    var m=sel('pmode').value;
+    if(m==='follow'){renderFollow();return;}
+    if(m==='contrast'){renderContrast();return;}
+    if(m==='phonics'){renderPhonics();return;}
+    if(m==='selftest'){renderSelfTest();return;}
+    var p=pool();
+    if(m==='minimal'){
+      var pairs=MINIMAL.filter(function(g){return level()==='adult'||g[5];});
+      if(sel('prange').value==='wrong')pairs=pairs.filter(function(g){return wrong.has(g[1])||wrong.has(g[3]);});
+      if(!pairs.length){emptyBox('错音本里还没有对应的最小对立组，先去「听音辨标」练几题吧。');return;}
+      var g=pick(pairs), flip=Math.random()<0.5;
+      var target=flip?g[0]:g[2], tipa=flip?g[1]:g[3], other=flip?g[2]:g[0], oipa=flip?g[3]:g[1];
+      sel('pstat').textContent=(level()==='kid'?'👧 儿童级 ':'🧑 成人级 ')+'最小对立 '+pairs.length+' 组 · 听单词选对应的那个';
+      sel('pbody').innerHTML='<div class="qbox"><div class="qbig">🔊 听单词</div>'
+        +'<button class="playbig" id="pplay" type="button">▶ 再听一次</button>'
+        +'<div class="opts">'+shuffle([target,other]).map(function(z){
+          return '<button class="opt" data-w="'+es(z)+'" style="font-size:22px">'+es(z)+'</button>';}).join('')+'</div>'
+        +'<div class="fb" id="pfb"></div>'
+        +'<div class="qtip">对比纯音：<button class="say" data-ipa="'+es(tipa)+'">🔉 '+es(tipa)+'</button> '
+        +'<button class="say" data-ipa="'+es(oipa)+'">🔉 '+es(oipa)+'</button> · '+es(g[4])+'</div></div>';
+      sayWord(target);
+      sel('pbody').querySelector('#pplay').onclick=function(){sayWord(target);};
+      Array.prototype.forEach.call(sel('pbody').querySelectorAll('[data-w]'),function(b){
+        b.onclick=function(){
+          answered++;
+          var ok=b.getAttribute('data-w')===target;
+          if(ok){correct++;streak++;}else{streak=0;wrong.add(tipa);saveSet(WK,wrong);}
+          b.className='opt '+(ok?'right':'wrong');
+          sel('pfb').className='fb '+(ok?'ok':'no');
+          sel('pfb').innerHTML=(ok?'✅ 对了！':'❌ 是 ')+'<b>'+es(target)+'</b> '+es(tipa)+' vs '+es(other)+' '+es(oipa)+' · '+es(g[4]);
+          if(!ok){Array.prototype.forEach.call(sel('pbody').querySelectorAll('[data-w]'),function(z){
+            if(z.getAttribute('data-w')===target)z.className='opt right';});}
+          scoreBar();
+          timer=setTimeout(renderPractice,1600);
+        };
+      });
+      return;
+    }
+    if(!p.length){emptyBox('错音本为空，先切「全部 48」练几题，错的会自动收进来。');return;}
+    var t=pick(p), same=ALL.filter(function(x){return x.kind===t.kind&&x.ipa!==t.ipa;});
+    var others=shuffle(same).slice(0,3);
+    if(others.length<3){
+      var more=shuffle(ALL.filter(function(x){return x.ipa!==t.ipa&&!others.some(function(o){return o.ipa===x.ipa;});}));
+      others=others.concat(more.slice(0,3-others.length));
+    }
+    cur=t;
+    sel('pstat').textContent='范围 '+p.length+' 个音标 · 听纯音选对应音标';
+    sel('pbody').innerHTML='<div class="qbox"><div class="qbig">🔉 听纯音</div>'
+      +'<button class="playbig" id="pplay" type="button">▶ 再听一次</button>'
+      +'<div class="opts">'+shuffle([t].concat(others)).map(function(o){
+        return '<button class="opt" data-ipa="'+es(o.ipa)+'">'+es(o.ipa)+'</button>';}).join('')+'</div>'
+      +'<div class="fb" id="pfb"></div></div>';
+    playIpa(t.ipa);
+    sel('pbody').querySelector('#pplay').onclick=function(){playIpa(t.ipa);};
+    Array.prototype.forEach.call(sel('pbody').querySelectorAll('.opts .opt'),function(b){
+      b.onclick=function(){
+        answered++;
+        var ok=b.getAttribute('data-ipa')===t.ipa;
+        if(ok){correct++;streak++;b.className='opt right';wrong.delete(t.ipa);saveSet(WK,wrong);}
+        else{
+          streak=0;b.className='opt wrong';wrong.add(t.ipa);saveSet(WK,wrong);
+          Array.prototype.forEach.call(sel('pbody').querySelectorAll('.opts .opt'),function(z){
+            if(z.getAttribute('data-ipa')===t.ipa)z.className='opt right';});
+        }
+        sel('pfb').className='fb '+(ok?'ok':'no');
+        sel('pfb').innerHTML=(ok?'✅ 对了！':'❌ 听错了，正确是 ')+'<b>'+es(t.ipa)+'</b> · '+es(t.ex)+' · '+es(t.tip||t.note||'');
+        scoreBar();
+        timer=setTimeout(renderPractice,1600);
+      };
+    });
+  }
+  // 统一处理词芯片朗读与纯音按钮（词芯片不触发答题计时器）
+  sel('pbody').addEventListener('click',function(e){
+    var w=e.target.closest('[data-say]');
+    if(w){sayWord(w.getAttribute('data-say'));w.classList.add('done');return;}
+    var i=e.target.closest('[data-ipa]');
+    if(i&&!i.classList.contains('opt')){playIpa(i.getAttribute('data-ipa'));}
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.tab[data-view]'),function(t){
+    t.onclick=function(){
+      if(timer){clearTimeout(timer);timer=null;}
+      clearSeq();
+      Array.prototype.forEach.call(document.querySelectorAll('.tab[data-view]'),function(z){z.className='tab';});
+      Array.prototype.forEach.call(document.querySelectorAll('.view'),function(v){v.className='view';});
+      t.className='tab on';
+      sel(t.getAttribute('data-view')).className='view on';
+      if(t.getAttribute('data-view')==='practice')renderPractice();
+    };
+  });
+  sel('pmode').addEventListener('change',function(){switchRange();renderPractice();});
+  sel('prange').addEventListener('change',renderPractice);
+  sel('plevel').addEventListener('change',function(){
+    try{window.localStorage.setItem(LV,level());}catch(e){}
+    switchRange();renderPractice();
+  });
+  sel('pnext').addEventListener('click',renderPractice);
+  sel('pclear').addEventListener('click',function(){wrong.clear();saveSet(WK,wrong);renderPractice();});
+  switchRange();renderPractice();
+})();
+</script>
+<script>EnglishUpVoice.mount('.wrap', {sample:'cat'});</script>
+</body>
+</html>

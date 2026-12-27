@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>字母嵌入助记 · 渐隐演示（kids-week1）</title>
+<style>
+  :root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:24px;margin:0 0 6px} .sub{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 22px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:22px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+  .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .panel label{font-size:14px;font-weight:600}
+  input[type=range]{flex:1;min-width:220px;accent-color:var(--accent)}
+  .badge{display:inline-block;padding:4px 12px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:13px;font-weight:700}
+  .hint{color:var(--muted);font-size:13px;margin-top:10px;line-height:1.7}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 12px;text-align:center;transition:box-shadow .15s}
+  .tile:hover{box-shadow:0 8px 24px rgba(15,23,42,.10)}
+  .tile svg{width:100%;height:auto;display:block;cursor:pointer}
+  .stat{font-size:12px;color:var(--muted);margin-top:2px}
+  .btns{display:flex;gap:6px;justify-content:center;margin-top:8px}
+  .btns button{flex:1;border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:5px 0;font-size:12px;cursor:pointer;font-family:inherit}
+  .btns button:hover{background:#eef2ff}
+  .btns .ok{color:#15803d}.btns .no{color:#b91c1c}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:14px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+  footer{margin-top:30px;color:var(--muted);font-size:12px;line-height:1.8}
+  code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🖼️ 字母嵌入助记卡 · 随掌握度渐隐</h1>
+  <p class="sub">图片被裁进字母字形内部（letter-embedded picture mnemonic），指着图说首音；会读以后图片淡出，最终只剩普通墨字。<b>点卡片</b>听助记词，<b>✓/✗</b> 记一次读对/读错——这会真实更新该字素的掌握度与渐隐，和可解码性门禁、复习卡推荐是同一套数据。</p>
+
+  <div class="panel">
+    <div class="row">
+      <label for="slider">全局掌握度演示</label>
+      <span id="val" class="badge">0.00 · 学习中</span>
+      <input id="slider" type="range" min="0" max="1" step="0.01" value="0"/>
+      <button id="reset" style="border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-family:inherit">重置</button>
+    </div>
+    <div class="hint" id="fadehint">拖动滑块可预览四个渐隐阶梯；松开后在卡片上点 ✓/✗ 会按真实公式覆盖该卡的状态。</div>
+    <div class="legend">
+      <span><i class="dot" style="background:#f97316"></i>元音（橘）</span>
+      <span><i class="dot" style="background:#2563eb"></i>辅音（蓝）</span>
+      <span>阶梯：1.00 学习中 → 0.55 半淡出 → 0.25 将掌握 → 0 已掌握</span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    生成自 <code>data/build_mnemonics.py</code>；素材 <code>assets/mnemonics/*.svg</code>；规则真相源 <code>data/mnemonic-fade-rules.json</code>；掌握度公式与 <code>data/gpc_mastery.py</code>、<code>useGpcMastery.ts</code> 一致。<br/>
+    ⚠️ 助记词（snake / ant / …）只用于联想首音，<b>不进入拼读材料、白名单或验收词</b>，多数助记词本身含尚未教过的字素。
+  </footer>
+</div>
+<script>var SVG = {"s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"s snake\">\n  <defs>\n    <clipPath id=\"clip-d-s\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">s</text></clipPath>\n    <linearGradient id=\"grad-d-s\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-s)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-s)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"s\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-s)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🐍</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">s</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/s/ · snake</text>\n</svg>", "a": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"a ant\">\n  <defs>\n    <clipPath id=\"clip-d-a\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">a</text></clipPath>\n    <linearGradient id=\"grad-d-a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f97316\"/><stop offset=\"1\" stop-color=\"#fb923c\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-a)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-a)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"a\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-a)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🐜</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.4\" paint-order=\"stroke\">a</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#c2410c\" font-family=\"Arial, Helvetica, sans-serif\">/æ/ · ant</text>\n</svg>", "t": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"t tiger\">\n  <defs>\n    <clipPath id=\"clip-d-t\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">t</text></clipPath>\n    <linearGradient id=\"grad-d-t\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-t)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-t)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"t\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-t)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🐯</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">t</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/t/ · tiger</text>\n</svg>", "i": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"i ink\">\n  <defs>\n    <clipPath id=\"clip-d-i\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">i</text></clipPath>\n    <linearGradient id=\"grad-d-i\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f97316\"/><stop offset=\"1\" stop-color=\"#fb923c\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-i)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-i)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"i\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-i)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🖊️</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.4\" paint-order=\"stroke\">i</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#c2410c\" font-family=\"Arial, Helvetica, sans-serif\">/ɪ/ · ink</text>\n</svg>", "p": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"p pig\">\n  <defs>\n    <clipPath id=\"clip-d-p\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">p</text></clipPath>\n    <linearGradient id=\"grad-d-p\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-p)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-p)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"p\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-p)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🐷</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">p</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/p/ · pig</text>\n</svg>", "n": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"n net\">\n  <defs>\n    <clipPath id=\"clip-d-n\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">n</text></clipPath>\n    <linearGradient id=\"grad-d-n\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-n)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-n)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"n\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-n)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🕸️</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">n</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/n/ · net</text>\n</svg>", "c": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"c cat\">\n  <defs>\n    <clipPath id=\"clip-d-c\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">c</text></clipPath>\n    <linearGradient id=\"grad-d-c\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-c)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-c)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"c\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-c)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🐱</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">c</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/k/ · cat</text>\n</svg>", "k": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"k kite\">\n  <defs>\n    <clipPath id=\"clip-d-k\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">k</text></clipPath>\n    <linearGradient id=\"grad-d-k\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-k)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-k)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"k\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-k)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🪁</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">k</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/k/ · kite</text>\n</svg>", "b": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"b ball\">\n  <defs>\n    <clipPath id=\"clip-d-b\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">b</text></clipPath>\n    <linearGradient id=\"grad-d-b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-b)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-b)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"b\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-b)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">⚽</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">b</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/b/ · ball</text>\n</svg>", "h": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"h hat\">\n  <defs>\n    <clipPath id=\"clip-d-h\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">h</text></clipPath>\n    <linearGradient id=\"grad-d-h\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-h)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-h)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"h\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-h)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🎩</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">h</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/h/ · hat</text>\n</svg>", "m": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"m monkey\">\n  <defs>\n    <clipPath id=\"clip-d-m\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">m</text></clipPath>\n    <linearGradient id=\"grad-d-m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-m)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-m)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"m\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-m)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🐵</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">m</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/m/ · monkey</text>\n</svg>", "r": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"r rabbit\">\n  <defs>\n    <clipPath id=\"clip-d-r\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">r</text></clipPath>\n    <linearGradient id=\"grad-d-r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-r)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-r)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"r\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-r)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🐰</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">r</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/r/ · rabbit</text>\n</svg>", "f": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"f fish\">\n  <defs>\n    <clipPath id=\"clip-d-f\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">f</text></clipPath>\n    <linearGradient id=\"grad-d-f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-f)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-f)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"f\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-f)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🐟</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">f</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/f/ · fish</text>\n</svg>", "v": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"v van\">\n  <defs>\n    <clipPath id=\"clip-d-v\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">v</text></clipPath>\n    <linearGradient id=\"grad-d-v\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-v)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-v)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"v\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-v)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🚐</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">v</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/v/ · van</text>\n</svg>", "g": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"g goat\">\n  <defs>\n    <clipPath id=\"clip-d-g\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">g</text></clipPath>\n    <linearGradient id=\"grad-d-g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-g)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-g)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"g\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-g)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🐐</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">g</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/g/ · goat</text>\n</svg>", "l": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"l leg\">\n  <defs>\n    <clipPath id=\"clip-d-l\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">l</text></clipPath>\n    <linearGradient id=\"grad-d-l\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-l)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-l)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"l\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-l)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🦵</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">l</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/l/ · leg</text>\n</svg>", "w": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"w worm\">\n  <defs>\n    <clipPath id=\"clip-d-w\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">w</text></clipPath>\n    <linearGradient id=\"grad-d-w\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-w)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-w)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"w\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-w)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🪱</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">w</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/w/ · worm</text>\n</svg>", "d": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"d dog\">\n  <defs>\n    <clipPath id=\"clip-d-d\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">d</text></clipPath>\n    <linearGradient id=\"grad-d-d\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563eb\"/><stop offset=\"1\" stop-color=\"#60a5fa\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-d)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-d)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"d\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-d)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🐶</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" paint-order=\"stroke\">d</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1d4ed8\" font-family=\"Arial, Helvetica, sans-serif\">/d/ · dog</text>\n</svg>", "e": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 224\" role=\"img\" aria-label=\"e egg\">\n  <defs>\n    <clipPath id=\"clip-d-e\"><text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\">e</text></clipPath>\n    <linearGradient id=\"grad-d-e\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f97316\"/><stop offset=\"1\" stop-color=\"#fb923c\"/></linearGradient>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"200\" height=\"224\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <g clip-path=\"url(#clip-d-e)\">\n    <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-e)\" opacity=\"0.28\"/>\n    <g class=\"pic\" data-g=\"e\">\n      <rect x=\"0\" y=\"0\" width=\"200\" height=\"190\" fill=\"url(#grad-d-e)\" opacity=\"0.85\"/>\n      <text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"82\">🥚</text>\n    </g>\n  </g>\n  <text x=\"100\" y=\"160\" text-anchor=\"middle\" font-size=\"165\" font-weight=\"800\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.4\" paint-order=\"stroke\">e</text>\n  <text x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#c2410c\" font-family=\"Arial, Helvetica, sans-serif\">/e/ · egg</text>\n</svg>"};</script>
+<script>
+const ITEMS = [{"g": "s", "p": "/s/", "w": 1, "word": "snake", "cn": "蛇", "emoji": "🐍"}, {"g": "a", "p": "/æ/", "w": 1, "word": "ant", "cn": "蚂蚁", "emoji": "🐜"}, {"g": "t", "p": "/t/", "w": 1, "word": "tiger", "cn": "老虎", "emoji": "🐯"}, {"g": "i", "p": "/ɪ/", "w": 1, "word": "ink", "cn": "墨水", "emoji": "🖊️"}, {"g": "p", "p": "/p/", "w": 1, "word": "pig", "cn": "猪", "emoji": "🐷"}, {"g": "n", "p": "/n/", "w": 1, "word": "net", "cn": "网", "emoji": "🕸️"}, {"g": "c", "p": "/k/", "w": 1, "word": "cat", "cn": "猫", "emoji": "🐱"}, {"g": "k", "p": "/k/", "w": 1, "word": "kite", "cn": "风筝", "emoji": "🪁"}, {"g": "b", "p": "/b/", "w": 1, "word": "ball", "cn": "球", "emoji": "⚽"}, {"g": "h", "p": "/h/", "w": 1, "word": "hat", "cn": "帽子", "emoji": "🎩"}, {"g": "m", "p": "/m/", "w": 1, "word": "monkey", "cn": "猴子", "emoji": "🐵"}, {"g": "r", "p": "/r/", "w": 1, "word": "rabbit", "cn": "兔子", "emoji": "🐰"}, {"g": "f", "p": "/f/", "w": 1, "word": "fish", "cn": "鱼", "emoji": "🐟"}, {"g": "v", "p": "/v/", "w": 1, "word": "van", "cn": "面包车", "emoji": "🚐"}, {"g": "g", "p": "/g/", "w": 2, "word": "goat", "cn": "山羊", "emoji": "🐐"}, {"g": "l", "p": "/l/", "w": 2, "word": "leg", "cn": "腿", "emoji": "🦵"}, {"g": "w", "p": "/w/", "w": 2, "word": "worm", "cn": "虫", "emoji": "🪱"}, {"g": "d", "p": "/d/", "w": 3, "word": "dog", "cn": "狗", "emoji": "🐶"}, {"g": "e", "p": "/e/", "w": 3, "word": "egg", "cn": "蛋", "emoji": "🥚"}];
+const STEPS = [{"id": "learning", "min": 0.0, "max": 0.5, "opacity": 1.0, "label": "学习中", "hint": "图形完整嵌入字母，指着图说首音"}, {"id": "fading", "min": 0.5, "max": 0.75, "opacity": 0.55, "label": "半淡出", "hint": "图形变淡，先说字母音再看图确认"}, {"id": "fading", "min": 0.75, "max": 0.9, "opacity": 0.25, "label": "将掌握", "hint": "只剩淡淡轮廓，基本靠字母形解码"}, {"id": "mastered", "min": 0.9, "max": 1.01, "opacity": 0.0, "label": "已掌握", "hint": "图片完全淡出，与普通印刷字无异"}];
+const stats = {};
+ITEMS.forEach(it => stats[it.g] = {correct:0, wrong:0, streak:0, mastery:0, fade:1, status:'learning'});
+
+function recompute(s){
+  const a = s.correct + s.wrong;
+  s.mastery = 0.6*(s.correct+1)/(a+2) + 0.4*Math.min(s.streak,5)/5;
+  let step = STEPS.find(x => s.mastery >= x.min && s.mastery < x.max) || STEPS[STEPS.length-1];
+  if (step.id === 'mastered' && (s.streak < 3 || a < 4)) step = STEPS[2];
+  if (a < 2) step = STEPS[0];
+  s.status = step.id; s.fade = step.opacity;
+}
+function render(){
+  ITEMS.forEach(it => {
+    const s = stats[it.g];
+    document.querySelectorAll('.pic[data-g="'+it.g+'"]').forEach(el => el.style.opacity = s.fade);
+    const el = document.getElementById('stat-'+it.g);
+    if (el) el.textContent = s.mastery.toFixed(2)+' · '+statusLabel(s.status)+' · 图片 '+s.fade.toFixed(2);
+  });
+}
+function statusLabel(x){return {learning:'学习中',fading:'渐隐中',mastered:'已掌握'}[x] || x}
+function observe(g,q){
+  const s = stats[g], parts = [g];
+  if (q >= 3){ s.correct++; s.streak++; }
+  else { s.wrong++; s.streak = 0; }
+  if (window.EnglishUpProfile) {
+    const it = ITEMS.find(x => x.g === g);
+    window.EnglishUpProfile.touch('mnemonics', g, g, it ? it.word : '', q >= 3);
+  }
+  recompute(s); render(); updateBadge();
+}
+function updateBadge(){
+  const v = parseFloat(document.getElementById('slider').value);
+  const step = STEPS.find(x => v >= x.min && v < x.max) || STEPS[STEPS.length-1];
+  document.getElementById('val').textContent = v.toFixed(2)+' · '+step.label+' · 图片 '+step.opacity.toFixed(2);
+  document.getElementById('fadehint').textContent = step.hint + '（在卡片上点 ✓/✗ 可用真实公式单独更新该字素）';
+}
+function speak(word){ EnglishUpVoice.speak(word); }
+const grid = document.getElementById('grid');
+ITEMS.forEach(it => {
+  const t = document.createElement('div'); t.className='tile';
+  t.innerHTML = SVG[it.g] +
+    '<div class="stat" id="stat-'+it.g+'"></div>' +
+    '<div class="btns"><button class="ok" data-q="3">✓ 读对</button><button class="no" data-q="1">✗ 读错</button></div>' +
+    '<div class="stat">'+it.emoji+' '+it.cn+' · 第 '+it.w+' 周</div>';
+  t.querySelector('svg').addEventListener('click',()=>speak(it.word));
+  t.querySelectorAll('button').forEach(b => b.addEventListener('click',()=>observe(it.g,parseInt(b.dataset.q))));
+  grid.appendChild(t);
+});
+document.getElementById('slider').addEventListener('input',e=>{
+  const v = parseFloat(e.target.value);
+  ITEMS.forEach(it => { const el=document.querySelector('.pic[data-g="'+it.g+'"]'); if(el) el.style.opacity = (STEPS.find(x=>v>=x.min&&v<x.max)||STEPS[3]).opacity; });
+  updateBadge();
+});
+document.getElementById('reset').addEventListener('click',()=>{
+  ITEMS.forEach(it=>stats[it.g]={correct:0,wrong:0,streak:0,mastery:0,fade:1,status:'learning'});
+  document.getElementById('slider').value=0; render(); updateBadge();
+});
+render(); updateBadge();
+</script>
+<script>/*!
+ * english-up · 多档案隔离 + 记忆曲线复习调度（唯一真相源）
+ * ------------------------------------------------------------------
+ * 全局对象：window.EnglishUpProfile
+ *   - 一个浏览器里可建多个使用者档案（👧 孩子 A / 👧 孩子 B / 🧑 成人）
+ *   - 每个档案的打卡、错音本、错题本、发音设置、复习计划完全独立，互不覆盖
+ *   - 第一次启用时，把旧版全局 localStorage 记录自动迁移到「默认档案」（不删旧键）
+ *   - 记忆曲线：首次学完次日复习，之后 1 → 2 → 4 → 7 → 15 → 30 → 60 天递进；
+ *     答错回退两级并次日重来（艾宾浩斯间隔 + SM-2 简化）
+ *
+ * 用法：
+ *   EnglishUpProfile.get(k, d) / set(k, v)         替代 localStorage.getItem/setItem
+ *   EnglishUpProfile.touch(unit, id, label, cn, ok) 登记一次学习/复习结果
+ *   EnglishUpProfile.dueList() / stats()            取今日到期与统计
+ *   EnglishUpProfile.mountBar()                     六页通用顶部档案条（自动调用）
+ */
+(function (w) {
+  'use strict';
+  if (!w) return;
+
+  var INDEX_KEY = 'english-up-profiles-v1';
+  var REVIEW_KEY = 'review-v1';
+  var STEPS = [1, 2, 4, 7, 15, 30, 60];
+  var UNITS = {
+    topic:      { name: '主题词',   page: 'topic-spreads-demo.html' },
+    phonics:    { name: '拼读词卡', page: 'phonics-reader.html' },
+    frames:     { name: '高频句式', page: 'sentence-frames.html' },
+    ipa:        { name: '48 音标',  page: 'ipa48-demo.html' },
+    mnemonics:  { name: '字母助记', page: 'mnemonics-demo.html' },
+    articulation:{ name: '发音技巧', page: 'articulation-demo.html' }
+  };
+  // 旧版全局键：迁移到默认档案后仍保留原键，方便回滚
+  var LEGACY = [
+    'english-up-voice-v1', 'topic-cn-v1', 'topic-read-v1',
+    'phonics-cn-v1', 'phonics-read-v1', 'phonics-scheme-v1', 'ipa48-level-v1',
+    'frames-cn-v1', 'frames-read-v1', 'frames-practice-v1', 'frames-produce-v1',
+    'frames-scheme-v1', 'frames-wrong-v1',
+    'ipa48-wrong-v1', 'ipa48-done-v1', 'ipa48-words-v1', 'ipa48-selftest-v1',
+    'articulation-level-v1'
+  ];
+  var STORE_SYNC = [
+    { k: 'topic-read-v1', unit: 'topic' },
+    { k: 'phonics-read-v1', unit: 'phonics' },
+    { k: 'frames-read-v1', unit: 'frames' },
+    { k: 'ipa48-done-v1', unit: 'ipa' },
+    { k: 'ipa48-words-v1', unit: 'ipa' }
+  ];
+
+  function ls() { try { return w.localStorage; } catch (e) { return null; } }
+  function readRaw(k) { var s = ls(); return s ? s.getItem(k) : null; }
+  function writeRaw(k, v) { var s = ls(); if (s) { try { s.setItem(k, v); } catch (e) {} } }
+  function parse(s, d) { try { return s ? JSON.parse(s) : d; } catch (e) { return d; } }
+  function uid() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function readIndex() {
+    var x = parse(readRaw(INDEX_KEY), null);
+    if (!x || !Array.isArray(x.list) || !x.list.length) {
+      x = { list: [{ id: 'default', name: '默认档案', tier: 'kid', created: today() }], current: 'default', migrated: false };
+      writeRaw(INDEX_KEY, JSON.stringify(x));
+    }
+    return x;
+  }
+  function writeIndex(x) { writeRaw(INDEX_KEY, JSON.stringify(x)); }
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function addDays(base, n) {
+    var p = String(base || today()).split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    d.setDate(d.getDate() + n);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function diffDays(a, b) {
+    var pa = String(a).split('-'), pb = String(b).split('-');
+    var da = new Date(Number(pa[0]), Number(pa[1]) - 1, Number(pa[2]));
+    var db = new Date(Number(pb[0]), Number(pb[1]) - 1, Number(pb[2]));
+    return Math.round((db - da) / 86400000);
+  }
+
+  function migrate() {
+    var idx = readIndex();
+    if (idx.migrated) return;
+    for (var i = 0; i < LEGACY.length; i++) {
+      var k = LEGACY[i], old = readRaw(k);
+      if (old === null) continue;
+      var scoped = 'eu:p:default:' + k;
+      if (readRaw(scoped) === null) writeRaw(scoped, old);
+    }
+    idx.migrated = true;
+    writeIndex(idx);
+    syncStores('default');
+  }
+
+  function key(k) { return 'eu:p:' + readIndex().current + ':' + k; }
+  function get(k, d) { return parse(readRaw(key(k)), d); }
+  function set(k, v) {
+    writeRaw(key(k), JSON.stringify(v));
+    if (k === REVIEW_KEY && w.EnglishUpReview && w.EnglishUpReview.refresh) w.EnglishUpReview.refresh();
+  }
+  function current() { return readIndex().current; }
+  function list() { return readIndex().list.slice(); }
+  function currentProfile() {
+    var idx = readIndex();
+    for (var i = 0; i < idx.list.length; i++) if (idx.list[i].id === idx.current) return idx.list[i];
+    return idx.list[0];
+  }
+  function create(name, tier) {
+    var idx = readIndex();
+    var p = { id: uid(), name: String(name || '新档案').trim().slice(0, 20) || '新档案',
+              tier: tier === 'adult' ? 'adult' : 'kid', created: today() };
+    idx.list.push(p);
+    idx.current = p.id;
+    writeIndex(idx);
+    return p;
+  }
+  function switchTo(id) {
+    var idx = readIndex();
+    for (var i = 0; i < idx.list.length; i++) if (idx.list[i].id === id) {
+      idx.current = id; writeIndex(idx); return true;
+    }
+    return false;
+  }
+  function rename(id, name) {
+    var idx = readIndex(), n = String(name || '').trim().slice(0, 20);
+    if (!n) return false;
+    for (var i = 0; i < idx.list.length; i++) if (idx.list[i].id === id) { idx.list[i].name = n; writeIndex(idx); return true; }
+    return false;
+  }
+  function remove(id) {
+    var idx = readIndex();
+    if (idx.list.length <= 1 || id === 'default') return false;
+    idx.list = idx.list.filter(function (p) { return p.id !== id; });
+    if (idx.current === id) idx.current = idx.list[0].id;
+    writeIndex(idx);
+    // 删除该档案的全部隔离键
+    var prefix = 'eu:p:' + id + ':', s = ls();
+    if (s) {
+      var del = [];
+      for (var i = 0; i < s.length; i++) { var k = s.key(i); if (k && k.indexOf(prefix) === 0) del.push(k); }
+      for (var j = 0; j < del.length; j++) s.removeItem(del[j]);
+    }
+    return true;
+  }
+
+  function readReview(pid) {
+    var raw = readRaw('eu:p:' + (pid || current()) + ':' + REVIEW_KEY);
+    return parse(raw, {});
+  }
+  function writeReview(obj, pid) {
+    writeRaw('eu:p:' + (pid || current()) + ':' + REVIEW_KEY, JSON.stringify(obj));
+  }
+  function rid(unit, id) { return unit + '::' + String(id); }
+
+  /** ok=null 首次学习；ok=true 答对；ok=false 答错 */
+  function touch(unit, id, label, cn, ok) {
+    if (!UNITS[unit] || id == null || id === '') return null;
+    var all = readReview(), rk = rid(unit, id), t = today();
+    var r = all[rk] || { unit: unit, id: String(id), label: String(label || id), cn: String(cn || ''),
+                         step: -1, due: t, last: '', reps: 0, lapses: 0 };
+    // 同一天重复点读不推迟复习到期日（防止反复点读把曲线一直往后推）
+    if (ok === null && r.last === t) return r;
+    if (label) r.label = String(label);
+    if (cn) r.cn = String(cn);
+    r.last = t;
+    r.reps = (r.reps || 0) + 1;
+    if (ok === true) {
+      r.step = Math.min((r.step < 0 ? 0 : r.step) + 1, STEPS.length - 1);
+      r.due = addDays(t, STEPS[r.step]);
+    } else if (ok === false) {
+      r.step = Math.max((r.step < 0 ? 0 : r.step) - 2, 0);
+      r.lapses = (r.lapses || 0) + 1;
+      r.due = addDays(t, 1);
+    } else {
+      r.step = 0;
+      r.due = addDays(t, STEPS[0]);
+    }
+    all[rk] = r;
+    writeReview(all);
+    return r;
+  }
+  function grade(unit, id, ok) {
+    var all = readReview(), rk = rid(unit, id);
+    if (!all[rk]) return touch(unit, id, id, '', ok);
+    return touch(unit, all[rk].id, all[rk].label, all[rk].cn, ok);
+  }
+  function dueList(opts) {
+    opts = opts || {};
+    var t = today(), all = readReview(opts.pid), out = [];
+    for (var k in all) if (Object.prototype.hasOwnProperty.call(all, k)) {
+      var r = all[k];
+      if (r.due && r.due <= t) {
+        if (opts.unit && r.unit !== opts.unit) continue;
+        out.push(r);
+      }
+    }
+    out.sort(function (a, b) { return a.due === b.due ? a.unit.localeCompare(b.unit) : a.due.localeCompare(b.due); });
+    return out;
+  }
+  function stats() {
+    var t = today(), all = readReview(), s = { total: 0, due: 0, overdue: 0, learnedToday: 0, byUnit: {} };
+    for (var k in all) if (Object.prototype.hasOwnProperty.call(all, k)) {
+      var r = all[k];
+      s.total++;
+      s.byUnit[r.unit] = (s.byUnit[r.unit] || 0) + 1;
+      if (r.due <= t) { s.due++; if (r.due < t) s.overdue++; }
+      if (r.last === t) s.learnedToday++;
+    }
+    return s;
+  }
+  /** 把旧打卡集合同步进复习表：只补新条目，不覆盖已有的间隔与到期日 */
+  function syncStores(pid) {
+    var all = readReview(pid), t = today(), added = 0;
+    for (var i = 0; i < STORE_SYNC.length; i++) {
+      var spec = STORE_SYNC[i];
+      var arr = parse(readRaw('eu:p:' + (pid || current()) + ':' + spec.k), []);
+      if (!Array.isArray(arr)) continue;
+      for (var j = 0; j < arr.length; j++) {
+        var id = arr[j], rk = rid(spec.unit, id);
+        if (!all[rk]) {
+          all[rk] = { unit: spec.unit, id: String(id), label: String(id), cn: '',
+                      step: 0, due: t, last: '', reps: 1, lapses: 0 };
+          added++;
+        }
+      }
+    }
+    if (added) writeReview(all, pid);
+    return added;
+  }
+
+  function exportData() {
+    var idx = readIndex(), out = { app: 'english-up', version: 1, exportedAt: today(), profiles: {} };
+    for (var i = 0; i < idx.list.length; i++) {
+      var pid = idx.list[i].id, prefix = 'eu:p:' + pid + ':', bag = {}, s = ls();
+      if (s) for (var j = 0; j < s.length; j++) {
+        var k = s.key(j);
+        if (k && k.indexOf(prefix) === 0) bag[k.slice(prefix.length)] = parse(s.getItem(k), null);
+      }
+      out.profiles[pid] = { profile: idx.list[i], data: bag };
+    }
+    return JSON.stringify(out);
+  }
+  function importData(text) {
+    var obj = parse(text, null);
+    if (!obj || !obj.profiles) return 0;
+    var idx = readIndex(), n = 0;
+    for (var pid in obj.profiles) if (Object.prototype.hasOwnProperty.call(obj.profiles, pid)) {
+      var p = obj.profiles[pid], exists = idx.list.some(function (x) { return x.id === pid; });
+      if (!exists && p.profile && p.profile.name) { idx.list.push(p.profile); n++; }
+      var bag = p.data || {};
+      for (var k in bag) if (Object.prototype.hasOwnProperty.call(bag, k)) {
+        var target = 'eu:p:' + pid + ':' + k;
+        if (readRaw(target) === null) writeRaw(target, JSON.stringify(bag[k]));
+      }
+    }
+    writeIndex(idx);
+    return n;
+  }
+
+  // ---------- 六页通用的顶部档案条 ----------
+  var barMounted = false;
+  function mountBar() {
+    if (barMounted || !w.document) return;
+    barMounted = true;
+    var d = w.document;
+    function inject() {
+      if (!d.body || d.getElementById('eu-profile-bar')) return;
+      var s = stats(), p = currentProfile();
+      var bar = d.createElement('div');
+      bar.id = 'eu-profile-bar';
+      bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#0f172a;color:#f8fafc;'
+        + 'font:13px/1.4 system-ui,-apple-system,"Microsoft YaHei",sans-serif;display:flex;align-items:center;'
+        + 'gap:10px;padding:7px 14px;box-shadow:0 2px 8px rgba(15,23,42,.18);flex-wrap:wrap';
+      var opts = list().map(function (x) {
+        return '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>'
+          + (x.tier === 'adult' ? '🧑 ' : '👧 ') + esc(x.name) + '</option>';
+      }).join('');
+      bar.innerHTML = '<span style="opacity:.75">👤 使用者</span>'
+        + '<select id="eu-p-sel" style="border:1px solid #475569;background:#1e293b;color:#f8fafc;'
+        + 'border-radius:6px;padding:3px 8px;font-size:13px">' + opts + '</select>'
+        + '<button id="eu-p-add" type="button" style="border:1px solid #475569;background:#1e293b;color:#f8fafc;'
+        + 'border-radius:6px;padding:3px 9px;cursor:pointer">＋ 新建档案</button>'
+        + '<span style="flex:1"></span>'
+        + '<button id="eu-p-due" type="button" style="border:0;border-radius:999px;padding:4px 12px;cursor:pointer;'
+        + 'background:' + (s.due ? '#f59e0b' : '#334155') + ';color:' + (s.due ? '#1c1917' : '#e2e8f0')
+        + ';font-weight:700">🔔 今日待复习 ' + s.due + ' 项</button>'
+        + '<a href="review-hub.html" style="color:#93c5fd;text-decoration:none;font-weight:600">📅 复习中心 →</a>'
+        + ' <a href="/english-up/kids/labs" style="color:#cbd5e1;text-decoration:none;font-weight:600">← 工具箱</a>';
+      d.body.insertBefore(bar, d.body.firstChild);
+      if (parseInt(d.body.style.paddingTop || '0', 10) < 44) d.body.style.paddingTop = '46px';
+      var sel = d.getElementById('eu-p-sel');
+      sel.addEventListener('change', function () {
+        if (switchTo(sel.value)) w.location.reload();
+      });
+      d.getElementById('eu-p-add').addEventListener('click', function () {
+        var name = w.prompt('新使用者的名字（例如：妹妹 / 爸爸）：', '');
+        if (!name) return;
+        var tier = w.confirm('这是成人档案吗？\n确定 = 🧑 成人（默认全量）\n取消 = 👧 儿童（默认分级）') ? 'adult' : 'kid';
+        var p2 = create(name, tier);
+        if (p2) w.location.reload();
+      });
+      d.getElementById('eu-p-due').addEventListener('click', function () { w.location.href = 'review-hub.html'; });
+    }
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', inject);
+    else inject();
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  migrate();
+  syncStores();
+  if (!w.EnglishUpProfileNoBar) mountBar();
+
+  w.EnglishUpProfile = {
+    STEPS: STEPS, UNITS: UNITS, today: today, addDays: addDays, diffDays: diffDays,
+    key: key, get: get, set: set, list: list, current: current, currentProfile: currentProfile,
+    create: create, switchTo: switchTo, rename: rename, remove: remove,
+    touch: touch, grade: grade, dueList: dueList, stats: stats, syncStores: syncStores,
+    exportData: exportData, importData: importData, mountBar: mountBar
+  };
+})(window);
+
+/*!
+ * english-up · 少儿点读发音设置（唯一真相源）
+ * ------------------------------------------------------------------
+ * 用法：
+ *   1) 离线 demo：由 build_mnemonics.py / build_topic_spreads.py 内联进单文件 HTML
+ *   2) 网站：作为 /english-up/english-up-voice.js 由 VitePress head 引入
+ *   全局对象：window.EnglishUpVoice
+ *
+ * 设计要点：
+ *   - 只列 lang 以 en 开头的语音；按名字推断性别，默认「女声」
+ *   - 默认语速 0.70（比原来的 0.80 慢一档），音高 1.00 不变声
+ *   - 默认优先离线语音（file:// 打开也能读），可一键切「自然语音（需联网）」
+ *   - 设置存 localStorage，同一个浏览器里 demo / 网站各自记住自己的选择
+ *   - getVoices() 在 Chrome/Edge 异步填充，监听 voiceschanged 自动重选
+ */
+(function (w) {
+  'use strict';
+  if (!w) return;
+
+  var KEY = 'english-up-voice-v1'; // 无多档案模块时的回落键（站点 / 旧版兼容）
+  function storageKey() {
+    return (w.EnglishUpProfile && w.EnglishUpProfile.key)
+      ? w.EnglishUpProfile.key(KEY) : KEY;
+  }
+  var DEFAULTS = {
+    gender: 'female',   // female | male | all
+    voiceURI: '',       // 空 = 按偏好自动选
+    rate: 0.70,
+    pitch: 1.00,
+    preferLocal: true   // true=离线优先, false=自然语音优先
+  };
+
+  // 常见系统语音的性别线索（名称小写子串）。未知的一律标「未标注」，不猜测。
+  var FEMALE = ('zira|aria|jenny|ana|samantha|karen|victoria|serena|moira|tessa|fiona|susan|'
+    + 'allison|ava|zoe|salli|joanna|kimberly|kendra|ivy|emma|hazel|libby|sonya|michelle|'
+    + 'catherine|nora|clara|grace|lily|sophia|eva|female|google us english|女声').split('|');
+  var MALE = ('david|mark|guy|alex|daniel|george|ryan|oliver|thomas|james|william|benjamin|'
+    + 'richard|christopher|eric|paul|michael|google uk english male|male|男声').split('|');
+
+  var state = read();
+  var panels = [];
+  var readyCbs = [];
+  var lastText = '';
+  var ready = false;
+
+  function read() {
+    try {
+      return Object.assign({}, DEFAULTS, JSON.parse(w.localStorage.getItem(storageKey()) || '{}'));
+    } catch (e) { return Object.assign({}, DEFAULTS); }
+  }
+  function save() { try { w.localStorage.setItem(storageKey(), JSON.stringify(state)); } catch (e) {} }
+  function clamp(x, a, b) { return Math.min(b, Math.max(a, x)); }
+  function hasTTS() { return !!(w.speechSynthesis && w.SpeechSynthesisUtterance); }
+
+  function genderOf(name) {
+    var n = (name || '').toLowerCase();
+    if (/female|woman|girl|女声/.test(n)) return 'female';
+    if (/\bmale\b|\bman\b|\bboy\b|男声/.test(n)) return 'male';
+    for (var i = 0; i < FEMALE.length; i++) if (n.indexOf(FEMALE[i]) >= 0) return 'female';
+    for (var j = 0; j < MALE.length; j++) if (n.indexOf(MALE[j]) >= 0) return 'male';
+    return 'unknown';
+  }
+  function accentOf(lang) {
+    var s = (lang || '').toLowerCase();
+    if (s.indexOf('en-us') === 0) return '美式';
+    if (s.indexOf('en-gb') === 0) return '英式';
+    if (s.indexOf('en-au') === 0) return '澳式';
+    if (s.indexOf('en-ca') === 0) return '加式';
+    return s.indexOf('en') === 0 ? '英语' : '其他';
+  }
+  function genderLabel(g) { return { female: '女声', male: '男声', unknown: '未标注' }[g] || g; }
+
+  function voices() {
+    if (!hasTTS()) return [];
+    var all = [];
+    try { all = w.speechSynthesis.getVoices() || []; } catch (e) { return []; }
+    return all.filter(function (v) { return /^en([-_]|$)/i.test(v.lang || ''); })
+      .map(function (v) {
+        var name = v.name || '';
+        return {
+          voice: v,
+          voiceURI: v.voiceURI || name,
+          name: name,
+          lang: v.lang || 'en-US',
+          gender: genderOf(name),
+          accent: accentOf(v.lang),
+          natural: /natural|neural|online|premium|enhanced/i.test(name),
+          local: !!v.localService
+        };
+      });
+  }
+
+  function score(x) {
+    var s = 0;
+    if (x.local && state.preferLocal) s += 5;
+    if (x.natural && !state.preferLocal) s += 5;
+    if (x.local) s += 2;
+    if (x.natural) s += 1;
+    if (/^en[-_]us/i.test(x.lang)) s += 3;
+    else if (/^en[-_]gb/i.test(x.lang)) s += 2;
+    if (state.gender !== 'all' && x.gender === state.gender) s += 4;
+    return s;
+  }
+
+  function pick() {
+    var list = voices();
+    if (!list.length) return null;
+    var saved = state.voiceURI && list.filter(function (x) { return x.voiceURI === state.voiceURI; })[0];
+    if (saved) return saved;
+    var pool = state.gender === 'all' ? list : list.filter(function (x) { return x.gender === state.gender; });
+    // 选了女声但系统没有：退回全部英语语音，绝不悄悄换成男声；UI 会给出安装提示
+    if (!pool.length) pool = list;
+    return pool.slice().sort(function (a, b) { return score(b) - score(a); })[0];
+  }
+
+  function speak(text, opts) {
+    if (!text || !hasTTS()) return false;
+    opts = opts || {};
+    lastText = String(text);
+    var u = new w.SpeechSynthesisUtterance(lastText);
+    var v = pick();
+    if (v) { u.voice = v.voice; u.lang = v.lang; } else { u.lang = 'en-US'; }
+    u.rate = clamp(opts.rate != null ? opts.rate : state.rate, 0.4, 1.2);
+    u.pitch = clamp(opts.pitch != null ? opts.pitch : state.pitch, 0.5, 1.5);
+    u.volume = 1;
+    try { w.speechSynthesis.cancel(); } catch (e) {}
+    try { w.speechSynthesis.speak(u); } catch (e) { return false; }
+    return true;
+  }
+  function speakSlower() { if (lastText) return speak(lastText, { rate: Math.max(0.45, state.rate - 0.12) }); return false; }
+
+  function set(patch) {
+    Object.assign(state, patch || {});
+    state.rate = clamp(Number(state.rate) || DEFAULTS.rate, 0.5, 1.1);
+    state.pitch = clamp(Number(state.pitch) || DEFAULTS.pitch, 0.8, 1.3);
+    save(); refresh();
+  }
+  function reset() { state = Object.assign({}, DEFAULTS); save(); refresh(); }
+  function get() { return Object.assign({}, state); }
+  function onReady(cb) { if (ready) { try { cb(); } catch (e) {} } else readyCbs.push(cb); }
+  function refresh() { panels.forEach(function (f) { try { f(); } catch (e) {} }); }
+
+  /* ── 面板 UI ─────────────────────────────────────────────── */
+  var CSS = [
+    '.vs-panel{--vs-bg:#fff;--vs-ink:#1f2937;--vs-mut:#64748b;--vs-line:#e2e8f0;--vs-soft:#f8fafc;--vs-acc:#3451b2;',
+    'background:var(--vs-bg);color:var(--vs-ink);border:1px solid var(--vs-line);border-radius:14px;',
+    'padding:16px 18px;margin:0 0 20px;font:14px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}',
+    '.dark .vs-panel{--vs-bg:#1e2430;--vs-ink:#e5e9f0;--vs-mut:#94a3b8;--vs-line:#394152;--vs-soft:#252c3a;--vs-acc:#8fa8ff}',
+    '.vs-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}',
+    '.vs-title{font-weight:700;font-size:15px}.vs-state{font-size:12px;color:var(--vs-mut)}',
+    '.vs-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0}',
+    '.vs-f{display:flex;align-items:center;gap:8px;font-size:13px;flex:1;min-width:230px}',
+    '.vs-f>span{white-space:nowrap;color:var(--vs-mut)}',
+    '.vs-panel select,.vs-panel input[type=range]{font:inherit;color:var(--vs-ink);background:var(--vs-soft);',
+    'border:1px solid var(--vs-line);border-radius:8px;padding:5px 8px;flex:1;min-width:0}',
+    '.vs-panel input[type=range]{padding:0;accent-color:var(--vs-acc);height:22px}',
+    '.vs-val{font-size:12px;font-weight:700;color:var(--vs-acc);min-width:46px;text-align:right}',
+    '.vs-btns{gap:8px}.vs-panel button{border:1px solid var(--vs-line);background:var(--vs-soft);color:var(--vs-ink);',
+    'border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}',
+    '.vs-panel button:hover{border-color:var(--vs-acc)}.vs-panel button.vs-pri{background:var(--vs-acc);color:#fff;border-color:var(--vs-acc)}',
+    '.vs-chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--vs-mut);cursor:pointer;white-space:nowrap}',
+    '.vs-tip{font-size:12px;color:var(--vs-mut);line-height:1.7;margin:8px 0 0}',
+    '.vs-warn{font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:8px 12px;margin:8px 0 0}'
+  ].join('');
+
+  function ensureCSS() {
+    if (document.getElementById('english-up-voice-style')) return;
+    var s = document.createElement('style');
+    s.id = 'english-up-voice-style'; s.textContent = CSS;
+    (document.head || document.body).appendChild(s);
+  }
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+
+  function mount(target, opts) {
+    if (!w.document) return null;
+    opts = opts || {};
+    ensureCSS();
+    var host = typeof target === 'string' ? document.querySelector(target) : (target || null);
+    if (!host) {
+      // 没给容器时，插在最外层内容区之前；单文件 demo 与 VitePress 页面都适用
+      host = document.querySelector('.wrap, .vp-doc, main, body');
+    }
+    var box = el('div', 'vs-panel');
+    var head = el('div', 'vs-head');
+    var title = el('span', 'vs-title', opts.title || '🔊 发音设置');
+    var status = el('span', 'vs-state', '');
+    head.appendChild(title); head.appendChild(status); box.appendChild(head);
+
+    var row1 = el('div', 'vs-row');
+    var fG = el('label', 'vs-f'); fG.appendChild(el('span', '', '声音偏好'));
+    var selG = el('select');
+    [['female', '女声（默认）'], ['male', '男声'], ['all', '全部语音']].forEach(function (p) {
+      var o = el('option', '', p[1]); o.value = p[0]; selG.appendChild(o);
+    });
+    fG.appendChild(selG); row1.appendChild(fG);
+    var fV = el('label', 'vs-f'); fV.appendChild(el('span', '', '发音人'));
+    var selV = el('select'); fV.appendChild(selV); row1.appendChild(fV);
+    box.appendChild(row1);
+
+    var row2 = el('div', 'vs-row');
+    var fR = el('label', 'vs-f'); fR.appendChild(el('span', '', '语速'));
+    var rngR = el('input'); rngR.type = 'range'; rngR.min = '0.5'; rngR.max = '1.1'; rngR.step = '0.05';
+    var valR = el('b', 'vs-val', '');
+    fR.appendChild(rngR); fR.appendChild(valR); row2.appendChild(fR);
+    var fP = el('label', 'vs-f'); fP.appendChild(el('span', '', '音调'));
+    var rngP = el('input'); rngP.type = 'range'; rngP.min = '0.8'; rngP.max = '1.3'; rngP.step = '0.05';
+    var valP = el('b', 'vs-val', '');
+    fP.appendChild(rngP); fP.appendChild(valP); row2.appendChild(fP);
+    box.appendChild(row2);
+
+    var row3 = el('div', 'vs-row vs-btns');
+    var bTest = el('button', 'vs-pri', '🔊 试听一句');
+    var bSlow = el('button', '', '🐢 更慢重听');
+    var b06 = el('button', '', '慢速 0.60×');
+    var bReset = el('button', '', '↺ 恢复默认');
+    var chk = el('label', 'vs-chk');
+    var cb = el('input'); cb.type = 'checkbox';
+    chk.appendChild(cb); chk.appendChild(document.createTextNode('优先离线语音'));
+    [bTest, bSlow, b06, bReset, chk].forEach(function (x) { row3.appendChild(x); });
+    box.appendChild(row3);
+
+    var tip = el('p', 'vs-tip',
+      '发音人来自浏览器/系统自带的语音库，不上传任何音频；选择会被记住。'
+      + '想要更自然的女声，可在 Windows「设置 → 时间和语言 → 语音」添加 English (United States) 语音，'
+      + '或改用 Edge 浏览器获得 Aria / Jenny 等自然语音（取消勾选「优先离线语音」即可优先选用）。');
+    box.appendChild(tip);
+    var warn = el('p', 'vs-warn');
+    warn.style.display = 'none'; box.appendChild(warn);
+
+    // 放在宿主内容最前面
+    host.insertBefore(box, host.firstChild);
+
+    function fillVoices() {
+      var list = voices();
+      var cur = pick();
+      selV.innerHTML = '';
+      if (!list.length) {
+        var o = el('option', '', '浏览器未提供英语语音'); o.value = ''; selV.appendChild(o);
+      }
+      list.forEach(function (x) {
+        var o = el('option', '', x.name + ' · ' + genderLabel(x.gender) + ' · ' + x.accent
+          + (x.natural ? ' · 自然语音' : '') + (x.local ? ' · 离线' : ' · 在线'));
+        o.value = x.voiceURI; selV.appendChild(o);
+      });
+      if (cur) selV.value = cur.voiceURI;
+
+      var femaleCount = list.filter(function (x) { return x.gender === 'female'; }).length;
+      if (state.gender === 'female' && femaleCount === 0) {
+        warn.style.display = '';
+        warn.textContent = '⚠️ 当前浏览器没有识别到英语女声，已退回系统默认英语语音。'
+          + '添加英语语音包或换用 Edge 后，回到本页刷新即可出现女声选项。';
+      } else { warn.style.display = 'none'; warn.textContent = ''; }
+
+      status.textContent = '当前：' + (cur ? cur.name + '（' + genderLabel(cur.gender) + ' · ' + cur.accent + '）' : '系统默认')
+        + ' · ' + Number(state.rate).toFixed(2) + '×';
+      selG.value = state.gender;
+      rngR.value = String(state.rate); rngP.value = String(state.pitch);
+      valR.textContent = Number(state.rate).toFixed(2) + '×';
+      valP.textContent = Number(state.pitch).toFixed(2);
+      cb.checked = !!state.preferLocal;
+    }
+    panels.push(fillVoices);
+    fillVoices();
+
+    selG.addEventListener('change', function () { set({ gender: selG.value, voiceURI: '' }); });
+    selV.addEventListener('change', function () { set({ voiceURI: selV.value }); });
+    rngR.addEventListener('input', function () { set({ rate: parseFloat(rngR.value) }); });
+    rngP.addEventListener('input', function () { set({ pitch: parseFloat(rngP.value) }); });
+    cb.addEventListener('change', function () { set({ preferLocal: cb.checked, voiceURI: '' }); });
+    bTest.addEventListener('click', function () { speak(opts.sample || 'Hello! I see a rabbit.'); });
+    bSlow.addEventListener('click', function () { if (!speakSlower()) speak(opts.sample || 'Hello! I see a rabbit.'); });
+    b06.addEventListener('click', function () { set({ rate: 0.60 }); speak(opts.sample || 'Hello! I see a rabbit.'); });
+    bReset.addEventListener('click', reset);
+    return box;
+  }
+
+  function initVoices() {
+    var list = voices();
+    if (list.length && !ready) {
+      ready = true;
+      readyCbs.splice(0).forEach(function (cb) { try { cb(); } catch (e) {} });
+    }
+    refresh();
+  }
+  if (hasTTS()) {
+    w.speechSynthesis.addEventListener
+      ? w.speechSynthesis.addEventListener('voiceschanged', initVoices)
+      : (w.speechSynthesis.onvoiceschanged = initVoices);
+    // Chrome 有时不触发 voiceschanged，用一次短轮询兜底（最多 ~2 秒）
+    var tries = 0;
+    var timer = w.setInterval(function () {
+      tries++;
+      if (voices().length || tries > 20) { w.clearInterval(timer); initVoices(); }
+    }, 100);
+  }
+
+  w.EnglishUpVoice = {
+    get: get, set: set, reset: reset, voices: voices, pick: pick,
+    speak: speak, speakSlower: speakSlower, mount: mount, onReady: onReady, DEFAULTS: DEFAULTS
+  };
+})(typeof window !== 'undefined' ? window : null);
+</script>
+<script>EnglishUpVoice.mount('.wrap', {sample:'snake'});</script>
+</body>
+</html>

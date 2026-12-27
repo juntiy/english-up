@@ -1,0 +1,3543 @@
+{
+  "meta": {
+    "title": "DK 式主题视觉跨页（W1–W4）",
+    "weeks": 4,
+    "words": 95,
+    "copyright": "词条为通用英语词汇，取自自建参考性分级词库；配图为 Unicode emoji；不含任何 DK 插图、词表编排或例句。机制借鉴见 dk-method-map.json"
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "language": "I see a ___. 指认身边事物",
+      "skill": "看图说出 2 样东西，并能自己拼出其中的短词",
+      "frame": "I see a ___.",
+      "focus": "看图建立词义；本周只有 rabbit / pink 符合已学 14 个 GPC，其余都是听说词",
+      "spreads": [
+        {
+          "id": "W1.1",
+          "topic": "animals",
+          "cn": "动物",
+          "week": 1,
+          "items": [
+            {
+              "id": "W1.1.1",
+              "word": "bear",
+              "cn": "熊",
+              "grade": 1,
+              "emoji": "🐻",
+              "status": "violation",
+              "parts": [
+                "b",
+                "ear"
+              ],
+              "unmapped": [
+                "ear"
+              ],
+              "note": "",
+              "audio": "W1.1.1"
+            },
+            {
+              "id": "W1.1.2",
+              "word": "bird",
+              "cn": "鸟",
+              "grade": 1,
+              "emoji": "🐦",
+              "status": "violation",
+              "parts": [
+                "b",
+                "ir",
+                "d"
+              ],
+              "unmapped": [
+                "ir",
+                "d"
+              ],
+              "note": "",
+              "audio": "W1.1.2"
+            },
+            {
+              "id": "W1.1.3",
+              "word": "cow",
+              "cn": "奶牛",
+              "grade": 1,
+              "emoji": "🐄",
+              "status": "violation",
+              "parts": [
+                "c",
+                "ow"
+              ],
+              "unmapped": [
+                "ow"
+              ],
+              "note": "",
+              "audio": "W1.1.3"
+            },
+            {
+              "id": "W1.1.4",
+              "word": "dog",
+              "cn": "狗",
+              "grade": 1,
+              "emoji": "🐕",
+              "status": "violation",
+              "parts": [
+                "d",
+                "o",
+                "g"
+              ],
+              "unmapped": [
+                "d",
+                "o",
+                "g"
+              ],
+              "note": "",
+              "audio": "W1.1.4"
+            },
+            {
+              "id": "W1.1.5",
+              "word": "duck",
+              "cn": "鸭子",
+              "grade": 1,
+              "emoji": "🦆",
+              "status": "violation",
+              "parts": [
+                "d",
+                "u",
+                "ck"
+              ],
+              "unmapped": [
+                "d",
+                "u",
+                "ck"
+              ],
+              "note": "",
+              "audio": "W1.1.5"
+            },
+            {
+              "id": "W1.1.6",
+              "word": "elephant",
+              "cn": "大象",
+              "grade": 1,
+              "emoji": "🐘",
+              "status": "violation",
+              "parts": [
+                "e",
+                "l",
+                "e",
+                "p",
+                "h",
+                "a",
+                "n",
+                "t"
+              ],
+              "unmapped": [
+                "e",
+                "l",
+                "e"
+              ],
+              "note": "",
+              "audio": "W1.1.6"
+            },
+            {
+              "id": "W1.1.7",
+              "word": "fish",
+              "cn": "鱼",
+              "grade": 1,
+              "emoji": "🐟",
+              "status": "violation",
+              "parts": [
+                "f",
+                "i",
+                "sh"
+              ],
+              "unmapped": [
+                "sh"
+              ],
+              "note": "",
+              "audio": "W1.1.7"
+            },
+            {
+              "id": "W1.1.8",
+              "word": "horse",
+              "cn": "马",
+              "grade": 1,
+              "emoji": "🐎",
+              "status": "violation",
+              "parts": [
+                "h",
+                "or",
+                "s",
+                "e"
+              ],
+              "unmapped": [
+                "or",
+                "e"
+              ],
+              "note": "",
+              "audio": "W1.1.8"
+            },
+            {
+              "id": "W1.1.9",
+              "word": "lion",
+              "cn": "狮子",
+              "grade": 1,
+              "emoji": "🦁",
+              "status": "violation",
+              "parts": [
+                "l",
+                "i",
+                "o",
+                "n"
+              ],
+              "unmapped": [
+                "l",
+                "o"
+              ],
+              "note": "",
+              "audio": "W1.1.9"
+            },
+            {
+              "id": "W1.1.10",
+              "word": "monkey",
+              "cn": "猴子",
+              "grade": 1,
+              "emoji": "🐒",
+              "status": "violation",
+              "parts": [
+                "m",
+                "o",
+                "n",
+                "k",
+                "e",
+                "y"
+              ],
+              "unmapped": [
+                "o",
+                "e",
+                "y"
+              ],
+              "note": "",
+              "audio": "W1.1.10"
+            },
+            {
+              "id": "W1.1.11",
+              "word": "mouse",
+              "cn": "老鼠",
+              "grade": 1,
+              "emoji": "🐁",
+              "status": "violation",
+              "parts": [
+                "m",
+                "o",
+                "u_e",
+                "s"
+              ],
+              "unmapped": [
+                "o",
+                "u_e"
+              ],
+              "note": "",
+              "audio": "W1.1.11"
+            },
+            {
+              "id": "W1.1.12",
+              "word": "panda",
+              "cn": "熊猫",
+              "grade": 1,
+              "emoji": "🐼",
+              "status": "violation",
+              "parts": [
+                "p",
+                "a",
+                "n",
+                "d",
+                "a"
+              ],
+              "unmapped": [
+                "d"
+              ],
+              "note": "",
+              "audio": "W1.1.12"
+            },
+            {
+              "id": "W1.1.13",
+              "word": "rabbit",
+              "cn": "兔子",
+              "grade": 1,
+              "emoji": "🐇",
+              "status": "decodable",
+              "parts": [
+                "r",
+                "a",
+                "b",
+                "b",
+                "i",
+                "t"
+              ],
+              "unmapped": [],
+              "note": "",
+              "audio": "W1.1.13"
+            },
+            {
+              "id": "W1.1.14",
+              "word": "tiger",
+              "cn": "老虎",
+              "grade": 1,
+              "emoji": "🐅",
+              "status": "violation",
+              "parts": [
+                "t",
+                "i",
+                "g",
+                "er"
+              ],
+              "unmapped": [
+                "g",
+                "er"
+              ],
+              "note": "",
+              "audio": "W1.1.14"
+            }
+          ],
+          "decodable": [
+            "rabbit"
+          ],
+          "sight": [],
+          "listening": [
+            "bear",
+            "bird",
+            "cow",
+            "dog",
+            "duck",
+            "elephant",
+            "fish",
+            "horse",
+            "lion",
+            "monkey",
+            "mouse",
+            "panda",
+            "tiger"
+          ]
+        },
+        {
+          "id": "W1.2",
+          "topic": "colors",
+          "cn": "颜色",
+          "week": 1,
+          "items": [
+            {
+              "id": "W1.2.1",
+              "word": "black",
+              "cn": "黑色",
+              "grade": 1,
+              "emoji": "⚫",
+              "status": "violation",
+              "parts": [
+                "b",
+                "l",
+                "a",
+                "ck"
+              ],
+              "unmapped": [
+                "l",
+                "ck"
+              ],
+              "note": "",
+              "audio": "W1.2.1"
+            },
+            {
+              "id": "W1.2.2",
+              "word": "blue",
+              "cn": "蓝色",
+              "grade": 1,
+              "emoji": "🔵",
+              "status": "violation",
+              "parts": [
+                "b",
+                "l",
+                "ue"
+              ],
+              "unmapped": [
+                "l",
+                "ue"
+              ],
+              "note": "",
+              "audio": "W1.2.2"
+            },
+            {
+              "id": "W1.2.3",
+              "word": "brown",
+              "cn": "棕色",
+              "grade": 1,
+              "emoji": "🟤",
+              "status": "violation",
+              "parts": [
+                "b",
+                "r",
+                "ow",
+                "n"
+              ],
+              "unmapped": [
+                "ow"
+              ],
+              "note": "",
+              "audio": "W1.2.3"
+            },
+            {
+              "id": "W1.2.4",
+              "word": "color",
+              "cn": "颜色",
+              "grade": 1,
+              "emoji": "🎨",
+              "status": "violation",
+              "parts": [
+                "c",
+                "o",
+                "l",
+                "or"
+              ],
+              "unmapped": [
+                "o",
+                "l",
+                "or"
+              ],
+              "note": "",
+              "audio": "W1.2.4"
+            },
+            {
+              "id": "W1.2.5",
+              "word": "green",
+              "cn": "绿色",
+              "grade": 1,
+              "emoji": "🟢",
+              "status": "violation",
+              "parts": [
+                "g",
+                "r",
+                "ee",
+                "n"
+              ],
+              "unmapped": [
+                "g",
+                "ee"
+              ],
+              "note": "",
+              "audio": "W1.2.5"
+            },
+            {
+              "id": "W1.2.6",
+              "word": "grey",
+              "cn": "灰色",
+              "grade": 1,
+              "emoji": "🩶",
+              "status": "violation",
+              "parts": [
+                "g",
+                "r",
+                "e",
+                "y"
+              ],
+              "unmapped": [
+                "g",
+                "e",
+                "y"
+              ],
+              "note": "",
+              "audio": "W1.2.6"
+            },
+            {
+              "id": "W1.2.7",
+              "word": "orange",
+              "cn": "橙色",
+              "grade": 1,
+              "emoji": "🟠",
+              "status": "violation",
+              "parts": [
+                "or",
+                "a",
+                "ng",
+                "e"
+              ],
+              "unmapped": [
+                "or",
+                "ng",
+                "e"
+              ],
+              "note": "",
+              "audio": "W1.2.7"
+            },
+            {
+              "id": "W1.2.8",
+              "word": "pink",
+              "cn": "粉色",
+              "grade": 1,
+              "emoji": "🌸",
+              "status": "decodable",
+              "parts": [
+                "p",
+                "i",
+                "n",
+                "k"
+              ],
+              "unmapped": [],
+              "note": "",
+              "audio": "W1.2.8"
+            },
+            {
+              "id": "W1.2.9",
+              "word": "purple",
+              "cn": "紫色",
+              "grade": 1,
+              "emoji": "🟣",
+              "status": "violation",
+              "parts": [
+                "p",
+                "ur",
+                "p",
+                "l",
+                "e"
+              ],
+              "unmapped": [
+                "ur",
+                "l",
+                "e"
+              ],
+              "note": "",
+              "audio": "W1.2.9"
+            },
+            {
+              "id": "W1.2.10",
+              "word": "white",
+              "cn": "白色",
+              "grade": 1,
+              "emoji": "⚪",
+              "status": "violation",
+              "parts": [
+                "wh",
+                "i_e",
+                "t"
+              ],
+              "unmapped": [
+                "wh",
+                "i_e"
+              ],
+              "note": "",
+              "audio": "W1.2.10"
+            },
+            {
+              "id": "W1.2.11",
+              "word": "yellow",
+              "cn": "黄色",
+              "grade": 1,
+              "emoji": "🟡",
+              "status": "violation",
+              "parts": [
+                "y",
+                "e",
+                "l",
+                "l",
+                "ow"
+              ],
+              "unmapped": [
+                "y",
+                "e",
+                "l",
+                "l",
+                "ow"
+              ],
+              "note": "",
+              "audio": "W1.2.11"
+            }
+          ],
+          "decodable": [
+            "pink"
+          ],
+          "sight": [],
+          "listening": [
+            "black",
+            "blue",
+            "brown",
+            "color",
+            "green",
+            "grey",
+            "orange",
+            "purple",
+            "white",
+            "yellow"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1.1",
+          "skill": "词汇",
+          "name": "看图选词",
+          "instruction": "看图，从词框里圈出正确的词",
+          "questions": {
+            "E1.1.1": {
+              "emoji": "🐇",
+              "answer": "rabbit",
+              "options": [
+                "rabbit",
+                "pink"
+              ]
+            },
+            "E1.1.2": {
+              "emoji": "🌸",
+              "answer": "pink",
+              "options": [
+                "rabbit",
+                "pink"
+              ]
+            }
+          }
+        },
+        {
+          "id": "E1.2",
+          "skill": "听力",
+          "name": "听音指图",
+          "instruction": "家长点 TTS 或念出答案页的词，孩子只指图，不用读不用写",
+          "questions": {
+            "E1.2.1": {
+              "emoji": "🐻",
+              "answer": "bear"
+            },
+            "E1.2.2": {
+              "emoji": "🐦",
+              "answer": "bird"
+            },
+            "E1.2.3": {
+              "emoji": "🐄",
+              "answer": "cow"
+            },
+            "E1.2.4": {
+              "emoji": "🐕",
+              "answer": "dog"
+            },
+            "E1.2.5": {
+              "emoji": "🦆",
+              "answer": "duck"
+            },
+            "E1.2.6": {
+              "emoji": "🐘",
+              "answer": "elephant"
+            },
+            "E1.2.7": {
+              "emoji": "🐟",
+              "answer": "fish"
+            },
+            "E1.2.8": {
+              "emoji": "🐎",
+              "answer": "horse"
+            }
+          }
+        },
+        {
+          "id": "E1.3",
+          "skill": "口语",
+          "name": "框架套用",
+          "instruction": "把本周能自己拼出来、且语义合适的词放进框架，说出来",
+          "questions": {
+            "E1.3.1": {
+              "blank": "I see a ___.",
+              "answer": "I see a rabbit.",
+              "word": "rabbit"
+            }
+          }
+        }
+      ],
+      "decodable": [
+        "rabbit",
+        "pink"
+      ],
+      "listening": [
+        "bear",
+        "bird",
+        "cow",
+        "dog",
+        "duck",
+        "elephant",
+        "fish",
+        "horse",
+        "lion",
+        "monkey",
+        "mouse",
+        "panda",
+        "tiger",
+        "black",
+        "blue",
+        "brown",
+        "color",
+        "green",
+        "grey",
+        "orange",
+        "purple",
+        "white",
+        "yellow"
+      ],
+      "sight": []
+    },
+    {
+      "week": 2,
+      "language": "I can ___. 说会做的事",
+      "skill": "听音指对动作图，能用 swim / walk 说一句话",
+      "frame": "I can ___.",
+      "focus": "新引入 g / l / w 后，动作词 swim 与 classroom 的 class 转为可解码",
+      "spreads": [
+        {
+          "id": "W2.1",
+          "topic": "classroom",
+          "cn": "教室",
+          "week": 2,
+          "items": [
+            {
+              "id": "W2.1.1",
+              "word": "board",
+              "cn": "黑板",
+              "grade": 1,
+              "emoji": "📋",
+              "status": "violation",
+              "parts": [
+                "b",
+                "oa",
+                "r",
+                "d"
+              ],
+              "unmapped": [
+                "oa",
+                "d"
+              ],
+              "note": "",
+              "audio": "W2.1.1"
+            },
+            {
+              "id": "W2.1.2",
+              "word": "book",
+              "cn": "书",
+              "grade": 1,
+              "emoji": "📖",
+              "status": "violation",
+              "parts": [
+                "b",
+                "oo",
+                "k"
+              ],
+              "unmapped": [
+                "oo"
+              ],
+              "note": "",
+              "audio": "W2.1.2"
+            },
+            {
+              "id": "W2.1.3",
+              "word": "chair",
+              "cn": "椅子",
+              "grade": 1,
+              "emoji": "🪑",
+              "status": "violation",
+              "parts": [
+                "ch",
+                "air"
+              ],
+              "unmapped": [
+                "ch",
+                "air"
+              ],
+              "note": "",
+              "audio": "W2.1.3"
+            },
+            {
+              "id": "W2.1.4",
+              "word": "class",
+              "cn": "班级",
+              "grade": 1,
+              "emoji": "🏫",
+              "status": "violation",
+              "parts": [
+                "c",
+                "l",
+                "a",
+                "s",
+                "s"
+              ],
+              "unmapped": [],
+              "note": "英式 /klɑːs/ 与美式 /klæs/ 不同，先听标准音",
+              "audio": "W2.1.4"
+            },
+            {
+              "id": "W2.1.5",
+              "word": "desk",
+              "cn": "课桌",
+              "grade": 1,
+              "emoji": "🪑",
+              "status": "violation",
+              "parts": [
+                "d",
+                "e",
+                "s",
+                "k"
+              ],
+              "unmapped": [
+                "d",
+                "e"
+              ],
+              "note": "",
+              "audio": "W2.1.5"
+            },
+            {
+              "id": "W2.1.6",
+              "word": "eraser",
+              "cn": "橡皮",
+              "grade": 1,
+              "emoji": "🧽",
+              "status": "violation",
+              "parts": [
+                "er",
+                "a",
+                "s",
+                "er"
+              ],
+              "unmapped": [
+                "er",
+                "er"
+              ],
+              "note": "",
+              "audio": "W2.1.6"
+            },
+            {
+              "id": "W2.1.7",
+              "word": "pencil",
+              "cn": "铅笔",
+              "grade": 1,
+              "emoji": "✏️",
+              "status": "violation",
+              "parts": [
+                "p",
+                "e",
+                "n",
+                "c",
+                "i",
+                "l"
+              ],
+              "unmapped": [
+                "e"
+              ],
+              "note": "",
+              "audio": "W2.1.7"
+            },
+            {
+              "id": "W2.1.8",
+              "word": "pencil box",
+              "cn": "文具盒",
+              "grade": 1,
+              "emoji": "🖍️",
+              "status": "violation",
+              "parts": [
+                "p",
+                "e",
+                "n",
+                "c",
+                "i",
+                "l",
+                "b",
+                "o",
+                "x"
+              ],
+              "unmapped": [
+                "e",
+                "o",
+                "x"
+              ],
+              "note": "",
+              "audio": "W2.1.8"
+            },
+            {
+              "id": "W2.1.9",
+              "word": "ruler",
+              "cn": "尺子",
+              "grade": 1,
+              "emoji": "📏",
+              "status": "violation",
+              "parts": [
+                "r",
+                "u",
+                "l",
+                "er"
+              ],
+              "unmapped": [
+                "u",
+                "er"
+              ],
+              "note": "",
+              "audio": "W2.1.9"
+            },
+            {
+              "id": "W2.1.10",
+              "word": "school",
+              "cn": "学校",
+              "grade": 1,
+              "emoji": "🏫",
+              "status": "violation",
+              "parts": [
+                "s",
+                "ch",
+                "oo",
+                "l"
+              ],
+              "unmapped": [
+                "ch",
+                "oo"
+              ],
+              "note": "",
+              "audio": "W2.1.10"
+            },
+            {
+              "id": "W2.1.11",
+              "word": "student",
+              "cn": "学生",
+              "grade": 1,
+              "emoji": "🧒",
+              "status": "violation",
+              "parts": [
+                "s",
+                "t",
+                "u",
+                "d",
+                "e",
+                "n",
+                "t"
+              ],
+              "unmapped": [
+                "u",
+                "d",
+                "e"
+              ],
+              "note": "",
+              "audio": "W2.1.11"
+            },
+            {
+              "id": "W2.1.12",
+              "word": "teacher",
+              "cn": "老师",
+              "grade": 1,
+              "emoji": "🧑‍🏫",
+              "status": "violation",
+              "parts": [
+                "t",
+                "e",
+                "a",
+                "ch",
+                "er"
+              ],
+              "unmapped": [
+                "e",
+                "ch",
+                "er"
+              ],
+              "note": "",
+              "audio": "W2.1.12"
+            }
+          ],
+          "decodable": [],
+          "sight": [],
+          "listening": [
+            "board",
+            "book",
+            "chair",
+            "class",
+            "desk",
+            "eraser",
+            "pencil",
+            "pencil box",
+            "ruler",
+            "school",
+            "student",
+            "teacher"
+          ]
+        },
+        {
+          "id": "W2.2",
+          "topic": "actions",
+          "cn": "动作",
+          "week": 2,
+          "items": [
+            {
+              "id": "W2.2.1",
+              "word": "clean",
+              "cn": "打扫",
+              "grade": 2,
+              "emoji": "🧹",
+              "status": "violation",
+              "parts": [
+                "c",
+                "l",
+                "e",
+                "a",
+                "n"
+              ],
+              "unmapped": [
+                "e"
+              ],
+              "note": "",
+              "audio": "W2.2.1"
+            },
+            {
+              "id": "W2.2.2",
+              "word": "close",
+              "cn": "关上",
+              "grade": 2,
+              "emoji": "🚪",
+              "status": "violation",
+              "parts": [
+                "c",
+                "l",
+                "o_e",
+                "s"
+              ],
+              "unmapped": [
+                "o_e"
+              ],
+              "note": "",
+              "audio": "W2.2.2"
+            },
+            {
+              "id": "W2.2.3",
+              "word": "dance",
+              "cn": "跳舞",
+              "grade": 2,
+              "emoji": "💃",
+              "status": "violation",
+              "parts": [
+                "d",
+                "a",
+                "n",
+                "c",
+                "e"
+              ],
+              "unmapped": [
+                "d",
+                "e"
+              ],
+              "note": "",
+              "audio": "W2.2.3"
+            },
+            {
+              "id": "W2.2.4",
+              "word": "draw",
+              "cn": "画画",
+              "grade": 2,
+              "emoji": "🖍️",
+              "status": "violation",
+              "parts": [
+                "d",
+                "r",
+                "aw"
+              ],
+              "unmapped": [
+                "d",
+                "aw"
+              ],
+              "note": "",
+              "audio": "W2.2.4"
+            },
+            {
+              "id": "W2.2.5",
+              "word": "help",
+              "cn": "帮",
+              "grade": 2,
+              "emoji": "🤝",
+              "status": "violation",
+              "parts": [
+                "h",
+                "e",
+                "l",
+                "p"
+              ],
+              "unmapped": [
+                "e"
+              ],
+              "note": "",
+              "audio": "W2.2.5"
+            },
+            {
+              "id": "W2.2.6",
+              "word": "listen",
+              "cn": "听",
+              "grade": 2,
+              "emoji": "👂",
+              "status": "violation",
+              "parts": [
+                "l",
+                "i",
+                "s",
+                "t",
+                "e",
+                "n"
+              ],
+              "unmapped": [
+                "e"
+              ],
+              "note": "",
+              "audio": "W2.2.6"
+            },
+            {
+              "id": "W2.2.7",
+              "word": "look",
+              "cn": "看",
+              "grade": 2,
+              "emoji": "👀",
+              "status": "sight",
+              "parts": [
+                "l",
+                "oo",
+                "k"
+              ],
+              "unmapped": [
+                "oo"
+              ],
+              "note": "",
+              "audio": "W2.2.7"
+            },
+            {
+              "id": "W2.2.8",
+              "word": "open",
+              "cn": "打开",
+              "grade": 2,
+              "emoji": "📂",
+              "status": "violation",
+              "parts": [
+                "o",
+                "p",
+                "e",
+                "n"
+              ],
+              "unmapped": [
+                "o",
+                "e"
+              ],
+              "note": "",
+              "audio": "W2.2.8"
+            },
+            {
+              "id": "W2.2.9",
+              "word": "read",
+              "cn": "读",
+              "grade": 2,
+              "emoji": "📖",
+              "status": "violation",
+              "parts": [
+                "r",
+                "e",
+                "a",
+                "d"
+              ],
+              "unmapped": [
+                "e",
+                "d"
+              ],
+              "note": "",
+              "audio": "W2.2.9"
+            },
+            {
+              "id": "W2.2.10",
+              "word": "sing",
+              "cn": "唱歌",
+              "grade": 2,
+              "emoji": "🎵",
+              "status": "violation",
+              "parts": [
+                "s",
+                "i",
+                "ng"
+              ],
+              "unmapped": [
+                "ng"
+              ],
+              "note": "",
+              "audio": "W2.2.10"
+            },
+            {
+              "id": "W2.2.11",
+              "word": "stand",
+              "cn": "站",
+              "grade": 2,
+              "emoji": "🧍",
+              "status": "violation",
+              "parts": [
+                "s",
+                "t",
+                "a",
+                "n",
+                "d"
+              ],
+              "unmapped": [
+                "d"
+              ],
+              "note": "",
+              "audio": "W2.2.11"
+            },
+            {
+              "id": "W2.2.12",
+              "word": "swim",
+              "cn": "游泳",
+              "grade": 2,
+              "emoji": "🏊",
+              "status": "decodable",
+              "parts": [
+                "s",
+                "w",
+                "i",
+                "m"
+              ],
+              "unmapped": [],
+              "note": "",
+              "audio": "W2.2.12"
+            },
+            {
+              "id": "W2.2.13",
+              "word": "walk",
+              "cn": "走",
+              "grade": 2,
+              "emoji": "🚶",
+              "status": "violation",
+              "parts": [
+                "w",
+                "a",
+                "l",
+                "k"
+              ],
+              "unmapped": [],
+              "note": "al 读 /ɔː/，按 w-a-l-k 逐字素拼会读错",
+              "audio": "W2.2.13"
+            },
+            {
+              "id": "W2.2.14",
+              "word": "wash",
+              "cn": "洗",
+              "grade": 2,
+              "emoji": "🧼",
+              "status": "violation",
+              "parts": [
+                "w",
+                "a",
+                "sh"
+              ],
+              "unmapped": [
+                "sh"
+              ],
+              "note": "",
+              "audio": "W2.2.14"
+            },
+            {
+              "id": "W2.2.15",
+              "word": "write",
+              "cn": "写",
+              "grade": 2,
+              "emoji": "✍️",
+              "status": "violation",
+              "parts": [
+                "w",
+                "r",
+                "i_e",
+                "t"
+              ],
+              "unmapped": [
+                "i_e"
+              ],
+              "note": "",
+              "audio": "W2.2.15"
+            }
+          ],
+          "decodable": [
+            "swim"
+          ],
+          "sight": [
+            "look"
+          ],
+          "listening": [
+            "clean",
+            "close",
+            "dance",
+            "draw",
+            "help",
+            "listen",
+            "open",
+            "read",
+            "sing",
+            "stand",
+            "walk",
+            "wash",
+            "write"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E2.1",
+          "skill": "词汇",
+          "name": "看图选词",
+          "instruction": "看图，从词框里圈出正确的词",
+          "questions": {
+            "E2.1.1": {
+              "emoji": "🏊",
+              "answer": "swim",
+              "options": [
+                "swim",
+                "cat",
+                "can",
+                "bat",
+                "hat",
+                "mat",
+                "sat"
+              ]
+            }
+          }
+        },
+        {
+          "id": "E2.2",
+          "skill": "听力",
+          "name": "听音指图",
+          "instruction": "家长点 TTS 或念出答案页的词，孩子只指图，不用读不用写",
+          "questions": {
+            "E2.2.1": {
+              "emoji": "📋",
+              "answer": "board"
+            },
+            "E2.2.2": {
+              "emoji": "📖",
+              "answer": "book"
+            },
+            "E2.2.3": {
+              "emoji": "🪑",
+              "answer": "chair"
+            },
+            "E2.2.4": {
+              "emoji": "🏫",
+              "answer": "class"
+            },
+            "E2.2.5": {
+              "emoji": "🪑",
+              "answer": "desk"
+            },
+            "E2.2.6": {
+              "emoji": "🧽",
+              "answer": "eraser"
+            },
+            "E2.2.7": {
+              "emoji": "✏️",
+              "answer": "pencil"
+            },
+            "E2.2.8": {
+              "emoji": "🖍️",
+              "answer": "pencil box"
+            }
+          }
+        },
+        {
+          "id": "E2.3",
+          "skill": "口语",
+          "name": "框架套用",
+          "instruction": "把本周能自己拼出来、且语义合适的词放进框架，说出来",
+          "questions": {
+            "E2.3.1": {
+              "blank": "I can ___.",
+              "answer": "I can swim.",
+              "word": "swim"
+            }
+          }
+        }
+      ],
+      "decodable": [
+        "swim"
+      ],
+      "listening": [
+        "board",
+        "book",
+        "chair",
+        "class",
+        "desk",
+        "eraser",
+        "pencil",
+        "pencil box",
+        "ruler",
+        "school",
+        "student",
+        "teacher",
+        "clean",
+        "close",
+        "dance",
+        "draw",
+        "help",
+        "listen",
+        "open",
+        "read",
+        "sing",
+        "stand",
+        "walk",
+        "wash",
+        "write"
+      ],
+      "sight": [
+        "look"
+      ]
+    },
+    {
+      "week": 3,
+      "language": "I like the ___. 表达喜好",
+      "skill": "用 bread / milk / salad 造句，听音指认家人",
+      "frame": "I like the ___.",
+      "focus": "新短元音 /e/ 与 /d/ 到位；bread 因 ea 发音不规则被显式降级，milk / salad 进框架",
+      "spreads": [
+        {
+          "id": "W3.1",
+          "topic": "food",
+          "cn": "食物",
+          "week": 3,
+          "items": [
+            {
+              "id": "W3.1.1",
+              "word": "bread",
+              "cn": "面包",
+              "grade": 2,
+              "emoji": "🍞",
+              "status": "violation",
+              "parts": [
+                "b",
+                "r",
+                "e",
+                "a",
+                "d"
+              ],
+              "unmapped": [],
+              "note": "ea 读 /e/，按 b-r-e-a-d 会拼成 /briːəd/",
+              "audio": "W3.1.1"
+            },
+            {
+              "id": "W3.1.2",
+              "word": "candy",
+              "cn": "糖果",
+              "grade": 2,
+              "emoji": "🍬",
+              "status": "violation",
+              "parts": [
+                "c",
+                "a",
+                "n",
+                "d",
+                "y"
+              ],
+              "unmapped": [
+                "y"
+              ],
+              "note": "",
+              "audio": "W3.1.2"
+            },
+            {
+              "id": "W3.1.3",
+              "word": "chicken",
+              "cn": "鸡肉",
+              "grade": 2,
+              "emoji": "🍗",
+              "status": "violation",
+              "parts": [
+                "ch",
+                "i",
+                "ck",
+                "e",
+                "n"
+              ],
+              "unmapped": [
+                "ch",
+                "ck"
+              ],
+              "note": "",
+              "audio": "W3.1.3"
+            },
+            {
+              "id": "W3.1.4",
+              "word": "chocolate",
+              "cn": "巧克力",
+              "grade": 2,
+              "emoji": "🍫",
+              "status": "violation",
+              "parts": [
+                "ch",
+                "o",
+                "c",
+                "o",
+                "l",
+                "a_e",
+                "t"
+              ],
+              "unmapped": [
+                "ch",
+                "o",
+                "o",
+                "a_e"
+              ],
+              "note": "",
+              "audio": "W3.1.4"
+            },
+            {
+              "id": "W3.1.5",
+              "word": "dumpling",
+              "cn": "饺子",
+              "grade": 2,
+              "emoji": "🥟",
+              "status": "violation",
+              "parts": [
+                "d",
+                "u",
+                "m",
+                "p",
+                "l",
+                "i",
+                "ng"
+              ],
+              "unmapped": [
+                "u",
+                "ng"
+              ],
+              "note": "",
+              "audio": "W3.1.5"
+            },
+            {
+              "id": "W3.1.6",
+              "word": "food",
+              "cn": "食物",
+              "grade": 2,
+              "emoji": "🍽️",
+              "status": "violation",
+              "parts": [
+                "f",
+                "oo",
+                "d"
+              ],
+              "unmapped": [
+                "oo"
+              ],
+              "note": "",
+              "audio": "W3.1.6"
+            },
+            {
+              "id": "W3.1.7",
+              "word": "hamburger",
+              "cn": "汉堡",
+              "grade": 2,
+              "emoji": "🍔",
+              "status": "violation",
+              "parts": [
+                "h",
+                "a",
+                "m",
+                "b",
+                "ur",
+                "g",
+                "er"
+              ],
+              "unmapped": [
+                "ur",
+                "er"
+              ],
+              "note": "",
+              "audio": "W3.1.7"
+            },
+            {
+              "id": "W3.1.8",
+              "word": "milk",
+              "cn": "牛奶",
+              "grade": 2,
+              "emoji": "🥛",
+              "status": "decodable",
+              "parts": [
+                "m",
+                "i",
+                "l",
+                "k"
+              ],
+              "unmapped": [],
+              "note": "",
+              "audio": "W3.1.8"
+            },
+            {
+              "id": "W3.1.9",
+              "word": "noodles",
+              "cn": "面条",
+              "grade": 2,
+              "emoji": "🍜",
+              "status": "violation",
+              "parts": [
+                "n",
+                "oo",
+                "d",
+                "l",
+                "e",
+                "s"
+              ],
+              "unmapped": [
+                "oo"
+              ],
+              "note": "",
+              "audio": "W3.1.9"
+            },
+            {
+              "id": "W3.1.10",
+              "word": "rice",
+              "cn": "米饭",
+              "grade": 2,
+              "emoji": "🍚",
+              "status": "violation",
+              "parts": [
+                "r",
+                "i_e",
+                "c"
+              ],
+              "unmapped": [
+                "i_e"
+              ],
+              "note": "",
+              "audio": "W3.1.10"
+            },
+            {
+              "id": "W3.1.11",
+              "word": "salad",
+              "cn": "沙拉",
+              "grade": 2,
+              "emoji": "🥗",
+              "status": "decodable",
+              "parts": [
+                "s",
+                "a",
+                "l",
+                "a",
+                "d"
+              ],
+              "unmapped": [],
+              "note": "",
+              "audio": "W3.1.11"
+            },
+            {
+              "id": "W3.1.12",
+              "word": "sandwich",
+              "cn": "三明治",
+              "grade": 2,
+              "emoji": "🥪",
+              "status": "violation",
+              "parts": [
+                "s",
+                "a",
+                "n",
+                "d",
+                "w",
+                "i",
+                "ch"
+              ],
+              "unmapped": [
+                "ch"
+              ],
+              "note": "",
+              "audio": "W3.1.12"
+            },
+            {
+              "id": "W3.1.13",
+              "word": "soup",
+              "cn": "汤",
+              "grade": 2,
+              "emoji": "🍲",
+              "status": "violation",
+              "parts": [
+                "s",
+                "ou",
+                "p"
+              ],
+              "unmapped": [
+                "ou"
+              ],
+              "note": "",
+              "audio": "W3.1.13"
+            }
+          ],
+          "decodable": [
+            "milk",
+            "salad"
+          ],
+          "sight": [],
+          "listening": [
+            "bread",
+            "candy",
+            "chicken",
+            "chocolate",
+            "dumpling",
+            "food",
+            "hamburger",
+            "noodles",
+            "rice",
+            "sandwich",
+            "soup"
+          ]
+        },
+        {
+          "id": "W3.2",
+          "topic": "family",
+          "cn": "家人",
+          "week": 3,
+          "items": [
+            {
+              "id": "W3.2.1",
+              "word": "aunt",
+              "cn": "阿姨",
+              "grade": 1,
+              "emoji": "👩",
+              "status": "violation",
+              "parts": [
+                "au",
+                "n",
+                "t"
+              ],
+              "unmapped": [
+                "au"
+              ],
+              "note": "",
+              "audio": "W3.2.1"
+            },
+            {
+              "id": "W3.2.2",
+              "word": "baby",
+              "cn": "婴儿",
+              "grade": 1,
+              "emoji": "👶",
+              "status": "violation",
+              "parts": [
+                "b",
+                "a",
+                "b",
+                "y"
+              ],
+              "unmapped": [
+                "y"
+              ],
+              "note": "",
+              "audio": "W3.2.2"
+            },
+            {
+              "id": "W3.2.3",
+              "word": "brother",
+              "cn": "兄弟",
+              "grade": 1,
+              "emoji": "👦",
+              "status": "violation",
+              "parts": [
+                "b",
+                "r",
+                "o",
+                "th",
+                "er"
+              ],
+              "unmapped": [
+                "o",
+                "th",
+                "er"
+              ],
+              "note": "",
+              "audio": "W3.2.3"
+            },
+            {
+              "id": "W3.2.4",
+              "word": "family",
+              "cn": "家庭",
+              "grade": 1,
+              "emoji": "👨‍👩‍👧‍👦",
+              "status": "violation",
+              "parts": [
+                "f",
+                "a",
+                "m",
+                "i",
+                "l",
+                "y"
+              ],
+              "unmapped": [
+                "y"
+              ],
+              "note": "",
+              "audio": "W3.2.4"
+            },
+            {
+              "id": "W3.2.5",
+              "word": "father",
+              "cn": "爸爸",
+              "grade": 1,
+              "emoji": "👨",
+              "status": "violation",
+              "parts": [
+                "f",
+                "a",
+                "th",
+                "er"
+              ],
+              "unmapped": [
+                "th",
+                "er"
+              ],
+              "note": "",
+              "audio": "W3.2.5"
+            },
+            {
+              "id": "W3.2.6",
+              "word": "grandma",
+              "cn": "奶奶",
+              "grade": 1,
+              "emoji": "👵",
+              "status": "violation",
+              "parts": [
+                "g",
+                "r",
+                "a",
+                "n",
+                "d",
+                "m",
+                "a"
+              ],
+              "unmapped": [],
+              "note": "词尾 a 读 /ə/，且 grand 中 a 受鼻音影响",
+              "audio": "W3.2.6"
+            },
+            {
+              "id": "W3.2.7",
+              "word": "grandpa",
+              "cn": "爷爷",
+              "grade": 1,
+              "emoji": "👴",
+              "status": "violation",
+              "parts": [
+                "g",
+                "r",
+                "a",
+                "n",
+                "d",
+                "p",
+                "a"
+              ],
+              "unmapped": [],
+              "note": "词尾 a 读 /ə/，且 grand 中 a 受鼻音影响",
+              "audio": "W3.2.7"
+            },
+            {
+              "id": "W3.2.8",
+              "word": "mother",
+              "cn": "妈妈",
+              "grade": 1,
+              "emoji": "👩",
+              "status": "violation",
+              "parts": [
+                "m",
+                "o",
+                "th",
+                "er"
+              ],
+              "unmapped": [
+                "o",
+                "th",
+                "er"
+              ],
+              "note": "",
+              "audio": "W3.2.8"
+            },
+            {
+              "id": "W3.2.9",
+              "word": "mum",
+              "cn": "妈妈",
+              "grade": 1,
+              "emoji": "👩",
+              "status": "violation",
+              "parts": [
+                "m",
+                "u",
+                "m"
+              ],
+              "unmapped": [
+                "u"
+              ],
+              "note": "",
+              "audio": "W3.2.9"
+            },
+            {
+              "id": "W3.2.10",
+              "word": "sister",
+              "cn": "姐妹",
+              "grade": 1,
+              "emoji": "👧",
+              "status": "violation",
+              "parts": [
+                "s",
+                "i",
+                "s",
+                "t",
+                "er"
+              ],
+              "unmapped": [
+                "er"
+              ],
+              "note": "",
+              "audio": "W3.2.10"
+            },
+            {
+              "id": "W3.2.11",
+              "word": "uncle",
+              "cn": "叔叔",
+              "grade": 1,
+              "emoji": "🧔",
+              "status": "violation",
+              "parts": [
+                "u",
+                "n",
+                "c",
+                "l",
+                "e"
+              ],
+              "unmapped": [
+                "u"
+              ],
+              "note": "",
+              "audio": "W3.2.11"
+            }
+          ],
+          "decodable": [],
+          "sight": [],
+          "listening": [
+            "aunt",
+            "baby",
+            "brother",
+            "family",
+            "father",
+            "grandma",
+            "grandpa",
+            "mother",
+            "mum",
+            "sister",
+            "uncle"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E3.1",
+          "skill": "词汇",
+          "name": "看图选词",
+          "instruction": "看图，从词框里圈出正确的词",
+          "questions": {
+            "E3.1.1": {
+              "emoji": "🥛",
+              "answer": "milk",
+              "options": [
+                "milk",
+                "salad",
+                "map",
+                "bag",
+                "cap",
+                "tap",
+                "nap",
+                "lap"
+              ]
+            },
+            "E3.1.2": {
+              "emoji": "🥗",
+              "answer": "salad",
+              "options": [
+                "milk",
+                "salad",
+                "map",
+                "bag",
+                "cap",
+                "tap",
+                "nap",
+                "lap"
+              ]
+            }
+          }
+        },
+        {
+          "id": "E3.2",
+          "skill": "听力",
+          "name": "听音指图",
+          "instruction": "家长点 TTS 或念出答案页的词，孩子只指图，不用读不用写",
+          "questions": {
+            "E3.2.1": {
+              "emoji": "🍞",
+              "answer": "bread"
+            },
+            "E3.2.2": {
+              "emoji": "🍬",
+              "answer": "candy"
+            },
+            "E3.2.3": {
+              "emoji": "🍗",
+              "answer": "chicken"
+            },
+            "E3.2.4": {
+              "emoji": "🍫",
+              "answer": "chocolate"
+            },
+            "E3.2.5": {
+              "emoji": "🥟",
+              "answer": "dumpling"
+            },
+            "E3.2.6": {
+              "emoji": "🍽️",
+              "answer": "food"
+            },
+            "E3.2.7": {
+              "emoji": "🍔",
+              "answer": "hamburger"
+            },
+            "E3.2.8": {
+              "emoji": "🍜",
+              "answer": "noodles"
+            }
+          }
+        },
+        {
+          "id": "E3.3",
+          "skill": "口语",
+          "name": "框架套用",
+          "instruction": "把本周能自己拼出来、且语义合适的词放进框架，说出来",
+          "questions": {
+            "E3.3.1": {
+              "blank": "I like the ___.",
+              "answer": "I like the milk.",
+              "word": "milk"
+            },
+            "E3.3.2": {
+              "blank": "I like the ___.",
+              "answer": "I like the salad.",
+              "word": "salad"
+            }
+          }
+        }
+      ],
+      "decodable": [
+        "milk",
+        "salad"
+      ],
+      "listening": [
+        "bread",
+        "candy",
+        "chicken",
+        "chocolate",
+        "dumpling",
+        "food",
+        "hamburger",
+        "noodles",
+        "rice",
+        "sandwich",
+        "soup",
+        "aunt",
+        "baby",
+        "brother",
+        "family",
+        "father",
+        "grandma",
+        "grandpa",
+        "mother",
+        "mum",
+        "sister",
+        "uncle"
+      ],
+      "sight": []
+    },
+    {
+      "week": 4,
+      "language": "There is a ___. 说房间里有什么",
+      "skill": "三短元音合流下读准 fridge / lamp / table / drink / tea",
+      "frame": "There is a ___.",
+      "focus": "本周无新 GPC，作四周 Review 的读词素材；fridge / table / TV / tea 因发音不规则降级",
+      "spreads": [
+        {
+          "id": "W4.1",
+          "topic": "furniture",
+          "cn": "家具",
+          "week": 4,
+          "items": [
+            {
+              "id": "W4.1.1",
+              "word": "cupboard",
+              "cn": "柜子",
+              "grade": 3,
+              "emoji": "🚪",
+              "status": "violation",
+              "parts": [
+                "c",
+                "u",
+                "p",
+                "b",
+                "oa",
+                "r",
+                "d"
+              ],
+              "unmapped": [
+                "u",
+                "oa"
+              ],
+              "note": "",
+              "audio": "W4.1.1"
+            },
+            {
+              "id": "W4.1.2",
+              "word": "curtain",
+              "cn": "窗帘",
+              "grade": 3,
+              "emoji": "🪟",
+              "status": "violation",
+              "parts": [
+                "c",
+                "ur",
+                "t",
+                "ai",
+                "n"
+              ],
+              "unmapped": [
+                "ur",
+                "ai"
+              ],
+              "note": "",
+              "audio": "W4.1.2"
+            },
+            {
+              "id": "W4.1.3",
+              "word": "fridge",
+              "cn": "冰箱",
+              "grade": 3,
+              "emoji": "🧊",
+              "status": "violation",
+              "parts": [
+                "f",
+                "r",
+                "i",
+                "d",
+                "g",
+                "e"
+              ],
+              "unmapped": [],
+              "note": "dge 是 /dʒ/ 的整体字素，逐字母拼不成立",
+              "audio": "W4.1.3"
+            },
+            {
+              "id": "W4.1.4",
+              "word": "furniture",
+              "cn": "家具",
+              "grade": 3,
+              "emoji": "🛋️",
+              "status": "violation",
+              "parts": [
+                "f",
+                "ur",
+                "n",
+                "i",
+                "t",
+                "u_e",
+                "r"
+              ],
+              "unmapped": [
+                "ur",
+                "u_e"
+              ],
+              "note": "",
+              "audio": "W4.1.4"
+            },
+            {
+              "id": "W4.1.5",
+              "word": "lamp",
+              "cn": "台灯",
+              "grade": 3,
+              "emoji": "💡",
+              "status": "decodable",
+              "parts": [
+                "l",
+                "a",
+                "m",
+                "p"
+              ],
+              "unmapped": [],
+              "note": "",
+              "audio": "W4.1.5"
+            },
+            {
+              "id": "W4.1.6",
+              "word": "mirror",
+              "cn": "镜子",
+              "grade": 3,
+              "emoji": "🪞",
+              "status": "violation",
+              "parts": [
+                "m",
+                "ir",
+                "r",
+                "or"
+              ],
+              "unmapped": [
+                "ir",
+                "or"
+              ],
+              "note": "",
+              "audio": "W4.1.6"
+            },
+            {
+              "id": "W4.1.7",
+              "word": "shelf",
+              "cn": "架子",
+              "grade": 3,
+              "emoji": "📚",
+              "status": "violation",
+              "parts": [
+                "sh",
+                "e",
+                "l",
+                "f"
+              ],
+              "unmapped": [
+                "sh"
+              ],
+              "note": "",
+              "audio": "W4.1.7"
+            },
+            {
+              "id": "W4.1.8",
+              "word": "sofa",
+              "cn": "沙发",
+              "grade": 3,
+              "emoji": "🛋️",
+              "status": "violation",
+              "parts": [
+                "s",
+                "o",
+                "f",
+                "a"
+              ],
+              "unmapped": [
+                "o"
+              ],
+              "note": "",
+              "audio": "W4.1.8"
+            },
+            {
+              "id": "W4.1.9",
+              "word": "table",
+              "cn": "桌子",
+              "grade": 3,
+              "emoji": "🪑",
+              "status": "violation",
+              "parts": [
+                "t",
+                "a",
+                "b",
+                "l",
+                "e"
+              ],
+              "unmapped": [],
+              "note": "a 读 /eɪ/ 且词尾 le 成音节，按 t-a-b-l-e 拼会读错",
+              "audio": "W4.1.9"
+            },
+            {
+              "id": "W4.1.10",
+              "word": "TV",
+              "cn": "电视",
+              "grade": 3,
+              "emoji": "📺",
+              "status": "violation",
+              "parts": [
+                "t",
+                "v"
+              ],
+              "unmapped": [],
+              "note": "是字母名读法 /tiː viː/，不是可拼读词",
+              "audio": "W4.1.10"
+            }
+          ],
+          "decodable": [
+            "lamp"
+          ],
+          "sight": [],
+          "listening": [
+            "cupboard",
+            "curtain",
+            "fridge",
+            "furniture",
+            "mirror",
+            "shelf",
+            "sofa",
+            "table",
+            "TV"
+          ]
+        },
+        {
+          "id": "W4.2",
+          "topic": "drinks",
+          "cn": "饮品",
+          "week": 4,
+          "items": [
+            {
+              "id": "W4.2.1",
+              "word": "bottle",
+              "cn": "瓶子",
+              "grade": 2,
+              "emoji": "🍾",
+              "status": "violation",
+              "parts": [
+                "b",
+                "o",
+                "t",
+                "t",
+                "l",
+                "e"
+              ],
+              "unmapped": [
+                "o"
+              ],
+              "note": "",
+              "audio": "W4.2.1"
+            },
+            {
+              "id": "W4.2.2",
+              "word": "coffee",
+              "cn": "咖啡",
+              "grade": 2,
+              "emoji": "☕",
+              "status": "violation",
+              "parts": [
+                "c",
+                "o",
+                "f",
+                "f",
+                "ee"
+              ],
+              "unmapped": [
+                "o",
+                "ee"
+              ],
+              "note": "",
+              "audio": "W4.2.2"
+            },
+            {
+              "id": "W4.2.3",
+              "word": "cola",
+              "cn": "可乐",
+              "grade": 2,
+              "emoji": "🥤",
+              "status": "violation",
+              "parts": [
+                "c",
+                "o",
+                "l",
+                "a"
+              ],
+              "unmapped": [
+                "o"
+              ],
+              "note": "",
+              "audio": "W4.2.3"
+            },
+            {
+              "id": "W4.2.4",
+              "word": "cup",
+              "cn": "杯子",
+              "grade": 2,
+              "emoji": "🥤",
+              "status": "violation",
+              "parts": [
+                "c",
+                "u",
+                "p"
+              ],
+              "unmapped": [
+                "u"
+              ],
+              "note": "",
+              "audio": "W4.2.4"
+            },
+            {
+              "id": "W4.2.5",
+              "word": "drink",
+              "cn": "饮料",
+              "grade": 2,
+              "emoji": "🥤",
+              "status": "decodable",
+              "parts": [
+                "d",
+                "r",
+                "i",
+                "n",
+                "k"
+              ],
+              "unmapped": [],
+              "note": "",
+              "audio": "W4.2.5"
+            },
+            {
+              "id": "W4.2.6",
+              "word": "juice",
+              "cn": "果汁",
+              "grade": 2,
+              "emoji": "🧃",
+              "status": "violation",
+              "parts": [
+                "j",
+                "u",
+                "i_e",
+                "c"
+              ],
+              "unmapped": [
+                "j",
+                "u",
+                "i_e"
+              ],
+              "note": "",
+              "audio": "W4.2.6"
+            },
+            {
+              "id": "W4.2.7",
+              "word": "tea",
+              "cn": "茶",
+              "grade": 2,
+              "emoji": "🍵",
+              "status": "violation",
+              "parts": [
+                "t",
+                "e",
+                "a"
+              ],
+              "unmapped": [],
+              "note": "ea 读 /iː/，按 t-e-a 会拼错",
+              "audio": "W4.2.7"
+            },
+            {
+              "id": "W4.2.8",
+              "word": "water",
+              "cn": "水",
+              "grade": 2,
+              "emoji": "💧",
+              "status": "violation",
+              "parts": [
+                "w",
+                "a",
+                "t",
+                "er"
+              ],
+              "unmapped": [
+                "er"
+              ],
+              "note": "",
+              "audio": "W4.2.8"
+            },
+            {
+              "id": "W4.2.9",
+              "word": "yogurt",
+              "cn": "酸奶",
+              "grade": 2,
+              "emoji": "🥛",
+              "status": "violation",
+              "parts": [
+                "y",
+                "o",
+                "g",
+                "ur",
+                "t"
+              ],
+              "unmapped": [
+                "y",
+                "o",
+                "ur"
+              ],
+              "note": "",
+              "audio": "W4.2.9"
+            }
+          ],
+          "decodable": [
+            "drink"
+          ],
+          "sight": [],
+          "listening": [
+            "bottle",
+            "coffee",
+            "cola",
+            "cup",
+            "juice",
+            "tea",
+            "water",
+            "yogurt"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E4.1",
+          "skill": "词汇",
+          "name": "看图选词",
+          "instruction": "看图，从词框里圈出正确的词",
+          "questions": {
+            "E4.1.1": {
+              "emoji": "💡",
+              "answer": "lamp",
+              "options": [
+                "lamp",
+                "drink",
+                "get",
+                "pen",
+                "net",
+                "pet",
+                "wet",
+                "let"
+              ]
+            },
+            "E4.1.2": {
+              "emoji": "🥤",
+              "answer": "drink",
+              "options": [
+                "lamp",
+                "drink",
+                "get",
+                "pen",
+                "net",
+                "pet",
+                "wet",
+                "let"
+              ]
+            }
+          }
+        },
+        {
+          "id": "E4.2",
+          "skill": "听力",
+          "name": "听音指图",
+          "instruction": "家长点 TTS 或念出答案页的词，孩子只指图，不用读不用写",
+          "questions": {
+            "E4.2.1": {
+              "emoji": "🚪",
+              "answer": "cupboard"
+            },
+            "E4.2.2": {
+              "emoji": "🪟",
+              "answer": "curtain"
+            },
+            "E4.2.3": {
+              "emoji": "🧊",
+              "answer": "fridge"
+            },
+            "E4.2.4": {
+              "emoji": "🛋️",
+              "answer": "furniture"
+            },
+            "E4.2.5": {
+              "emoji": "🪞",
+              "answer": "mirror"
+            },
+            "E4.2.6": {
+              "emoji": "📚",
+              "answer": "shelf"
+            },
+            "E4.2.7": {
+              "emoji": "🛋️",
+              "answer": "sofa"
+            },
+            "E4.2.8": {
+              "emoji": "🪑",
+              "answer": "table"
+            }
+          }
+        },
+        {
+          "id": "E4.3",
+          "skill": "口语",
+          "name": "框架套用",
+          "instruction": "把本周能自己拼出来、且语义合适的词放进框架，说出来",
+          "questions": {
+            "E4.3.1": {
+              "blank": "There is a ___.",
+              "answer": "There is a lamp.",
+              "word": "lamp"
+            },
+            "E4.3.2": {
+              "blank": "There is a ___.",
+              "answer": "There is a drink.",
+              "word": "drink"
+            }
+          }
+        }
+      ],
+      "decodable": [
+        "lamp",
+        "drink"
+      ],
+      "listening": [
+        "cupboard",
+        "curtain",
+        "fridge",
+        "furniture",
+        "mirror",
+        "shelf",
+        "sofa",
+        "table",
+        "TV",
+        "bottle",
+        "coffee",
+        "cola",
+        "cup",
+        "juice",
+        "tea",
+        "water",
+        "yogurt"
+      ],
+      "sight": []
+    }
+  ],
+  "reverseIndex": {
+    "bear": [
+      {
+        "week": 1,
+        "topic": "animals",
+        "cn": "动物",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.1.1"
+      }
+    ],
+    "bird": [
+      {
+        "week": 1,
+        "topic": "animals",
+        "cn": "动物",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.1.2"
+      }
+    ],
+    "cow": [
+      {
+        "week": 1,
+        "topic": "animals",
+        "cn": "动物",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.1.3"
+      }
+    ],
+    "dog": [
+      {
+        "week": 1,
+        "topic": "animals",
+        "cn": "动物",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.1.4"
+      }
+    ],
+    "duck": [
+      {
+        "week": 1,
+        "topic": "animals",
+        "cn": "动物",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.1.5"
+      }
+    ],
+    "elephant": [
+      {
+        "week": 1,
+        "topic": "animals",
+        "cn": "动物",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.1.6"
+      }
+    ],
+    "fish": [
+      {
+        "week": 1,
+        "topic": "animals",
+        "cn": "动物",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.1.7"
+      }
+    ],
+    "horse": [
+      {
+        "week": 1,
+        "topic": "animals",
+        "cn": "动物",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.1.8"
+      }
+    ],
+    "lion": [
+      {
+        "week": 1,
+        "topic": "animals",
+        "cn": "动物",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.1.9"
+      }
+    ],
+    "monkey": [
+      {
+        "week": 1,
+        "topic": "animals",
+        "cn": "动物",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.1.10"
+      }
+    ],
+    "mouse": [
+      {
+        "week": 1,
+        "topic": "animals",
+        "cn": "动物",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.1.11"
+      }
+    ],
+    "panda": [
+      {
+        "week": 1,
+        "topic": "animals",
+        "cn": "动物",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.1.12"
+      }
+    ],
+    "rabbit": [
+      {
+        "week": 1,
+        "topic": "animals",
+        "cn": "动物",
+        "grade": 1,
+        "status": "decodable",
+        "id": "W1.1.13"
+      }
+    ],
+    "tiger": [
+      {
+        "week": 1,
+        "topic": "animals",
+        "cn": "动物",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.1.14"
+      }
+    ],
+    "black": [
+      {
+        "week": 1,
+        "topic": "colors",
+        "cn": "颜色",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.2.1"
+      }
+    ],
+    "blue": [
+      {
+        "week": 1,
+        "topic": "colors",
+        "cn": "颜色",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.2.2"
+      }
+    ],
+    "brown": [
+      {
+        "week": 1,
+        "topic": "colors",
+        "cn": "颜色",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.2.3"
+      }
+    ],
+    "color": [
+      {
+        "week": 1,
+        "topic": "colors",
+        "cn": "颜色",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.2.4"
+      }
+    ],
+    "green": [
+      {
+        "week": 1,
+        "topic": "colors",
+        "cn": "颜色",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.2.5"
+      }
+    ],
+    "grey": [
+      {
+        "week": 1,
+        "topic": "colors",
+        "cn": "颜色",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.2.6"
+      }
+    ],
+    "orange": [
+      {
+        "week": 1,
+        "topic": "colors",
+        "cn": "颜色",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.2.7"
+      }
+    ],
+    "pink": [
+      {
+        "week": 1,
+        "topic": "colors",
+        "cn": "颜色",
+        "grade": 1,
+        "status": "decodable",
+        "id": "W1.2.8"
+      }
+    ],
+    "purple": [
+      {
+        "week": 1,
+        "topic": "colors",
+        "cn": "颜色",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.2.9"
+      }
+    ],
+    "white": [
+      {
+        "week": 1,
+        "topic": "colors",
+        "cn": "颜色",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.2.10"
+      }
+    ],
+    "yellow": [
+      {
+        "week": 1,
+        "topic": "colors",
+        "cn": "颜色",
+        "grade": 1,
+        "status": "violation",
+        "id": "W1.2.11"
+      }
+    ],
+    "board": [
+      {
+        "week": 2,
+        "topic": "classroom",
+        "cn": "教室",
+        "grade": 1,
+        "status": "violation",
+        "id": "W2.1.1"
+      }
+    ],
+    "book": [
+      {
+        "week": 2,
+        "topic": "classroom",
+        "cn": "教室",
+        "grade": 1,
+        "status": "violation",
+        "id": "W2.1.2"
+      }
+    ],
+    "chair": [
+      {
+        "week": 2,
+        "topic": "classroom",
+        "cn": "教室",
+        "grade": 1,
+        "status": "violation",
+        "id": "W2.1.3"
+      }
+    ],
+    "class": [
+      {
+        "week": 2,
+        "topic": "classroom",
+        "cn": "教室",
+        "grade": 1,
+        "status": "violation",
+        "id": "W2.1.4"
+      }
+    ],
+    "desk": [
+      {
+        "week": 2,
+        "topic": "classroom",
+        "cn": "教室",
+        "grade": 1,
+        "status": "violation",
+        "id": "W2.1.5"
+      }
+    ],
+    "eraser": [
+      {
+        "week": 2,
+        "topic": "classroom",
+        "cn": "教室",
+        "grade": 1,
+        "status": "violation",
+        "id": "W2.1.6"
+      }
+    ],
+    "pencil": [
+      {
+        "week": 2,
+        "topic": "classroom",
+        "cn": "教室",
+        "grade": 1,
+        "status": "violation",
+        "id": "W2.1.7"
+      }
+    ],
+    "pencil box": [
+      {
+        "week": 2,
+        "topic": "classroom",
+        "cn": "教室",
+        "grade": 1,
+        "status": "violation",
+        "id": "W2.1.8"
+      }
+    ],
+    "ruler": [
+      {
+        "week": 2,
+        "topic": "classroom",
+        "cn": "教室",
+        "grade": 1,
+        "status": "violation",
+        "id": "W2.1.9"
+      }
+    ],
+    "school": [
+      {
+        "week": 2,
+        "topic": "classroom",
+        "cn": "教室",
+        "grade": 1,
+        "status": "violation",
+        "id": "W2.1.10"
+      }
+    ],
+    "student": [
+      {
+        "week": 2,
+        "topic": "classroom",
+        "cn": "教室",
+        "grade": 1,
+        "status": "violation",
+        "id": "W2.1.11"
+      }
+    ],
+    "teacher": [
+      {
+        "week": 2,
+        "topic": "classroom",
+        "cn": "教室",
+        "grade": 1,
+        "status": "violation",
+        "id": "W2.1.12"
+      }
+    ],
+    "clean": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "violation",
+        "id": "W2.2.1"
+      }
+    ],
+    "close": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "violation",
+        "id": "W2.2.2"
+      }
+    ],
+    "dance": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "violation",
+        "id": "W2.2.3"
+      }
+    ],
+    "draw": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "violation",
+        "id": "W2.2.4"
+      }
+    ],
+    "help": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "violation",
+        "id": "W2.2.5"
+      }
+    ],
+    "listen": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "violation",
+        "id": "W2.2.6"
+      }
+    ],
+    "look": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "sight",
+        "id": "W2.2.7"
+      }
+    ],
+    "open": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "violation",
+        "id": "W2.2.8"
+      }
+    ],
+    "read": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "violation",
+        "id": "W2.2.9"
+      }
+    ],
+    "sing": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "violation",
+        "id": "W2.2.10"
+      }
+    ],
+    "stand": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "violation",
+        "id": "W2.2.11"
+      }
+    ],
+    "swim": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "decodable",
+        "id": "W2.2.12"
+      }
+    ],
+    "walk": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "violation",
+        "id": "W2.2.13"
+      }
+    ],
+    "wash": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "violation",
+        "id": "W2.2.14"
+      }
+    ],
+    "write": [
+      {
+        "week": 2,
+        "topic": "actions",
+        "cn": "动作",
+        "grade": 2,
+        "status": "violation",
+        "id": "W2.2.15"
+      }
+    ],
+    "bread": [
+      {
+        "week": 3,
+        "topic": "food",
+        "cn": "食物",
+        "grade": 2,
+        "status": "violation",
+        "id": "W3.1.1"
+      }
+    ],
+    "candy": [
+      {
+        "week": 3,
+        "topic": "food",
+        "cn": "食物",
+        "grade": 2,
+        "status": "violation",
+        "id": "W3.1.2"
+      }
+    ],
+    "chicken": [
+      {
+        "week": 3,
+        "topic": "food",
+        "cn": "食物",
+        "grade": 2,
+        "status": "violation",
+        "id": "W3.1.3"
+      }
+    ],
+    "chocolate": [
+      {
+        "week": 3,
+        "topic": "food",
+        "cn": "食物",
+        "grade": 2,
+        "status": "violation",
+        "id": "W3.1.4"
+      }
+    ],
+    "dumpling": [
+      {
+        "week": 3,
+        "topic": "food",
+        "cn": "食物",
+        "grade": 2,
+        "status": "violation",
+        "id": "W3.1.5"
+      }
+    ],
+    "food": [
+      {
+        "week": 3,
+        "topic": "food",
+        "cn": "食物",
+        "grade": 2,
+        "status": "violation",
+        "id": "W3.1.6"
+      }
+    ],
+    "hamburger": [
+      {
+        "week": 3,
+        "topic": "food",
+        "cn": "食物",
+        "grade": 2,
+        "status": "violation",
+        "id": "W3.1.7"
+      }
+    ],
+    "milk": [
+      {
+        "week": 3,
+        "topic": "food",
+        "cn": "食物",
+        "grade": 2,
+        "status": "decodable",
+        "id": "W3.1.8"
+      }
+    ],
+    "noodles": [
+      {
+        "week": 3,
+        "topic": "food",
+        "cn": "食物",
+        "grade": 2,
+        "status": "violation",
+        "id": "W3.1.9"
+      }
+    ],
+    "rice": [
+      {
+        "week": 3,
+        "topic": "food",
+        "cn": "食物",
+        "grade": 2,
+        "status": "violation",
+        "id": "W3.1.10"
+      }
+    ],
+    "salad": [
+      {
+        "week": 3,
+        "topic": "food",
+        "cn": "食物",
+        "grade": 2,
+        "status": "decodable",
+        "id": "W3.1.11"
+      }
+    ],
+    "sandwich": [
+      {
+        "week": 3,
+        "topic": "food",
+        "cn": "食物",
+        "grade": 2,
+        "status": "violation",
+        "id": "W3.1.12"
+      }
+    ],
+    "soup": [
+      {
+        "week": 3,
+        "topic": "food",
+        "cn": "食物",
+        "grade": 2,
+        "status": "violation",
+        "id": "W3.1.13"
+      }
+    ],
+    "aunt": [
+      {
+        "week": 3,
+        "topic": "family",
+        "cn": "家人",
+        "grade": 1,
+        "status": "violation",
+        "id": "W3.2.1"
+      }
+    ],
+    "baby": [
+      {
+        "week": 3,
+        "topic": "family",
+        "cn": "家人",
+        "grade": 1,
+        "status": "violation",
+        "id": "W3.2.2"
+      }
+    ],
+    "brother": [
+      {
+        "week": 3,
+        "topic": "family",
+        "cn": "家人",
+        "grade": 1,
+        "status": "violation",
+        "id": "W3.2.3"
+      }
+    ],
+    "family": [
+      {
+        "week": 3,
+        "topic": "family",
+        "cn": "家人",
+        "grade": 1,
+        "status": "violation",
+        "id": "W3.2.4"
+      }
+    ],
+    "father": [
+      {
+        "week": 3,
+        "topic": "family",
+        "cn": "家人",
+        "grade": 1,
+        "status": "violation",
+        "id": "W3.2.5"
+      }
+    ],
+    "grandma": [
+      {
+        "week": 3,
+        "topic": "family",
+        "cn": "家人",
+        "grade": 1,
+        "status": "violation",
+        "id": "W3.2.6"
+      }
+    ],
+    "grandpa": [
+      {
+        "week": 3,
+        "topic": "family",
+        "cn": "家人",
+        "grade": 1,
+        "status": "violation",
+        "id": "W3.2.7"
+      }
+    ],
+    "mother": [
+      {
+        "week": 3,
+        "topic": "family",
+        "cn": "家人",
+        "grade": 1,
+        "status": "violation",
+        "id": "W3.2.8"
+      }
+    ],
+    "mum": [
+      {
+        "week": 3,
+        "topic": "family",
+        "cn": "家人",
+        "grade": 1,
+        "status": "violation",
+        "id": "W3.2.9"
+      }
+    ],
+    "sister": [
+      {
+        "week": 3,
+        "topic": "family",
+        "cn": "家人",
+        "grade": 1,
+        "status": "violation",
+        "id": "W3.2.10"
+      }
+    ],
+    "uncle": [
+      {
+        "week": 3,
+        "topic": "family",
+        "cn": "家人",
+        "grade": 1,
+        "status": "violation",
+        "id": "W3.2.11"
+      }
+    ],
+    "cupboard": [
+      {
+        "week": 4,
+        "topic": "furniture",
+        "cn": "家具",
+        "grade": 3,
+        "status": "violation",
+        "id": "W4.1.1"
+      }
+    ],
+    "curtain": [
+      {
+        "week": 4,
+        "topic": "furniture",
+        "cn": "家具",
+        "grade": 3,
+        "status": "violation",
+        "id": "W4.1.2"
+      }
+    ],
+    "fridge": [
+      {
+        "week": 4,
+        "topic": "furniture",
+        "cn": "家具",
+        "grade": 3,
+        "status": "violation",
+        "id": "W4.1.3"
+      }
+    ],
+    "furniture": [
+      {
+        "week": 4,
+        "topic": "furniture",
+        "cn": "家具",
+        "grade": 3,
+        "status": "violation",
+        "id": "W4.1.4"
+      }
+    ],
+    "lamp": [
+      {
+        "week": 4,
+        "topic": "furniture",
+        "cn": "家具",
+        "grade": 3,
+        "status": "decodable",
+        "id": "W4.1.5"
+      }
+    ],
+    "mirror": [
+      {
+        "week": 4,
+        "topic": "furniture",
+        "cn": "家具",
+        "grade": 3,
+        "status": "violation",
+        "id": "W4.1.6"
+      }
+    ],
+    "shelf": [
+      {
+        "week": 4,
+        "topic": "furniture",
+        "cn": "家具",
+        "grade": 3,
+        "status": "violation",
+        "id": "W4.1.7"
+      }
+    ],
+    "sofa": [
+      {
+        "week": 4,
+        "topic": "furniture",
+        "cn": "家具",
+        "grade": 3,
+        "status": "violation",
+        "id": "W4.1.8"
+      }
+    ],
+    "table": [
+      {
+        "week": 4,
+        "topic": "furniture",
+        "cn": "家具",
+        "grade": 3,
+        "status": "violation",
+        "id": "W4.1.9"
+      }
+    ],
+    "TV": [
+      {
+        "week": 4,
+        "topic": "furniture",
+        "cn": "家具",
+        "grade": 3,
+        "status": "violation",
+        "id": "W4.1.10"
+      }
+    ],
+    "bottle": [
+      {
+        "week": 4,
+        "topic": "drinks",
+        "cn": "饮品",
+        "grade": 2,
+        "status": "violation",
+        "id": "W4.2.1"
+      }
+    ],
+    "coffee": [
+      {
+        "week": 4,
+        "topic": "drinks",
+        "cn": "饮品",
+        "grade": 2,
+        "status": "violation",
+        "id": "W4.2.2"
+      }
+    ],
+    "cola": [
+      {
+        "week": 4,
+        "topic": "drinks",
+        "cn": "饮品",
+        "grade": 2,
+        "status": "violation",
+        "id": "W4.2.3"
+      }
+    ],
+    "cup": [
+      {
+        "week": 4,
+        "topic": "drinks",
+        "cn": "饮品",
+        "grade": 2,
+        "status": "violation",
+        "id": "W4.2.4"
+      }
+    ],
+    "drink": [
+      {
+        "week": 4,
+        "topic": "drinks",
+        "cn": "饮品",
+        "grade": 2,
+        "status": "decodable",
+        "id": "W4.2.5"
+      }
+    ],
+    "juice": [
+      {
+        "week": 4,
+        "topic": "drinks",
+        "cn": "饮品",
+        "grade": 2,
+        "status": "violation",
+        "id": "W4.2.6"
+      }
+    ],
+    "tea": [
+      {
+        "week": 4,
+        "topic": "drinks",
+        "cn": "饮品",
+        "grade": 2,
+        "status": "violation",
+        "id": "W4.2.7"
+      }
+    ],
+    "water": [
+      {
+        "week": 4,
+        "topic": "drinks",
+        "cn": "饮品",
+        "grade": 2,
+        "status": "violation",
+        "id": "W4.2.8"
+      }
+    ],
+    "yogurt": [
+      {
+        "week": 4,
+        "topic": "drinks",
+        "cn": "饮品",
+        "grade": 2,
+        "status": "violation",
+        "id": "W4.2.9"
+      }
+    ]
+  }
+}

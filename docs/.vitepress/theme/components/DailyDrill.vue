@@ -3,10 +3,12 @@ import { ref, computed } from 'vue'
 import families from '../../../../data/wordfamilies/l0-phonics.json'
 import a1Quiz from '../../../../data/quizzes/a1.json'
 import { useProgress } from '../composables/useProgress'
+import { useGpcMastery } from '../composables/useGpcMastery'
 import Quiz from './Quiz.vue'
 
 const emit = defineEmits<{ (e: 'exit'): void }>()
 const prog = useProgress()
+const mastery = useGpcMastery()
 
 interface Card {
   id: string
@@ -54,6 +56,8 @@ const listenIndex = ref(0)
 
 const xpEarned = ref(0)
 
+// ⑤ 结算时展示「明天该练哪个音」：字素掌握度由复习归因实时更新
+const weakNow = computed(() => mastery.recommend(14, 2, 3))
 const currentReview = computed(() => reviewQueue.value[reviewIndex.value])
 const currentListen = computed(() => listenQueue.value[listenIndex.value])
 const quizQuestions = (a1Quiz as any).questions as any[]
@@ -83,6 +87,8 @@ function review(quality: number) {
   const c = currentReview.value
   if (!c) return
   prog.reviewCard(c.id, c.level, quality)
+  // 整词 SRS 之外，再做一次字素级归因（主课程用 week=14 表示全部字素可归因）
+  mastery.observe(c.word, quality, 14, '每日闯关复习')
   reviewedCount.value += 1
   reviewIndex.value += 1
   if (reviewIndex.value >= reviewQueue.value.length) startQuiz()
@@ -186,6 +192,13 @@ function restart() {
         <div class="reward"><span class="num">{{ prog.state.drillsDone + 1 }}</span><span class="lbl">累计闯关</span></div>
       </div>
       <p class="sub">明天再来，连击不断 💪</p>
+      <div v-if="weakNow.length" class="gpc-tip">
+        <b>🧬 明天重点练这几个音</b>
+        <div v-for="r in weakNow" :key="r.g" class="gpc-line">
+          <span class="gpc-tag">{{ r.g }} {{ r.p }}</span>
+          <span>掌握度 {{ r.mastery.toFixed(2) }} · {{ r.cards.map((c: any) => c.word).join(' / ') || '暂无可解码卡' }}</span>
+        </div>
+      </div>
       <div class="row">
         <button class="btn primary" @click="restart">再练一次</button>
         <button class="btn ghost" @click="emit('exit')">返回学习中心</button>
@@ -221,6 +234,17 @@ function restart() {
 h2 {
   margin: 4px 0 6px;
 }
+.gpc-tip {
+  text-align: left;
+  background: var(--vp-c-bg-soft, #f6f6f7);
+  border: 1px dashed var(--vp-c-divider, #d0d7de);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.gpc-line { display: flex; gap: 10px; align-items: baseline; color: var(--vp-c-text-2, #57606a); }
+.gpc-tag { background: #eff6ff; color: #1d4ed8; border-radius: 6px; padding: 0 7px; font-weight: 700; white-space: nowrap; }
 .sub {
   color: var(--vp-c-text-2, #57606a);
   font-size: 14px;

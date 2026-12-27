@@ -1,0 +1,625 @@
+{
+  "meta": {
+    "name": "GPC drill word pool",
+    "source": "wordfamilies-week1-5.json + gpc-scope.json pseudo_words",
+    "rule": "minWeek <= 当前周才可作为复习卡；字素序列由 check_decodability.graphemes 切分"
+  },
+  "items": [
+    {
+      "word": "cat",
+      "type": "word",
+      "family": "-at",
+      "parts": [
+        "c",
+        "a",
+        "t"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "bat",
+      "type": "word",
+      "family": "-at",
+      "parts": [
+        "b",
+        "a",
+        "t"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "hat",
+      "type": "word",
+      "family": "-at",
+      "parts": [
+        "h",
+        "a",
+        "t"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "mat",
+      "type": "word",
+      "family": "-at",
+      "parts": [
+        "m",
+        "a",
+        "t"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "sat",
+      "type": "word",
+      "family": "-at",
+      "parts": [
+        "s",
+        "a",
+        "t"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "rat",
+      "type": "word",
+      "family": "-at",
+      "parts": [
+        "r",
+        "a",
+        "t"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "fat",
+      "type": "word",
+      "family": "-at",
+      "parts": [
+        "f",
+        "a",
+        "t"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "can",
+      "type": "word",
+      "family": "-an",
+      "parts": [
+        "c",
+        "a",
+        "n"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "man",
+      "type": "word",
+      "family": "-an",
+      "parts": [
+        "m",
+        "a",
+        "n"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "fan",
+      "type": "word",
+      "family": "-an",
+      "parts": [
+        "f",
+        "a",
+        "n"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "pan",
+      "type": "word",
+      "family": "-an",
+      "parts": [
+        "p",
+        "a",
+        "n"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "ran",
+      "type": "word",
+      "family": "-an",
+      "parts": [
+        "r",
+        "a",
+        "n"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "van",
+      "type": "word",
+      "family": "-an",
+      "parts": [
+        "v",
+        "a",
+        "n"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "map",
+      "type": "word",
+      "family": "-ap",
+      "parts": [
+        "m",
+        "a",
+        "p"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "cap",
+      "type": "word",
+      "family": "-ap",
+      "parts": [
+        "c",
+        "a",
+        "p"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "tap",
+      "type": "word",
+      "family": "-ap",
+      "parts": [
+        "t",
+        "a",
+        "p"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "nap",
+      "type": "word",
+      "family": "-ap",
+      "parts": [
+        "n",
+        "a",
+        "p"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "lap",
+      "type": "word",
+      "family": "-ap",
+      "parts": [
+        "l",
+        "a",
+        "p"
+      ],
+      "minWeek": 2
+    },
+    {
+      "word": "bag",
+      "type": "word",
+      "family": "-ag",
+      "parts": [
+        "b",
+        "a",
+        "g"
+      ],
+      "minWeek": 2
+    },
+    {
+      "word": "tag",
+      "type": "word",
+      "family": "-ag",
+      "parts": [
+        "t",
+        "a",
+        "g"
+      ],
+      "minWeek": 2
+    },
+    {
+      "word": "wag",
+      "type": "word",
+      "family": "-ag",
+      "parts": [
+        "w",
+        "a",
+        "g"
+      ],
+      "minWeek": 2
+    },
+    {
+      "word": "rag",
+      "type": "word",
+      "family": "-ag",
+      "parts": [
+        "r",
+        "a",
+        "g"
+      ],
+      "minWeek": 2
+    },
+    {
+      "word": "get",
+      "type": "word",
+      "family": "-et",
+      "parts": [
+        "g",
+        "e",
+        "t"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "net",
+      "type": "word",
+      "family": "-et",
+      "parts": [
+        "n",
+        "e",
+        "t"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "pet",
+      "type": "word",
+      "family": "-et",
+      "parts": [
+        "p",
+        "e",
+        "t"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "wet",
+      "type": "word",
+      "family": "-et",
+      "parts": [
+        "w",
+        "e",
+        "t"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "let",
+      "type": "word",
+      "family": "-et",
+      "parts": [
+        "l",
+        "e",
+        "t"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "pen",
+      "type": "word",
+      "family": "-en",
+      "parts": [
+        "p",
+        "e",
+        "n"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "ten",
+      "type": "word",
+      "family": "-en",
+      "parts": [
+        "t",
+        "e",
+        "n"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "hen",
+      "type": "word",
+      "family": "-en",
+      "parts": [
+        "h",
+        "e",
+        "n"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "den",
+      "type": "word",
+      "family": "-en",
+      "parts": [
+        "d",
+        "e",
+        "n"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "sit",
+      "type": "word",
+      "family": "-it",
+      "parts": [
+        "s",
+        "i",
+        "t"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "hit",
+      "type": "word",
+      "family": "-it",
+      "parts": [
+        "h",
+        "i",
+        "t"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "fit",
+      "type": "word",
+      "family": "-it",
+      "parts": [
+        "f",
+        "i",
+        "t"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "bit",
+      "type": "word",
+      "family": "-it",
+      "parts": [
+        "b",
+        "i",
+        "t"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "pit",
+      "type": "word",
+      "family": "-it",
+      "parts": [
+        "p",
+        "i",
+        "t"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "big",
+      "type": "word",
+      "family": "-ig",
+      "parts": [
+        "b",
+        "i",
+        "g"
+      ],
+      "minWeek": 2
+    },
+    {
+      "word": "pig",
+      "type": "word",
+      "family": "-ig",
+      "parts": [
+        "p",
+        "i",
+        "g"
+      ],
+      "minWeek": 2
+    },
+    {
+      "word": "dig",
+      "type": "word",
+      "family": "-ig",
+      "parts": [
+        "d",
+        "i",
+        "g"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "wig",
+      "type": "word",
+      "family": "-ig",
+      "parts": [
+        "w",
+        "i",
+        "g"
+      ],
+      "minWeek": 2
+    },
+    {
+      "word": "fig",
+      "type": "word",
+      "family": "-ig",
+      "parts": [
+        "f",
+        "i",
+        "g"
+      ],
+      "minWeek": 2
+    },
+    {
+      "word": "tas",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "t",
+        "a",
+        "s"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "fip",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "f",
+        "i",
+        "p"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "vam",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "v",
+        "a",
+        "m"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "lig",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "l",
+        "i",
+        "g"
+      ],
+      "minWeek": 2
+    },
+    {
+      "word": "vap",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "v",
+        "a",
+        "p"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "tig",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "t",
+        "i",
+        "g"
+      ],
+      "minWeek": 2
+    },
+    {
+      "word": "dep",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "d",
+        "e",
+        "p"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "meg",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "m",
+        "e",
+        "g"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "vad",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "v",
+        "a",
+        "d"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "fim",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "f",
+        "i",
+        "m"
+      ],
+      "minWeek": 1
+    },
+    {
+      "word": "sep",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "s",
+        "e",
+        "p"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "dib",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "d",
+        "i",
+        "b"
+      ],
+      "minWeek": 3
+    },
+    {
+      "word": "fom",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "f",
+        "o",
+        "m"
+      ],
+      "minWeek": 5
+    },
+    {
+      "word": "sig",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "s",
+        "i",
+        "g"
+      ],
+      "minWeek": 2
+    },
+    {
+      "word": "neb",
+      "type": "pseudo",
+      "family": "",
+      "parts": [
+        "n",
+        "e",
+        "b"
+      ],
+      "minWeek": 3
+    }
+  ]
+}

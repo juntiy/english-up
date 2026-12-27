@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "title": "DK 新视觉·人人学英语 / English for Everyone 机制映射",
+    "purpose": "把 DK 系列被认可的教学设计机制映射到本材料包的既有实现，作为「视觉词义层」的设计真相源",
+    "verified_on": "2026-12-26",
+    "sources": [
+      "中译出版社《DK 新视觉·人人学英语（全九册）》图书页",
+      "DK English for Everyone Teacher's Guide（How to use this book / Language levels）",
+      "DK Course Book Level 1 / Level 4（How the course works）",
+      "DK Practice Book Level 1（Practice points / Answers / Audio）",
+      "DK English Vocabulary Builder（How to use this book / Teaching spread / Practice exercises）",
+      "DK 官方博客 Learning English for Kids: English for Everyone Junior",
+      "DK 官网产品页（Level 1 / Level 3 Practice Book, 2024-2025 新版）"
+    ],
+    "copyright_boundary": "只借鉴教学设计与版式机制，不使用 DK 的插图、照片、词表编排、例句、语法讲解文字或音频。本材料包中的词条为通用英语词汇，取自自建的 primary-vocab.json 参考性分级词库；配图使用通用 emoji 字符；例句与练习均为本包自写并经 check_decodability.py 生成/校验。DK、English for Everyone、人人学英语 为各自权利人的商标，此处仅作事实性引用。"
+  },
+  "facts": {
+    "series_cn": "DK 新视觉·人人学英语（中译出版社，2018，全九册）",
+    "levels": [
+      {
+        "level": 1,
+        "cefr": "A1"
+      },
+      {
+        "level": 2,
+        "cefr": "A2"
+      },
+      {
+        "level": 3,
+        "cefr": "B1–lower B2"
+      },
+      {
+        "level": 4,
+        "cefr": "upper B2–C1"
+      }
+    ],
+    "junior": {
+      "age": "6–9 岁",
+      "approach": "vocabulary-led course",
+      "core_words": 500,
+      "features": [
+        "每章双页插画词汇跨页",
+        "handwriting guides",
+        "pronunciation guides",
+        "每词每句免费音频",
+        "儿歌"
+      ]
+    },
+    "vocabulary_builder": {
+      "words": "3,000+",
+      "themes": 13,
+      "structure": "teaching spread + practice spread"
+    },
+    "illustrated_dictionary": {
+      "words": "10,000+",
+      "order": "按主题场景而非 A–Z"
+    }
+  },
+  "mechanisms": [
+    {
+      "dk": "教学跨页 + 练习跨页（teaching spread / practice spread）",
+      "why": "一个跨页只给图解词表，紧接一个跨页只做巩固题，学练不混在同一页",
+      "ours": "每周生成 topics/weekN/教学跨页.md 与 练习跨页.md，成对使用",
+      "file": "build_topic_spreads.py"
+    },
+    {
+      "dk": "模块唯一编号（如 1.1、63.1）",
+      "why": "编号同时对齐音频文件、答案页与进度追踪",
+      "ours": "W{周}.{主题序} 为跨页号、W{周}.{主题序}.{词序} 为词条号、E{周}.{题序} 为练习题号；编号即 TTS 音频键与答案键",
+      "file": "topic-spreads-weekN.json"
+    },
+    {
+      "dk": "图文直接绑定，靠视觉线索记词而非翻译",
+      "why": "减少母语中介，直接建立词义与概念的连接",
+      "ours": "词条卡为「图 + 英文词」，点图/点词发音；中文释义只放在家长栏，孩子卡面不出现中文",
+      "file": "TopicSpread.vue"
+    },
+    {
+      "dk": "每单元三行导语：New language / Vocabulary / New skill",
+      "why": "开页即知道这一单元学什么语言点、哪些词、能做成什么事",
+      "ours": "教学跨页头部三行：本周语言点 / 视觉词汇 / 能做到",
+      "file": "build_topic_spreads.py"
+    },
+    {
+      "dk": "Formation guide 拼图式拆解语法构造",
+      "why": "把抽象结构拆成可重组的最简部件",
+      "ours": "已有 check_decodability.graphemes() 按字素切词 + 词族卡红色高亮共享后缀；主题页展示可解码词的字素拆分",
+      "file": "check_decodability.py"
+    },
+    {
+      "dk": "首题 Sample answer + 书末按编号对照的答案",
+      "why": "自学时立刻知道任务怎么做、做完能自己对答案",
+      "ours": "练习跨页每题首小题给出示例答案，答案页按 E 编号列出",
+      "file": "build_topic_spreads.py"
+    },
+    {
+      "dk": "每单元 Checklist + 若干单元后的 Review module（螺旋复习）",
+      "why": "可勾选的掌握感，低级别词在高级别以更复杂形式重现",
+      "ours": "每周末 Checklist；第 4 周附四周 Review 跨页；SRS 1/3/7/14/30 与字素掌握度归因承担螺旋复习",
+      "file": "gpc_mastery.py"
+    },
+    {
+      "dk": "技能图标 Grammar / Vocabulary / Reading / Listening / Speaking",
+      "why": "一眼看出这道题练的是哪项技能",
+      "ours": "练习题目前置技能标记（词汇 / 听力 / 口语 / 读写）",
+      "file": "build_topic_spreads.py"
+    },
+    {
+      "dk": "Write-on lines 留白自建参考页",
+      "why": "鼓励读者写下自己的翻译与笔记，把书变成个人词库",
+      "ours": "教学跨页留「我的画 / 我的句子」空行，家长打卡表保持只有日期+勾",
+      "file": "build_topic_spreads.py"
+    },
+    {
+      "dk": "每词每句配免费音频（dkefe.com / App）",
+      "why": "发音与听力有标准音可跟读",
+      "ours": "复用已有 Web Speech API TTS，离线可用、按词条编号触发；补上 DK 音频需注册 App 且常无法播放的痛点",
+      "file": "TopicSpread.vue"
+    },
+    {
+      "dk": "Vocabulary Builder / Illustrated Dictionary 按主题场景分类",
+      "why": "同一场景的词一起学，便于成块记忆与调用",
+      "ours": "51 个主题取自 primary-vocab.json，每周上 2 个主题；另做「词 → 主题/年级」反向索引补上 DK 词典不便查词的短板",
+      "file": "topic-spreads.json"
+    },
+    {
+      "dk": "Junior 词汇主导，500 核心词",
+      "why": "入门期先有词才有话可说",
+      "ours": "视觉词义层作为与解码层并行的第二层；W1–W4 覆盖 8 主题 95 词，全部由门禁自动标注「可解码 / 看图听说」",
+      "file": "build_topic_spreads.py"
+    }
+  ],
+  "known_weaknesses_and_our_fix": [
+    {
+      "weakness": "全英文，零基础门槛高",
+      "fix": "中文释义进家长栏，孩子卡面仍保持图文直连；拼读由 GPC 进度表接管"
+    },
+    {
+      "weakness": "讲解简略，练习册不回讲知识点",
+      "fix": "三行导语 + 万能框架卡 + AI 陪练提示词提供可操作脚本"
+    },
+    {
+      "weakness": "音频需注册网站/App，常见无法播放",
+      "fix": "浏览器内置 TTS，无需账号、离线可用"
+    },
+    {
+      "weakness": "按主题排的词典不便查生词",
+      "fix": "生成反向索引与 1-5年级词汇总表.md"
+    },
+    {
+      "weakness": "主题词不按拼读顺序筛选",
+      "fix": "可解码性门禁自动分流，超纲词只做看图听说，不进例句/白名单"
+    }
+  ],
+  "alignment_with_our_principles": [
+    "DK 的视觉线索 + 我们的词族卡红色高亮共享后缀，属同一思路：让规律可见",
+    "DK 的 Checklist/Review + 我们的 SRS 与字素掌握度归因，构成可量化的螺旋复习",
+    "DK 家长/自学脚本化 + 我们「家长只计时、画勾、抄词」一致",
+    "关键差异：DK 是 meaning-first，我们是 code-first；两层并行且由门禁咬合，不互相污染"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "name": "letter-embedded mnemonic fade rules",
+    "basis": "angspos/fade-readers 的图片随会读而淡出 + Ehri 正字法映射里的 letter-embedded picture mnemonics",
+    "rule": "助记图只在建立形-音连接时当脚手架；掌握度升高就淡出，最终只剩普通墨字，避免孩子依赖图片而不看字母。",
+    "frontend_mirror": "docs/.vitepress/theme/composables/useGpcMastery.ts 内的 FADE_STEPS 与本文件同源，修改需同步"
+  },
+  "steps": [
+    {"id": "learning", "min": 0.0, "max": 0.5, "opacity": 1.0, "label": "学习中", "hint": "图形完整嵌入字母，指着图说首音"},
+    {"id": "fading", "min": 0.5, "max": 0.75, "opacity": 0.55, "label": "半淡出", "hint": "图形变淡，先说字母音再看图确认"},
+    {"id": "fading", "min": 0.75, "max": 0.9, "opacity": 0.25, "label": "将掌握", "hint": "只剩淡淡轮廓，基本靠字母形解码"},
+    {"id": "mastered", "min": 0.9, "max": 1.01, "opacity": 0.0, "label": "已掌握", "hint": "图片完全淡出，与普通印刷字无异"}
+  ],
+  "mastery_formula": "0.6 * (correct + 1) / (correct + wrong + 2) + 0.4 * min(streak, 5) / 5",
+  "mastered_extra": "mastery >= 0.9 且 streak >= 3 且 attempts >= 4 才允许完全淡出（防偶然连对）",
+  "attribution": "答错时只把主因记到一个字素（最新引入 + 历史最弱），其余字素仅计曝光，不连带扣分"
+}

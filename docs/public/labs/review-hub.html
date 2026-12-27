@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多档案与记忆曲线复习中心 · english-up</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#0f172a;font:14px/1.6 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 18px 60px}
+header{background:#0f172a;color:#f8fafc;border-radius:14px;padding:18px 22px;margin-bottom:16px}
+header h1{margin:0 0 6px;font-size:21px}
+header p{margin:0;color:#cbd5e1;font-size:13px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nav a{color:#93c5fd;text-decoration:none;background:#1e293b;border:1px solid #334155;border-radius:8px;padding:4px 10px;font-size:12px}
+.nav a:hover{background:#334155}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+h2{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+h2 small{font-weight:400;color:#64748b;font-size:12px}
+.btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:#f8fafc}
+.btn.pri{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:600}
+.btn.pri:hover{background:#1d4ed8}
+.btn.warn{background:#f59e0b;border-color:#f59e0b;color:#1c1917;font-weight:700}
+.btn.danger{color:#b91c1c;border-color:#fecaca}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.profiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.pcard{border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#f8fafc;cursor:pointer}
+.pcard.on{border-color:#2563eb;background:#eff6ff;box-shadow:0 0 0 2px #bfdbfe}
+.pcard .nm{font-weight:700;font-size:15px}
+.pcard .meta{color:#64748b;font-size:12px;margin-top:2px}
+.pcard .acts{margin-top:8px;display:flex;gap:6px}
+.pcard .acts button{font-size:11px;padding:2px 7px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:#475569}
+.steps b{background:#e0f2fe;color:#0369a1;border-radius:6px;padding:2px 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px}
+.stat .n{font-size:22px;font-weight:800;color:#0f172a}
+.stat .l{font-size:12px;color:#64748b}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+select,input[type=text]{border:1px solid #cbd5e1;border-radius:8px;padding:5px 10px;font-size:13px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #f1f5f9}
+th{color:#64748b;font-weight:600;font-size:12px;background:#f8fafc}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+.tag.over{background:#fee2e2;color:#b91c1c}.tag.today{background:#fef3c7;color:#92400e}.tag.future{background:#e2e8f0;color:#475569}
+.empty{color:#64748b;padding:18px;text-align:center;background:#f8fafc;border-radius:10px}
+.qbox{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:12px}
+.qbox .qt{font-size:18px;font-weight:700;margin-bottom:4px}
+.qbox .qc{color:#475569;font-size:13px;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.opts button{border:1px solid #cbd5e1;background:#fff;border-radius:9px;padding:10px 12px;text-align:left;cursor:pointer;font-size:14px}
+.opts button:hover{border-color:#2563eb;background:#eff6ff}
+.opts button.right{background:#dcfce7;border-color:#22c55e;color:#166534;font-weight:700}
+.opts button.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.fb{font-size:13px;margin-top:10px;min-height:20px;color:#334155}
+.hint{font-size:12px;color:#64748b;margin:6px 0 0}
+.notice{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:12px;color:#92400e;margin-top:10px}
+</style></head><body>
+<div class="wrap">
+<header>
+  <h1>📅 多档案与记忆曲线复习中心</h1>
+  <p>不同人各记各的，互不覆盖；点读登记 → 次日主动提取 → 按 1/2/4/7/15/30/60 天递进，答错回退两级。</p>
+  <div class="nav">
+    <a href="topic-spreads-demo.html">🌈 主题词 904</a>
+    <a href="phonics-reader.html">🔤 拼读点读卡</a>
+    <a href="sentence-frames.html">🧩 高频句式 83</a>
+    <a href="ipa48-demo.html">🔊 48 音标</a>
+    <a href="articulation-demo.html">🗣️ 发音技巧</a>
+    <a href="mnemonics-demo.html">🖼️ 字母助记</a>
+    <a href="/english-up/kids/labs">🏠 站点工具箱</a>
+  </div>
+</header>
+
+<div class="panel"><h2>👤 使用者档案 <small>当前：<span id="cur-name"></span> · 切档案不改变别人的记录</small></h2>
+  <div class="profiles" id="profiles"></div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn pri" id="add-profile" type="button">＋ 新建档案</button>
+    <button class="btn" id="export-btn" type="button">💾 导出全部档案备份</button>
+    <button class="btn" id="import-btn" type="button">📂 导入备份</button>
+    <input type="file" id="import-file" accept=".json,application/json" style="display:none">
+  </div>
+  <p class="hint">数据保存在本机本浏览器；换电脑请用「导出备份 → 另一台导入」。旧版本打卡记录会自动迁移进「默认档案」。</p>
+</div>
+
+<div class="panel"><h2>📈 记忆曲线阶梯</h2>
+  <div class="steps">首次点读 <b>1 天</b> → 答对 <b>2 天</b> → <b>4 天</b> → <b>7 天</b> → <b>15 天</b> → <b>30 天</b> → <b>60 天</b>
+  ｜答错：回退 2 级、次日重来｜同一天重复点读不会推迟到期日</div>
+  <div class="stats" style="margin-top:12px">
+    <div class="stat"><div class="n" id="s-total">0</div><div class="l">累计入曲线</div></div>
+    <div class="stat"><div class="n" id="s-due" style="color:#b45309">0</div><div class="l">今日待复习</div></div>
+    <div class="stat"><div class="n" id="s-over" style="color:#b91c1c">0</div><div class="l">其中逾期</div></div>
+    <div class="stat"><div class="n" id="s-today">0</div><div class="l">今天已学</div></div>
+  </div>
+</div>
+
+<div class="panel"><h2>✅ 今日主动提取复习 <small>点读只是登记，答对才拉长间隔</small></h2>
+  <div class="row"><button class="btn warn" id="start-quiz" type="button">▶ 开始今日复习（最多 20 题）</button>
+    <span id="qprog" class="hint"></span></div>
+  <div id="qbox" style="margin-top:12px"><div class="empty">点「开始今日复习」，用看中文选英文 / 看骨架选结构 / 听音自评来真正推进记忆曲线。</div></div>
+  <div class="fb" id="fb"></div>
+</div>
+
+<div class="panel"><h2>🔔 到期清单 <small>共 <span id="due-count">0</span> 项</small></h2>
+  <div class="filters">
+    <select id="unit-filter"><option value="all">全部单元</option><option value="topic">主题词</option>
+      <option value="phonics">拼读词卡</option><option value="frames">高频句式</option>
+      <option value="ipa">48 音标</option><option value="mnemonics">字母助记</option></select>
+    <button class="btn" id="notify-btn" type="button">🔔 开启浏览器提醒</button>
+    <button class="btn pri" id="ics-btn" type="button">📆 导出复习日历 .ics</button>
+    <button class="btn" id="copy-btn" type="button">📋 复制今日清单</button>
+  </div>
+  <div id="due-table"></div>
+  <p class="notice">提醒边界：纯离线 HTML 没有后台进程，关掉页面后无法主动弹窗。要手机定时提醒，请点「导出复习日历 .ics」导入手机日历；浏览器通知只在打开本页时触发。</p>
+</div>
+</div>
+<script>window.EnglishUpProfileNoBar = true;</script>
+<script>/*!
+ * english-up · 多档案隔离 + 记忆曲线复习调度（唯一真相源）
+ * ------------------------------------------------------------------
+ * 全局对象：window.EnglishUpProfile
+ *   - 一个浏览器里可建多个使用者档案（👧 孩子 A / 👧 孩子 B / 🧑 成人）
+ *   - 每个档案的打卡、错音本、错题本、发音设置、复习计划完全独立，互不覆盖
+ *   - 第一次启用时，把旧版全局 localStorage 记录自动迁移到「默认档案」（不删旧键）
+ *   - 记忆曲线：首次学完次日复习，之后 1 → 2 → 4 → 7 → 15 → 30 → 60 天递进；
+ *     答错回退两级并次日重来（艾宾浩斯间隔 + SM-2 简化）
+ *
+ * 用法：
+ *   EnglishUpProfile.get(k, d) / set(k, v)         替代 localStorage.getItem/setItem
+ *   EnglishUpProfile.touch(unit, id, label, cn, ok) 登记一次学习/复习结果
+ *   EnglishUpProfile.dueList() / stats()            取今日到期与统计
+ *   EnglishUpProfile.mountBar()                     六页通用顶部档案条（自动调用）
+ */
+(function (w) {
+  'use strict';
+  if (!w) return;
+
+  var INDEX_KEY = 'english-up-profiles-v1';
+  var REVIEW_KEY = 'review-v1';
+  var STEPS = [1, 2, 4, 7, 15, 30, 60];
+  var UNITS = {
+    topic:      { name: '主题词',   page: 'topic-spreads-demo.html' },
+    phonics:    { name: '拼读词卡', page: 'phonics-reader.html' },
+    frames:     { name: '高频句式', page: 'sentence-frames.html' },
+    ipa:        { name: '48 音标',  page: 'ipa48-demo.html' },
+    mnemonics:  { name: '字母助记', page: 'mnemonics-demo.html' },
+    articulation:{ name: '发音技巧', page: 'articulation-demo.html' }
+  };
+  // 旧版全局键：迁移到默认档案后仍保留原键，方便回滚
+  var LEGACY = [
+    'english-up-voice-v1', 'topic-cn-v1', 'topic-read-v1',
+    'phonics-cn-v1', 'phonics-read-v1', 'phonics-scheme-v1', 'ipa48-level-v1',
+    'frames-cn-v1', 'frames-read-v1', 'frames-practice-v1', 'frames-produce-v1',
+    'frames-scheme-v1', 'frames-wrong-v1',
+    'ipa48-wrong-v1', 'ipa48-done-v1', 'ipa48-words-v1', 'ipa48-selftest-v1',
+    'articulation-level-v1'
+  ];
+  var STORE_SYNC = [
+    { k: 'topic-read-v1', unit: 'topic' },
+    { k: 'phonics-read-v1', unit: 'phonics' },
+    { k: 'frames-read-v1', unit: 'frames' },
+    { k: 'ipa48-done-v1', unit: 'ipa' },
+    { k: 'ipa48-words-v1', unit: 'ipa' }
+  ];
+
+  function ls() { try { return w.localStorage; } catch (e) { return null; } }
+  function readRaw(k) { var s = ls(); return s ? s.getItem(k) : null; }
+  function writeRaw(k, v) { var s = ls(); if (s) { try { s.setItem(k, v); } catch (e) {} } }
+  function parse(s, d) { try { return s ? JSON.parse(s) : d; } catch (e) { return d; } }
+  function uid() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function readIndex() {
+    var x = parse(readRaw(INDEX_KEY), null);
+    if (!x || !Array.isArray(x.list) || !x.list.length) {
+      x = { list: [{ id: 'default', name: '默认档案', tier: 'kid', created: today() }], current: 'default', migrated: false };
+      writeRaw(INDEX_KEY, JSON.stringify(x));
+    }
+    return x;
+  }
+  function writeIndex(x) { writeRaw(INDEX_KEY, JSON.stringify(x)); }
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function addDays(base, n) {
+    var p = String(base || today()).split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    d.setDate(d.getDate() + n);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function diffDays(a, b) {
+    var pa = String(a).split('-'), pb = String(b).split('-');
+    var da = new Date(Number(pa[0]), Number(pa[1]) - 1, Number(pa[2]));
+    var db = new Date(Number(pb[0]), Number(pb[1]) - 1, Number(pb[2]));
+    return Math.round((db - da) / 86400000);
+  }
+
+  function migrate() {
+    var idx = readIndex();
+    if (idx.migrated) return;
+    for (var i = 0; i < LEGACY.length; i++) {
+      var k = LEGACY[i], old = readRaw(k);
+      if (old === null) continue;
+      var scoped = 'eu:p:default:' + k;
+      if (readRaw(scoped) === null) writeRaw(scoped, old);
+    }
+    idx.migrated = true;
+    writeIndex(idx);
+    syncStores('default');
+  }
+
+  function key(k) { return 'eu:p:' + readIndex().current + ':' + k; }
+  function get(k, d) { return parse(readRaw(key(k)), d); }
+  function set(k, v) {
+    writeRaw(key(k), JSON.stringify(v));
+    if (k === REVIEW_KEY && w.EnglishUpReview && w.EnglishUpReview.refresh) w.EnglishUpReview.refresh();
+  }
+  function current() { return readIndex().current; }
+  function list() { return readIndex().list.slice(); }
+  function currentProfile() {
+    var idx = readIndex();
+    for (var i = 0; i < idx.list.length; i++) if (idx.list[i].id === idx.current) return idx.list[i];
+    return idx.list[0];
+  }
+  function create(name, tier) {
+    var idx = readIndex();
+    var p = { id: uid(), name: String(name || '新档案').trim().slice(0, 20) || '新档案',
+              tier: tier === 'adult' ? 'adult' : 'kid', created: today() };
+    idx.list.push(p);
+    idx.current = p.id;
+    writeIndex(idx);
+    return p;
+  }
+  function switchTo(id) {
+    var idx = readIndex();
+    for (var i = 0; i < idx.list.length; i++) if (idx.list[i].id === id) {
+      idx.current = id; writeIndex(idx); return true;
+    }
+    return false;
+  }
+  function rename(id, name) {
+    var idx = readIndex(), n = String(name || '').trim().slice(0, 20);
+    if (!n) return false;
+    for (var i = 0; i < idx.list.length; i++) if (idx.list[i].id === id) { idx.list[i].name = n; writeIndex(idx); return true; }
+    return false;
+  }
+  function remove(id) {
+    var idx = readIndex();
+    if (idx.list.length <= 1 || id === 'default') return false;
+    idx.list = idx.list.filter(function (p) { return p.id !== id; });
+    if (idx.current === id) idx.current = idx.list[0].id;
+    writeIndex(idx);
+    // 删除该档案的全部隔离键
+    var prefix = 'eu:p:' + id + ':', s = ls();
+    if (s) {
+      var del = [];
+      for (var i = 0; i < s.length; i++) { var k = s.key(i); if (k && k.indexOf(prefix) === 0) del.push(k); }
+      for (var j = 0; j < del.length; j++) s.removeItem(del[j]);
+    }
+    return true;
+  }
+
+  function readReview(pid) {
+    var raw = readRaw('eu:p:' + (pid || current()) + ':' + REVIEW_KEY);
+    return parse(raw, {});
+  }
+  function writeReview(obj, pid) {
+    writeRaw('eu:p:' + (pid || current()) + ':' + REVIEW_KEY, JSON.stringify(obj));
+  }
+  function rid(unit, id) { return unit + '::' + String(id); }
+
+  /** ok=null 首次学习；ok=true 答对；ok=false 答错 */
+  function touch(unit, id, label, cn, ok) {
+    if (!UNITS[unit] || id == null || id === '') return null;
+    var all = readReview(), rk = rid(unit, id), t = today();
+    var r = all[rk] || { unit: unit, id: String(id), label: String(label || id), cn: String(cn || ''),
+                         step: -1, due: t, last: '', reps: 0, lapses: 0 };
+    // 同一天重复点读不推迟复习到期日（防止反复点读把曲线一直往后推）
+    if (ok === null && r.last === t) return r;
+    if (label) r.label = String(label);
+    if (cn) r.cn = String(cn);
+    r.last = t;
+    r.reps = (r.reps || 0) + 1;
+    if (ok === true) {
+      r.step = Math.min((r.step < 0 ? 0 : r.step) + 1, STEPS.length - 1);
+      r.due = addDays(t, STEPS[r.step]);
+    } else if (ok === false) {
+      r.step = Math.max((r.step < 0 ? 0 : r.step) - 2, 0);
+      r.lapses = (r.lapses || 0) + 1;
+      r.due = addDays(t, 1);
+    } else {
+      r.step = 0;
+      r.due = addDays(t, STEPS[0]);
+    }
+    all[rk] = r;
+    writeReview(all);
+    return r;
+  }
+  function grade(unit, id, ok) {
+    var all = readReview(), rk = rid(unit, id);
+    if (!all[rk]) return touch(unit, id, id, '', ok);
+    return touch(unit, all[rk].id, all[rk].label, all[rk].cn, ok);
+  }
+  function dueList(opts) {
+    opts = opts || {};
+    var t = today(), all = readReview(opts.pid), out = [];
+    for (var k in all) if (Object.prototype.hasOwnProperty.call(all, k)) {
+      var r = all[k];
+      if (r.due && r.due <= t) {
+        if (opts.unit && r.unit !== opts.unit) continue;
+        out.push(r);
+      }
+    }
+    out.sort(function (a, b) { return a.due === b.due ? a.unit.localeCompare(b.unit) : a.due.localeCompare(b.due); });
+    return out;
+  }
+  function stats() {
+    var t = today(), all = readReview(), s = { total: 0, due: 0, overdue: 0, learnedToday: 0, byUnit: {} };
+    for (var k in all) if (Object.prototype.hasOwnProperty.call(all, k)) {
+      var r = all[k];
+      s.total++;
+      s.byUnit[r.unit] = (s.byUnit[r.unit] || 0) + 1;
+      if (r.due <= t) { s.due++; if (r.due < t) s.overdue++; }
+      if (r.last === t) s.learnedToday++;
+    }
+    return s;
+  }
+  /** 把旧打卡集合同步进复习表：只补新条目，不覆盖已有的间隔与到期日 */
+  function syncStores(pid) {
+    var all = readReview(pid), t = today(), added = 0;
+    for (var i = 0; i < STORE_SYNC.length; i++) {
+      var spec = STORE_SYNC[i];
+      var arr = parse(readRaw('eu:p:' + (pid || current()) + ':' + spec.k), []);
+      if (!Array.isArray(arr)) continue;
+      for (var j = 0; j < arr.length; j++) {
+        var id = arr[j], rk = rid(spec.unit, id);
+        if (!all[rk]) {
+          all[rk] = { unit: spec.unit, id: String(id), label: String(id), cn: '',
+                      step: 0, due: t, last: '', reps: 1, lapses: 0 };
+          added++;
+        }
+      }
+    }
+    if (added) writeReview(all, pid);
+    return added;
+  }
+
+  function exportData() {
+    var idx = readIndex(), out = { app: 'english-up', version: 1, exportedAt: today(), profiles: {} };
+    for (var i = 0; i < idx.list.length; i++) {
+      var pid = idx.list[i].id, prefix = 'eu:p:' + pid + ':', bag = {}, s = ls();
+      if (s) for (var j = 0; j < s.length; j++) {
+        var k = s.key(j);
+        if (k && k.indexOf(prefix) === 0) bag[k.slice(prefix.length)] = parse(s.getItem(k), null);
+      }
+      out.profiles[pid] = { profile: idx.list[i], data: bag };
+    }
+    return JSON.stringify(out);
+  }
+  function importData(text) {
+    var obj = parse(text, null);
+    if (!obj || !obj.profiles) return 0;
+    var idx = readIndex(), n = 0;
+    for (var pid in obj.profiles) if (Object.prototype.hasOwnProperty.call(obj.profiles, pid)) {
+      var p = obj.profiles[pid], exists = idx.list.some(function (x) { return x.id === pid; });
+      if (!exists && p.profile && p.profile.name) { idx.list.push(p.profile); n++; }
+      var bag = p.data || {};
+      for (var k in bag) if (Object.prototype.hasOwnProperty.call(bag, k)) {
+        var target = 'eu:p:' + pid + ':' + k;
+        if (readRaw(target) === null) writeRaw(target, JSON.stringify(bag[k]));
+      }
+    }
+    writeIndex(idx);
+    return n;
+  }
+
+  // ---------- 六页通用的顶部档案条 ----------
+  var barMounted = false;
+  function mountBar() {
+    if (barMounted || !w.document) return;
+    barMounted = true;
+    var d = w.document;
+    function inject() {
+      if (!d.body || d.getElementById('eu-profile-bar')) return;
+      var s = stats(), p = currentProfile();
+      var bar = d.createElement('div');
+      bar.id = 'eu-profile-bar';
+      bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#0f172a;color:#f8fafc;'
+        + 'font:13px/1.4 system-ui,-apple-system,"Microsoft YaHei",sans-serif;display:flex;align-items:center;'
+        + 'gap:10px;padding:7px 14px;box-shadow:0 2px 8px rgba(15,23,42,.18);flex-wrap:wrap';
+      var opts = list().map(function (x) {
+        return '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>'
+          + (x.tier === 'adult' ? '🧑 ' : '👧 ') + esc(x.name) + '</option>';
+      }).join('');
+      bar.innerHTML = '<span style="opacity:.75">👤 使用者</span>'
+        + '<select id="eu-p-sel" style="border:1px solid #475569;background:#1e293b;color:#f8fafc;'
+        + 'border-radius:6px;padding:3px 8px;font-size:13px">' + opts + '</select>'
+        + '<button id="eu-p-add" type="button" style="border:1px solid #475569;background:#1e293b;color:#f8fafc;'
+        + 'border-radius:6px;padding:3px 9px;cursor:pointer">＋ 新建档案</button>'
+        + '<span style="flex:1"></span>'
+        + '<button id="eu-p-due" type="button" style="border:0;border-radius:999px;padding:4px 12px;cursor:pointer;'
+        + 'background:' + (s.due ? '#f59e0b' : '#334155') + ';color:' + (s.due ? '#1c1917' : '#e2e8f0')
+        + ';font-weight:700">🔔 今日待复习 ' + s.due + ' 项</button>'
+        + '<a href="review-hub.html" style="color:#93c5fd;text-decoration:none;font-weight:600">📅 复习中心 →</a>';
+      d.body.insertBefore(bar, d.body.firstChild);
+      if (parseInt(d.body.style.paddingTop || '0', 10) < 44) d.body.style.paddingTop = '46px';
+      var sel = d.getElementById('eu-p-sel');
+      sel.addEventListener('change', function () {
+        if (switchTo(sel.value)) w.location.reload();
+      });
+      d.getElementById('eu-p-add').addEventListener('click', function () {
+        var name = w.prompt('新使用者的名字（例如：妹妹 / 爸爸）：', '');
+        if (!name) return;
+        var tier = w.confirm('这是成人档案吗？\n确定 = 🧑 成人（默认全量）\n取消 = 👧 儿童（默认分级）') ? 'adult' : 'kid';
+        var p2 = create(name, tier);
+        if (p2) w.location.reload();
+      });
+      d.getElementById('eu-p-due').addEventListener('click', function () { w.location.href = 'review-hub.html'; });
+    }
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', inject);
+    else inject();
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  migrate();
+  syncStores();
+  if (!w.EnglishUpProfileNoBar) mountBar();
+
+  w.EnglishUpProfile = {
+    STEPS: STEPS, UNITS: UNITS, today: today, addDays: addDays, diffDays: diffDays,
+    key: key, get: get, set: set, list: list, current: current, currentProfile: currentProfile,
+    create: create, switchTo: switchTo, rename: rename, remove: remove,
+    touch: touch, grade: grade, dueList: dueList, stats: stats, syncStores: syncStores,
+    exportData: exportData, importData: importData, mountBar: mountBar
+  };
+})(window);
+</script>
+<script>/*!
+ * english-up · 少儿点读发音设置（唯一真相源）
+ * ------------------------------------------------------------------
+ * 用法：
+ *   1) 离线 demo：由 build_mnemonics.py / build_topic_spreads.py 内联进单文件 HTML
+ *   2) 网站：作为 /english-up/english-up-voice.js 由 VitePress head 引入
+ *   全局对象：window.EnglishUpVoice
+ *
+ * 设计要点：
+ *   - 只列 lang 以 en 开头的语音；按名字推断性别，默认「女声」
+ *   - 默认语速 0.70（比原来的 0.80 慢一档），音高 1.00 不变声
+ *   - 默认优先离线语音（file:// 打开也能读），可一键切「自然语音（需联网）」
+ *   - 设置存 localStorage，同一个浏览器里 demo / 网站各自记住自己的选择
+ *   - getVoices() 在 Chrome/Edge 异步填充，监听 voiceschanged 自动重选
+ */
+(function (w) {
+  'use strict';
+  if (!w) return;
+
+  var KEY = 'english-up-voice-v1'; // 无多档案模块时的回落键（站点 / 旧版兼容）
+  function storageKey() {
+    return (w.EnglishUpProfile && w.EnglishUpProfile.key)
+      ? w.EnglishUpProfile.key(KEY) : KEY;
+  }
+  var DEFAULTS = {
+    gender: 'female',   // female | male | all
+    voiceURI: '',       // 空 = 按偏好自动选
+    rate: 0.70,
+    pitch: 1.00,
+    preferLocal: true   // true=离线优先, false=自然语音优先
+  };
+
+  // 常见系统语音的性别线索（名称小写子串）。未知的一律标「未标注」，不猜测。
+  var FEMALE = ('zira|aria|jenny|ana|samantha|karen|victoria|serena|moira|tessa|fiona|susan|'
+    + 'allison|ava|zoe|salli|joanna|kimberly|kendra|ivy|emma|hazel|libby|sonya|michelle|'
+    + 'catherine|nora|clara|grace|lily|sophia|eva|female|google us english|女声').split('|');
+  var MALE = ('david|mark|guy|alex|daniel|george|ryan|oliver|thomas|james|william|benjamin|'
+    + 'richard|christopher|eric|paul|michael|google uk english male|male|男声').split('|');
+
+  var state = read();
+  var panels = [];
+  var readyCbs = [];
+  var lastText = '';
+  var ready = false;
+
+  function read() {
+    try {
+      return Object.assign({}, DEFAULTS, JSON.parse(w.localStorage.getItem(storageKey()) || '{}'));
+    } catch (e) { return Object.assign({}, DEFAULTS); }
+  }
+  function save() { try { w.localStorage.setItem(storageKey(), JSON.stringify(state)); } catch (e) {} }
+  function clamp(x, a, b) { return Math.min(b, Math.max(a, x)); }
+  function hasTTS() { return !!(w.speechSynthesis && w.SpeechSynthesisUtterance); }
+
+  function genderOf(name) {
+    var n = (name || '').toLowerCase();
+    if (/female|woman|girl|女声/.test(n)) return 'female';
+    if (/\bmale\b|\bman\b|\bboy\b|男声/.test(n)) return 'male';
+    for (var i = 0; i < FEMALE.length; i++) if (n.indexOf(FEMALE[i]) >= 0) return 'female';
+    for (var j = 0; j < MALE.length; j++) if (n.indexOf(MALE[j]) >= 0) return 'male';
+    return 'unknown';
+  }
+  function accentOf(lang) {
+    var s = (lang || '').toLowerCase();
+    if (s.indexOf('en-us') === 0) return '美式';
+    if (s.indexOf('en-gb') === 0) return '英式';
+    if (s.indexOf('en-au') === 0) return '澳式';
+    if (s.indexOf('en-ca') === 0) return '加式';
+    return s.indexOf('en') === 0 ? '英语' : '其他';
+  }
+  function genderLabel(g) { return { female: '女声', male: '男声', unknown: '未标注' }[g] || g; }
+
+  function voices() {
+    if (!hasTTS()) return [];
+    var all = [];
+    try { all = w.speechSynthesis.getVoices() || []; } catch (e) { return []; }
+    return all.filter(function (v) { return /^en([-_]|$)/i.test(v.lang || ''); })
+      .map(function (v) {
+        var name = v.name || '';
+        return {
+          voice: v,
+          voiceURI: v.voiceURI || name,
+          name: name,
+          lang: v.lang || 'en-US',
+          gender: genderOf(name),
+          accent: accentOf(v.lang),
+          natural: /natural|neural|online|premium|enhanced/i.test(name),
+          local: !!v.localService
+        };
+      });
+  }
+
+  function score(x) {
+    var s = 0;
+    if (x.local && state.preferLocal) s += 5;
+    if (x.natural && !state.preferLocal) s += 5;
+    if (x.local) s += 2;
+    if (x.natural) s += 1;
+    if (/^en[-_]us/i.test(x.lang)) s += 3;
+    else if (/^en[-_]gb/i.test(x.lang)) s += 2;
+    if (state.gender !== 'all' && x.gender === state.gender) s += 4;
+    return s;
+  }
+
+  function pick() {
+    var list = voices();
+    if (!list.length) return null;
+    var saved = state.voiceURI && list.filter(function (x) { return x.voiceURI === state.voiceURI; })[0];
+    if (saved) return saved;
+    var pool = state.gender === 'all' ? list : list.filter(function (x) { return x.gender === state.gender; });
+    // 选了女声但系统没有：退回全部英语语音，绝不悄悄换成男声；UI 会给出安装提示
+    if (!pool.length) pool = list;
+    return pool.slice().sort(function (a, b) { return score(b) - score(a); })[0];
+  }
+
+  function speak(text, opts) {
+    if (!text || !hasTTS()) return false;
+    opts = opts || {};
+    lastText = String(text);
+    var u = new w.SpeechSynthesisUtterance(lastText);
+    var v = pick();
+    if (v) { u.voice = v.voice; u.lang = v.lang; } else { u.lang = 'en-US'; }
+    u.rate = clamp(opts.rate != null ? opts.rate : state.rate, 0.4, 1.2);
+    u.pitch = clamp(opts.pitch != null ? opts.pitch : state.pitch, 0.5, 1.5);
+    u.volume = 1;
+    try { w.speechSynthesis.cancel(); } catch (e) {}
+    try { w.speechSynthesis.speak(u); } catch (e) { return false; }
+    return true;
+  }
+  function speakSlower() { if (lastText) return speak(lastText, { rate: Math.max(0.45, state.rate - 0.12) }); return false; }
+
+  function set(patch) {
+    Object.assign(state, patch || {});
+    state.rate = clamp(Number(state.rate) || DEFAULTS.rate, 0.5, 1.1);
+    state.pitch = clamp(Number(state.pitch) || DEFAULTS.pitch, 0.8, 1.3);
+    save(); refresh();
+  }
+  function reset() { state = Object.assign({}, DEFAULTS); save(); refresh(); }
+  function get() { return Object.assign({}, state); }
+  function onReady(cb) { if (ready) { try { cb(); } catch (e) {} } else readyCbs.push(cb); }
+  function refresh() { panels.forEach(function (f) { try { f(); } catch (e) {} }); }
+
+  /* ── 面板 UI ─────────────────────────────────────────────── */
+  var CSS = [
+    '.vs-panel{--vs-bg:#fff;--vs-ink:#1f2937;--vs-mut:#64748b;--vs-line:#e2e8f0;--vs-soft:#f8fafc;--vs-acc:#3451b2;',
+    'background:var(--vs-bg);color:var(--vs-ink);border:1px solid var(--vs-line);border-radius:14px;',
+    'padding:16px 18px;margin:0 0 20px;font:14px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}',
+    '.dark .vs-panel{--vs-bg:#1e2430;--vs-ink:#e5e9f0;--vs-mut:#94a3b8;--vs-line:#394152;--vs-soft:#252c3a;--vs-acc:#8fa8ff}',
+    '.vs-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}',
+    '.vs-title{font-weight:700;font-size:15px}.vs-state{font-size:12px;color:var(--vs-mut)}',
+    '.vs-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0}',
+    '.vs-f{display:flex;align-items:center;gap:8px;font-size:13px;flex:1;min-width:230px}',
+    '.vs-f>span{white-space:nowrap;color:var(--vs-mut)}',
+    '.vs-panel select,.vs-panel input[type=range]{font:inherit;color:var(--vs-ink);background:var(--vs-soft);',
+    'border:1px solid var(--vs-line);border-radius:8px;padding:5px 8px;flex:1;min-width:0}',
+    '.vs-panel input[type=range]{padding:0;accent-color:var(--vs-acc);height:22px}',
+    '.vs-val{font-size:12px;font-weight:700;color:var(--vs-acc);min-width:46px;text-align:right}',
+    '.vs-btns{gap:8px}.vs-panel button{border:1px solid var(--vs-line);background:var(--vs-soft);color:var(--vs-ink);',
+    'border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}',
+    '.vs-panel button:hover{border-color:var(--vs-acc)}.vs-panel button.vs-pri{background:var(--vs-acc);color:#fff;border-color:var(--vs-acc)}',
+    '.vs-chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--vs-mut);cursor:pointer;white-space:nowrap}',
+    '.vs-tip{font-size:12px;color:var(--vs-mut);line-height:1.7;margin:8px 0 0}',
+    '.vs-warn{font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:8px 12px;margin:8px 0 0}'
+  ].join('');
+
+  function ensureCSS() {
+    if (document.getElementById('english-up-voice-style')) return;
+    var s = document.createElement('style');
+    s.id = 'english-up-voice-style'; s.textContent = CSS;
+    (document.head || document.body).appendChild(s);
+  }
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+
+  function mount(target, opts) {
+    if (!w.document) return null;
+    opts = opts || {};
+    ensureCSS();
+    var host = typeof target === 'string' ? document.querySelector(target) : (target || null);
+    if (!host) {
+      // 没给容器时，插在最外层内容区之前；单文件 demo 与 VitePress 页面都适用
+      host = document.querySelector('.wrap, .vp-doc, main, body');
+    }
+    var box = el('div', 'vs-panel');
+    var head = el('div', 'vs-head');
+    var title = el('span', 'vs-title', opts.title || '🔊 发音设置');
+    var status = el('span', 'vs-state', '');
+    head.appendChild(title); head.appendChild(status); box.appendChild(head);
+
+    var row1 = el('div', 'vs-row');
+    var fG = el('label', 'vs-f'); fG.appendChild(el('span', '', '声音偏好'));
+    var selG = el('select');
+    [['female', '女声（默认）'], ['male', '男声'], ['all', '全部语音']].forEach(function (p) {
+      var o = el('option', '', p[1]); o.value = p[0]; selG.appendChild(o);
+    });
+    fG.appendChild(selG); row1.appendChild(fG);
+    var fV = el('label', 'vs-f'); fV.appendChild(el('span', '', '发音人'));
+    var selV = el('select'); fV.appendChild(selV); row1.appendChild(fV);
+    box.appendChild(row1);
+
+    var row2 = el('div', 'vs-row');
+    var fR = el('label', 'vs-f'); fR.appendChild(el('span', '', '语速'));
+    var rngR = el('input'); rngR.type = 'range'; rngR.min = '0.5'; rngR.max = '1.1'; rngR.step = '0.05';
+    var valR = el('b', 'vs-val', '');
+    fR.appendChild(rngR); fR.appendChild(valR); row2.appendChild(fR);
+    var fP = el('label', 'vs-f'); fP.appendChild(el('span', '', '音调'));
+    var rngP = el('input'); rngP.type = 'range'; rngP.min = '0.8'; rngP.max = '1.3'; rngP.step = '0.05';
+    var valP = el('b', 'vs-val', '');
+    fP.appendChild(rngP); fP.appendChild(valP); row2.appendChild(fP);
+    box.appendChild(row2);
+
+    var row3 = el('div', 'vs-row vs-btns');
+    var bTest = el('button', 'vs-pri', '🔊 试听一句');
+    var bSlow = el('button', '', '🐢 更慢重听');
+    var b06 = el('button', '', '慢速 0.60×');
+    var bReset = el('button', '', '↺ 恢复默认');
+    var chk = el('label', 'vs-chk');
+    var cb = el('input'); cb.type = 'checkbox';
+    chk.appendChild(cb); chk.appendChild(document.createTextNode('优先离线语音'));
+    [bTest, bSlow, b06, bReset, chk].forEach(function (x) { row3.appendChild(x); });
+    box.appendChild(row3);
+
+    var tip = el('p', 'vs-tip',
+      '发音人来自浏览器/系统自带的语音库，不上传任何音频；选择会被记住。'
+      + '想要更自然的女声，可在 Windows「设置 → 时间和语言 → 语音」添加 English (United States) 语音，'
+      + '或改用 Edge 浏览器获得 Aria / Jenny 等自然语音（取消勾选「优先离线语音」即可优先选用）。');
+    box.appendChild(tip);
+    var warn = el('p', 'vs-warn');
+    warn.style.display = 'none'; box.appendChild(warn);
+
+    // 放在宿主内容最前面
+    host.insertBefore(box, host.firstChild);
+
+    function fillVoices() {
+      var list = voices();
+      var cur = pick();
+      selV.innerHTML = '';
+      if (!list.length) {
+        var o = el('option', '', '浏览器未提供英语语音'); o.value = ''; selV.appendChild(o);
+      }
+      list.forEach(function (x) {
+        var o = el('option', '', x.name + ' · ' + genderLabel(x.gender) + ' · ' + x.accent
+          + (x.natural ? ' · 自然语音' : '') + (x.local ? ' · 离线' : ' · 在线'));
+        o.value = x.voiceURI; selV.appendChild(o);
+      });
+      if (cur) selV.value = cur.voiceURI;
+
+      var femaleCount = list.filter(function (x) { return x.gender === 'female'; }).length;
+      if (state.gender === 'female' && femaleCount === 0) {
+        warn.style.display = '';
+        warn.textContent = '⚠️ 当前浏览器没有识别到英语女声，已退回系统默认英语语音。'
+          + '添加英语语音包或换用 Edge 后，回到本页刷新即可出现女声选项。';
+      } else { warn.style.display = 'none'; warn.textContent = ''; }
+
+      status.textContent = '当前：' + (cur ? cur.name + '（' + genderLabel(cur.gender) + ' · ' + cur.accent + '）' : '系统默认')
+        + ' · ' + Number(state.rate).toFixed(2) + '×';
+      selG.value = state.gender;
+      rngR.value = String(state.rate); rngP.value = String(state.pitch);
+      valR.textContent = Number(state.rate).toFixed(2) + '×';
+      valP.textContent = Number(state.pitch).toFixed(2);
+      cb.checked = !!state.preferLocal;
+    }
+    panels.push(fillVoices);
+    fillVoices();
+
+    selG.addEventListener('change', function () { set({ gender: selG.value, voiceURI: '' }); });
+    selV.addEventListener('change', function () { set({ voiceURI: selV.value }); });
+    rngR.addEventListener('input', function () { set({ rate: parseFloat(rngR.value) }); });
+    rngP.addEventListener('input', function () { set({ pitch: parseFloat(rngP.value) }); });
+    cb.addEventListener('change', function () { set({ preferLocal: cb.checked, voiceURI: '' }); });
+    bTest.addEventListener('click', function () { speak(opts.sample || 'Hello! I see a rabbit.'); });
+    bSlow.addEventListener('click', function () { if (!speakSlower()) speak(opts.sample || 'Hello! I see a rabbit.'); });
+    b06.addEventListener('click', function () { set({ rate: 0.60 }); speak(opts.sample || 'Hello! I see a rabbit.'); });
+    bReset.addEventListener('click', reset);
+    return box;
+  }
+
+  function initVoices() {
+    var list = voices();
+    if (list.length && !ready) {
+      ready = true;
+      readyCbs.splice(0).forEach(function (cb) { try { cb(); } catch (e) {} });
+    }
+    refresh();
+  }
+  if (hasTTS()) {
+    w.speechSynthesis.addEventListener
+      ? w.speechSynthesis.addEventListener('voiceschanged', initVoices)
+      : (w.speechSynthesis.onvoiceschanged = initVoices);
+    // Chrome 有时不触发 voiceschanged，用一次短轮询兜底（最多 ~2 秒）
+    var tries = 0;
+    var timer = w.setInterval(function () {
+      tries++;
+      if (voices().length || tries > 20) { w.clearInterval(timer); initVoices(); }
+    }, 100);
+  }
+
+  w.EnglishUpVoice = {
+    get: get, set: set, reset: reset, voices: voices, pick: pick,
+    speak: speak, speakSlower: speakSlower, mount: mount, onReady: onReady, DEFAULTS: DEFAULTS
+  };
+})(typeof window !== 'undefined' ? window : null);
+</script>
+<script>/*!
+ * english-up · 纯音标独立发音引擎（唯一真相源）
+ * ------------------------------------------------------------------
+ * 用途：覆盖国内教学口径的 48 个国际音标（RP 基准）＋ 3 个拼读组合（/juː/ /ks/ /kw/），
+ *       为 articulation.json / 13 / 14 提供「不带 /ə/ 尾巴」的独立示范音，与 TTS 例词朗读互补。
+ *
+ * 为什么不用 speechSynthesis 念单个音标：
+ *   浏览器 TTS 输入 "p" 会读成 /piː/，输入 "/p/" 常读成 "slash p" 或 "puh"，
+ *   正好示范了我们要避免的「辅音带元音尾巴」错误。故改用 Web Audio 源-滤波器
+ *   （source-filter）参数化合成：声带谐波源 / 白噪声源 → 共振峰或带通滤波 → 包络。
+ *
+ * 使用：
+ *   window.EnglishUpPhoneme.play('/p/')       // 返回 Promise，播放纯音
+ *   window.EnglishUpPhoneme.play('/p/', {volume:0.7})
+ *   window.EnglishUpPhoneme.has('/p/')        // 是否支持该 IPA
+ *   window.EnglishUpPhoneme.ipas              // 已覆盖音标列表
+ *
+ * 边界（不夸大）：
+ *   这是「合成示范音」，用于建立纯音概念、听辨清浊/摩擦/送气与口型对照；
+ *   音色不是真人，双元音与 r 色彩元音尤其需要家长按四格口型亲自示范。
+ *   儿童听力以真人语音为准，本引擎仅作辅助，不替代 UFLI/家长口型示范。
+ */
+(function (w) {
+  'use strict';
+  if (!w) return;
+
+  var F0 = 205;          // 温和的女声/童声基频，避免低沉压迫
+  var MASTER = 0.42;     // 总音量，保护儿童耳朵
+  var ctx = null, noiseBuf = null;
+
+  // 44 个 IPA 参数表。基准：英式 RP（与 gpc-scope.json 一致）。
+  // kind: stop 爆破 | fric 摩擦 | affricate 塞擦 | nasal 鼻音
+  //       liquid 流音 | glide 滑音 | vowel 元音 | diph 双元音 | seq 连读
+  // f: [F1,F2,F3] 共振峰；f2: 双元音终点；bp: 噪声带通 [中心Hz, Q]；
+  // hp/lp: 噪声高通/低通；burst: 除阻爆破 [中心Hz, Q]；asp: 送气 ms；
+  // dur: 时长 ms；v: 声带振动
+  var PHONES = {
+    // ── 爆破音：闭塞 45ms + 除阻 18ms +（清音）送气 65ms，绝无元音尾 ──
+    '/p/': {kind:'stop', v:0, burst:[900,1.1],  asp:65, hp:800,  dur:130},
+    '/b/': {kind:'stop', v:1, burst:[800,1.1],  asp:0,  dur:115},
+    '/t/': {kind:'stop', v:0, burst:[3800,1.2], asp:70, hp:1800, dur:135},
+    '/d/': {kind:'stop', v:1, burst:[3600,1.2], asp:0,  dur:115},
+    '/k/': {kind:'stop', v:0, burst:[1900,1.0], asp:75, hp:1200, dur:140},
+    '/g/': {kind:'stop', v:1, burst:[1800,1.0], asp:0,  dur:120},
+
+    // ── 摩擦音：持续气流，窄缝越靠前频率越高 ──
+    '/s/': {kind:'fric', v:0, bp:[6600,1.2], hp:3500, lp:11000, dur:320, amp:0.20},
+    '/z/': {kind:'fric', v:1, bp:[6200,1.2], hp:3200, lp:10000, dur:320, amp:0.18, f:[350,1500,2500]},
+    '/ʃ/': {kind:'fric', v:0, bp:[2800,0.9], hp:1600, lp:6000,  dur:320, amp:0.24},
+    '/ʒ/': {kind:'fric', v:1, bp:[2600,0.9], hp:1500, lp:5800,  dur:320, amp:0.20, f:[350,1450,2500]},
+    '/θ/': {kind:'fric', v:0, bp:[7000,1.5], hp:4500, lp:11000, dur:300, amp:0.11},
+    '/ð/': {kind:'fric', v:1, bp:[6500,1.5], hp:4200, lp:10000, dur:300, amp:0.10, f:[350,1450,2450]},
+    '/f/': {kind:'fric', v:0, bp:[3400,0.6], hp:1000, lp:8000,  dur:320, amp:0.13},
+    '/v/': {kind:'fric', v:1, bp:[3200,0.6], hp:900,  lp:7500,  dur:320, amp:0.12, f:[350,1400,2450]},
+    '/h/': {kind:'fric', v:0, bp:[2200,0.4], hp:700,  lp:5500,  dur:240, amp:0.11},
+
+    // ── 塞擦音：爆破除阻后立刻接同部位摩擦 ──
+    '/tʃ/': {kind:'affricate', v:0, burst:[3600,1.2], hp:1600, bp:[2800,0.9], lp:6000, dur:300, amp:0.22},
+    '/dʒ/': {kind:'affricate', v:1, burst:[3400,1.2], hp:1500, bp:[2600,0.9], lp:6000, dur:300, amp:0.20, f:[350,1450,2500]},
+
+    // ── 鼻音／流音／滑音：声带源 + 低 F1 与特征共振峰 ──
+    '/m/': {kind:'nasal',  v:1, f:[250,1050,2250], dur:280, nasal:1},
+    '/n/': {kind:'nasal',  v:1, f:[250,1650,2650], dur:280, nasal:1},
+    '/ŋ/': {kind:'nasal',  v:1, f:[260,1150,2200], dur:280, nasal:1},
+    '/l/': {kind:'liquid', v:1, f:[350,1100,2850], dur:260},
+    '/r/': {kind:'liquid', v:1, f:[400,1300,1600], dur:270},
+    '/w/': {kind:'glide',  v:1, f:[300,700,2250],  dur:230},
+    '/j/': {kind:'glide',  v:1, f:[280,2300,3000], dur:230},
+
+    // ── 短元音（RP）：短促有力，F1 高＝下巴开，F2 高＝舌位前 ──
+    '/æ/': {kind:'vowel', v:1, f:[700,1700,2500], dur:190},
+    '/e/': {kind:'vowel', v:1, f:[530,1850,2500], dur:190},
+    '/ɪ/': {kind:'vowel', v:1, f:[400,1950,2550], dur:170},
+    '/ɒ/': {kind:'vowel', v:1, f:[570,900,2500],  dur:190},
+    '/ʊ/': {kind:'vowel', v:1, f:[400,950,2250],  dur:180},
+    '/ʌ/': {kind:'vowel', v:1, f:[650,1250,2500], dur:190},
+    '/ə/': {kind:'vowel', v:1, f:[500,1500,2500], dur:160},
+
+    // ── 长元音：拉足时长，不靠加元音滑动 ──
+    '/iː/': {kind:'vowel', v:1, f:[280,2250,3000], dur:340},
+    '/ɑː/': {kind:'vowel', v:1, f:[730,1100,2550], dur:340},
+    '/ɔː/': {kind:'vowel', v:1, f:[500,850,2500],  dur:340},
+    '/uː/': {kind:'vowel', v:1, f:[300,870,2250],  dur:340},
+    '/ɜː/': {kind:'vowel', v:1, f:[500,1350,1700], dur:340},
+
+    // ── 双元音：前重后轻，共振峰平滑滑动（前 60% 为主，后 40% 收） ──
+    '/eɪ/': {kind:'diph', v:1, f:[530,1850,2500], f2:[320,2200,2950], dur:360},
+    '/aɪ/': {kind:'diph', v:1, f:[730,1150,2500], f2:[380,2100,2850], dur:360},
+    '/ɔɪ/': {kind:'diph', v:1, f:[500,850,2500],  f2:[380,2100,2850], dur:360},
+    '/aʊ/': {kind:'diph', v:1, f:[730,1150,2500], f2:[320,850,2250],  dur:360},
+    '/əʊ/': {kind:'diph', v:1, f:[500,1500,2500], f2:[350,900,2250],  dur:360},
+    '/ɪə/': {kind:'diph', v:1, f:[400,1950,2550], f2:[500,1400,1700], dur:360},
+    '/eə/': {kind:'diph', v:1, f:[530,1850,2500], f2:[500,1400,1700], dur:360},
+    '/ʊə/': {kind:'diph', v:1, f:[400,950,2250],  f2:[500,1500,2500], dur:360},
+
+    // ── 字素组合与连缀：两段纯音连读（按国内 48 音标口径收录 /tr/ /dr/ /ts/ /dz/，
+    //    但语音学上它们是连缀/塞擦而非独立音位，读时一口气不插 /ə/） ──
+    '/juː/': {kind:'seq', seq:['/j/','/uː/']},
+    '/ks/':  {kind:'seq', seq:['/k/','/s/'], shorten:0.65},
+    '/kw/':  {kind:'seq', seq:['/k/','/w/'], shorten:0.75},
+    '/tr/':  {kind:'seq', seq:['/t/','/r/'], shorten:0.55},
+    '/dr/':  {kind:'seq', seq:['/d/','/r/'], shorten:0.55},
+    '/ts/':  {kind:'seq', seq:['/t/','/s/'], shorten:0.55},
+    '/dz/':  {kind:'seq', seq:['/d/','/z/'], shorten:0.55}
+  };
+
+  function ensureCtx() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return ctx; }
+    var AC = w.AudioContext || w.webkitAudioContext;
+    if (!AC) return null;
+    ctx = new AC();
+    var n = Math.floor(ctx.sampleRate * 1.2);
+    noiseBuf = ctx.createBuffer(1, n, ctx.sampleRate);
+    var ch = noiseBuf.getChannelData(0);
+    for (var i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1;
+    return ctx;
+  }
+
+  function env(g, t0, dur, peak, atk, rel) {
+    var a = atk == null ? 0.014 : atk;
+    var r = rel == null ? 0.025 : rel;
+    var off = Math.max(t0 + a, t0 + dur - r);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(peak, t0 + a);
+    g.gain.setValueAtTime(peak, off);
+    g.gain.linearRampToValueAtTime(0.0001, t0 + dur + 0.012);
+  }
+
+  // 声带谐波源 → 3 个并联共振峰带通 → out
+  function voiceSource(c, t0, dur, f, gain, out) {
+    var osc = c.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(F0, t0);
+    osc.frequency.linearRampToValueAtTime(F0 * 0.96, t0 + dur);
+
+    var soft = c.createBiquadFilter();
+    soft.type = 'lowpass';
+    soft.frequency.value = 2600;
+
+    var g = c.createGain();
+    env(g, t0, dur, gain, 0.018, 0.03);
+    osc.connect(soft); soft.connect(g);
+
+    var qs = [8, 10, 12], ws = [1.0, 0.62, 0.30];
+    for (var i = 0; i < 3; i++) {
+      var bp = c.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(f[i], t0);
+      bp.Q.value = qs[i];
+      var vg = c.createGain();
+      vg.gain.value = ws[i];
+      g.connect(bp); bp.connect(vg); vg.connect(out);
+    }
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.05);
+    return {osc: osc, filters: []};
+  }
+
+  // 双元音：在时长内把 3 个共振峰平滑滑到终点
+  function diphVoice(c, t0, dur, f1, f2, gain, out) {
+    var osc = c.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(F0, t0);
+    osc.frequency.linearRampToValueAtTime(F0 * 0.92, t0 + dur);
+
+    var soft = c.createBiquadFilter();
+    soft.type = 'lowpass';
+    soft.frequency.value = 2600;
+
+    var g = c.createGain();
+    env(g, t0, dur, gain, 0.02, 0.04);
+    osc.connect(soft); soft.connect(g);
+
+    var qs = [8, 10, 12], ws = [1.0, 0.62, 0.30];
+    var split = t0 + dur * 0.60;
+    for (var i = 0; i < 3; i++) {
+      var bp = c.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(f1[i], t0);
+      bp.frequency.setValueAtTime(f1[i], split);
+      bp.frequency.linearRampToValueAtTime(f2[i], t0 + dur);
+      bp.Q.value = qs[i];
+      var vg = c.createGain();
+      vg.gain.value = ws[i];
+      g.connect(bp); bp.connect(vg); vg.connect(out);
+    }
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.05);
+  }
+
+  function noiseSource(c, t0, dur, cfg, gain, out) {
+    var src = c.createBufferSource();
+    src.buffer = noiseBuf;
+    src.loop = true;
+    var node = src;
+    if (cfg.hp) {
+      var hp = c.createBiquadFilter();
+      hp.type = 'highpass'; hp.frequency.value = cfg.hp;
+      node.connect(hp); node = hp;
+    }
+    if (cfg.lp) {
+      var lp = c.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = cfg.lp;
+      node.connect(lp); node = lp;
+    }
+    if (cfg.bp) {
+      var bp = c.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = cfg.bp[0];
+      bp.Q.value = cfg.bp[1];
+      node.connect(bp); node = bp;
+    }
+    var g = c.createGain();
+    env(g, t0, dur, gain, cfg.atk == null ? 0.008 : cfg.atk, cfg.rel == null ? 0.02 : cfg.rel);
+    node.connect(g); g.connect(out);
+    src.start(t0);
+    src.stop(t0 + dur + 0.05);
+  }
+
+  // 渲染单个音，返回时长（秒）
+  function render(c, master, t0, ipa, scale) {
+    var p = PHONES[ipa];
+    if (!p) return 0;
+    scale = scale || 1;
+    var d = p.dur / 1000 * scale;
+
+    if (p.kind === 'seq') {
+      var t = t0;
+      p.seq.forEach(function (sub, i) {
+        t += render(c, master, t, sub, i === p.seq.length - 1 ? scale : (p.shorten || 1) * scale);
+      });
+      return t - t0;
+    }
+    if (p.kind === 'diph') {
+      diphVoice(c, t0, d, p.f, p.f2, 0.55, master);
+      return d;
+    }
+    if (p.kind === 'vowel' || p.kind === 'liquid' || p.kind === 'glide' || p.kind === 'nasal') {
+      voiceSource(c, t0, d, p.f, p.nasal ? 0.42 : 0.55, master);
+      if (p.nasal) {
+        // 鼻腔低通旁路，让 /m n ŋ/ 更闷、不滑向元音
+        var osc = c.createOscillator();
+        osc.type = 'sine'; osc.frequency.value = 240;
+        var g = c.createGain(); env(g, t0, d, 0.10, 0.02, 0.03);
+        osc.connect(g); g.connect(master);
+        osc.start(t0); osc.stop(t0 + d + 0.05);
+      }
+      return d;
+    }
+    if (p.kind === 'fric') {
+      noiseSource(c, t0, d, p, p.amp || 0.18, master);
+      if (p.v) voiceSource(c, t0, d, p.f || [350,1450,2500], 0.14, master);
+      return d;
+    }
+    if (p.kind === 'affricate') {
+      var bt = 0.045, bu = 0.020, fr = d - bt - bu;
+      noiseSource(c, t0 + bt, bu, {bp:p.burst, hp:p.hp, atk:0.002, rel:0.006}, 0.26, master);
+      noiseSource(c, t0 + bt + bu, fr, p, p.amp || 0.20, master);
+      if (p.v) {
+        voiceSource(c, t0, bt, [300,900,2200], 0.06, master);
+        voiceSource(c, t0 + bt + bu, fr, p.f || [350,1450,2500], 0.16, master);
+      }
+      return d;
+    }
+    if (p.kind === 'stop') {
+      var hold = 0.045, burst = 0.020, asp = (p.asp || 0) / 1000;
+      if (p.v) voiceSource(c, t0, hold, [280,900,2200], 0.05, master);
+      noiseSource(c, t0 + hold, burst, {bp:p.burst, hp:p.hp, atk:0.002, rel:0.006}, 0.28, master);
+      if (asp > 0) {
+        noiseSource(c, t0 + hold + burst, asp, {hp:p.hp || 900, lp:9000, atk:0.004, rel:0.02}, 0.11, master);
+      } else {
+        // 浊塞音：除阻后极短声带共振（~45ms），只用于区分清浊，不构成 /ə/
+        voiceSource(c, t0 + hold + burst, 0.045, [400,1300,2400], 0.10, master);
+      }
+      return hold + burst + asp + (asp > 0 ? 0 : 0.045);
+    }
+    return 0;
+  }
+
+  function play(ipa, opts) {
+    opts = opts || {};
+    if (!PHONES[ipa]) return Promise.resolve(false);
+    var c = ensureCtx();
+    if (!c) return Promise.resolve(false);
+    var master = c.createGain();
+    master.gain.value = (opts.volume == null ? MASTER : opts.volume);
+    master.connect(c.destination);
+    var t0 = c.currentTime + 0.02;
+    var dur = render(c, master, t0, ipa, 1);
+    return new Promise(function (res) {
+      w.setTimeout(function () { try { master.disconnect(); } catch (e) {} res(true); }, (dur + 0.12) * 1000);
+    });
+  }
+
+  w.EnglishUpPhoneme = {
+    play: play,
+    has: function (ipa) { return !!PHONES[ipa]; },
+    ipas: Object.keys(PHONES),
+    table: PHONES
+  };
+})(window);
+</script>
+<script>var INDEX = {"topic": {"a": {"cn": "一个", "emoji": "", "g": 1}, "a lot of": {"cn": "许多", "emoji": "📦", "g": 5}, "able": {"cn": "能够的", "emoji": "💪", "g": 4}, "about": {"cn": "关于", "emoji": "", "g": 2}, "above": {"cn": "在上面", "emoji": "⬆️", "g": 2}, "activity": {"cn": "活动", "emoji": "🎯", "g": 4}, "address": {"cn": "地址", "emoji": "📮", "g": 5}, "afraid": {"cn": "害怕的", "emoji": "😨", "g": 5}, "after": {"cn": "之后", "emoji": "", "g": 2}, "afternoon": {"cn": "下午", "emoji": "", "g": 2}, "again": {"cn": "再", "emoji": "", "g": 2}, "air": {"cn": "空气", "emoji": "💨", "g": 5}, "airport": {"cn": "机场", "emoji": "🛫", "g": 5}, "all": {"cn": "全部", "emoji": "", "g": 1}, "also": {"cn": "也", "emoji": "", "g": 2}, "always": {"cn": "总是", "emoji": "", "g": 2}, "am": {"cn": "是", "emoji": "", "g": 1}, "an": {"cn": "一个", "emoji": "", "g": 1}, "and": {"cn": "和", "emoji": "", "g": 1}, "angry": {"cn": "生气的", "emoji": "😠", "g": 3}, "another": {"cn": "另一个", "emoji": "", "g": 2}, "ant": {"cn": "蚂蚁", "emoji": "", "g": 3}, "any": {"cn": "任何", "emoji": "", "g": 2}, "apple": {"cn": "苹果", "emoji": "🍎", "g": 1}, "April": {"cn": "四月", "emoji": "🌸", "g": 5}, "are": {"cn": "是", "emoji": "", "g": 1}, "arm": {"cn": "手臂", "emoji": "💪", "g": 1}, "art": {"cn": "美术", "emoji": "🎨", "g": 3}, "at": {"cn": "在", "emoji": "", "g": 1}, "ate": {"cn": "吃过", "emoji": "", "g": 2}, "August": {"cn": "八月", "emoji": "☀️", "g": 5}, "aunt": {"cn": "阿姨", "emoji": "👩", "g": 1}, "autumn": {"cn": "秋天", "emoji": "🍂", "g": 3}, "baby": {"cn": "婴儿", "emoji": "👶", "g": 1}, "back": {"cn": "后面", "emoji": "", "g": 3}, "bad": {"cn": "坏的", "emoji": "", "g": 1}, "badminton": {"cn": "羽毛球", "emoji": "🏸", "g": 4}, "bag": {"cn": "书包", "emoji": "🎒", "g": 1}, "ball": {"cn": "球", "emoji": "⚽", "g": 2}, "balloon": {"cn": "气球", "emoji": "🎈", "g": 2}, "banana": {"cn": "香蕉", "emoji": "🍌", "g": 1}, "band": {"cn": "乐队", "emoji": "🥁", "g": 4}, "bank": {"cn": "银行", "emoji": "🏦", "g": 4}, "basketball": {"cn": "篮球", "emoji": "🏀", "g": 4}, "bat": {"cn": "球棒", "emoji": "🦇", "g": 1}, "bathroom": {"cn": "浴室", "emoji": "🛁", "g": 3}, "be": {"cn": "是", "emoji": "", "g": 1}, "be afraid of": {"cn": "害怕", "emoji": "😨", "g": 5}, "be good at": {"cn": "擅长", "emoji": "🌟", "g": 5}, "beach": {"cn": "海滩", "emoji": "", "g": 2}, "bear": {"cn": "熊", "emoji": "🐻", "g": 1}, "beat": {"cn": "敲打", "emoji": "", "g": 2}, "beautiful": {"cn": "美丽的", "emoji": "🌸", "g": 3}, "because": {"cn": "因为", "emoji": "", "g": 2}, "bed": {"cn": "床", "emoji": "🛏️", "g": 1}, "bedroom": {"cn": "卧室", "emoji": "🛏️", "g": 3}, "bedtime": {"cn": "就寝时间", "emoji": "🛏️", "g": 3}, "bee": {"cn": "蜜蜂", "emoji": "", "g": 2}, "before": {"cn": "之前", "emoji": "", "g": 2}, "beg": {"cn": "乞求", "emoji": "", "g": 1}, "behind": {"cn": "在后面", "emoji": "⬅️", "g": 2}, "bell": {"cn": "铃", "emoji": "🔔", "g": 1}, "best": {"cn": "最好", "emoji": "🏆", "g": 4}, "better": {"cn": "更好", "emoji": "⬆️", "g": 4}, "between": {"cn": "在中间", "emoji": "↔️", "g": 2}, "big": {"cn": "大的", "emoji": "🐘", "g": 1}, "bigger": {"cn": "更大", "emoji": "🐘", "g": 4}, "bike": {"cn": "自行车", "emoji": "🚲", "g": 3}, "bill": {"cn": "账单", "emoji": "", "g": 1}, "billion": {"cn": "十亿（美式）", "emoji": "🌍", "g": 5}, "bin": {"cn": "垃圾桶", "emoji": "🗑️", "g": 1}, "bird": {"cn": "鸟", "emoji": "🐦", "g": 1}, "birthday": {"cn": "生日", "emoji": "🎂", "g": 5}, "bit": {"cn": "一点", "emoji": "", "g": 1}, "black": {"cn": "黑色", "emoji": "⚫", "g": 1}, "block": {"cn": "街区", "emoji": "🧱", "g": 5}, "blocks": {"cn": "积木", "emoji": "🧱", "g": 2}, "blue": {"cn": "蓝色", "emoji": "🔵", "g": 1}, "board": {"cn": "黑板", "emoji": "📋", "g": 1}, "boat": {"cn": "小船", "emoji": "", "g": 3}, "body": {"cn": "身体", "emoji": "🧍", "g": 1}, "bone": {"cn": "骨头", "emoji": "", "g": 3}, "book": {"cn": "书", "emoji": "📖", "g": 1}, "boots": {"cn": "靴子", "emoji": "🥾", "g": 4}, "bored": {"cn": "无聊的", "emoji": "🥱", "g": 5}, "both": {"cn": "两者", "emoji": "", "g": 2}, "bottle": {"cn": "瓶子", "emoji": "🍾", "g": 2}, "box": {"cn": "盒子", "emoji": "", "g": 2}, "brave": {"cn": "勇敢的", "emoji": "🦁", "g": 4}, "bread": {"cn": "面包", "emoji": "🍞", "g": 2}, "breakfast": {"cn": "早餐", "emoji": "🥞", "g": 3}, "bright": {"cn": "明亮的", "emoji": "", "g": 2}, "broke": {"cn": "弄坏", "emoji": "", "g": 3}, "brother": {"cn": "兄弟", "emoji": "👦", "g": 1}, "brown": {"cn": "棕色", "emoji": "🟤", "g": 1}, "brush": {"cn": "刷子", "emoji": "", "g": 3}, "bug": {"cn": "虫子", "emoji": "", "g": 2}, "bump": {"cn": "撞", "emoji": "", "g": 2}, "bun": {"cn": "小圆面包", "emoji": "", "g": 2}, "bus": {"cn": "公共汽车", "emoji": "🚌", "g": 3}, "but": {"cn": "但是", "emoji": "", "g": 1}, "button": {"cn": "纽扣", "emoji": "🔘", "g": 4}, "buy": {"cn": "买", "emoji": "🛒", "g": 4}, "by": {"cn": "通过", "emoji": "", "g": 1}, "bye": {"cn": "再见", "emoji": "👋", "g": 1}, "cake": {"cn": "蛋糕", "emoji": "", "g": 2}, "calm": {"cn": "平静的", "emoji": "😌", "g": 5}, "came": {"cn": "来过", "emoji": "", "g": 2}, "camera": {"cn": "相机", "emoji": "📷", "g": 5}, "can": {"cn": "能", "emoji": "🥫", "g": 1}, "candy": {"cn": "糖果", "emoji": "🍬", "g": 2}, "canteen": {"cn": "食堂", "emoji": "🍽️", "g": 4}, "cap": {"cn": "帽子", "emoji": "🧢", "g": 1}, "car": {"cn": "小汽车", "emoji": "🚗", "g": 2}, "card": {"cn": "卡片", "emoji": "🃏", "g": 2}, "cat": {"cn": "猫", "emoji": "🐱", "g": 1}, "celebrate": {"cn": "庆祝", "emoji": "🎉", "g": 5}, "chair": {"cn": "椅子", "emoji": "🪑", "g": 1}, "change": {"cn": "零钱", "emoji": "💱", "g": 4}, "cheap": {"cn": "便宜的", "emoji": "💸", "g": 4}, "cheese": {"cn": "奶酪", "emoji": "", "g": 3}, "chess": {"cn": "象棋", "emoji": "♟️", "g": 4}, "chicken": {"cn": "鸡肉", "emoji": "🍗", "g": 2}, "child": {"cn": "孩子", "emoji": "", "g": 3}, "Children's Day": {"cn": "儿童节", "emoji": "🎈", "g": 5}, "Chinese": {"cn": "语文", "emoji": "🀄", "g": 3}, "chocolate": {"cn": "巧克力", "emoji": "🍫", "g": 2}, "chore": {"cn": "家务", "emoji": "🧹", "g": 5}, "Christmas": {"cn": "圣诞节", "emoji": "🎄", "g": 5}, "cinema": {"cn": "电影院", "emoji": "🎬", "g": 4}, "city": {"cn": "城市", "emoji": "🏙️", "g": 4}, "class": {"cn": "班级", "emoji": "🏫", "g": 1}, "classroom": {"cn": "教室", "emoji": "🏫", "g": 4}, "clean": {"cn": "打扫", "emoji": "🧹", "g": 2}, "clever": {"cn": "聪明的", "emoji": "🧠", "g": 4}, "clock": {"cn": "钟", "emoji": "", "g": 2}, "close": {"cn": "关上", "emoji": "🚪", "g": 2}, "clothes": {"cn": "衣服", "emoji": "👕", "g": 2}, "cloud": {"cn": "云", "emoji": "☁️", "g": 2}, "cloudy": {"cn": "多云的", "emoji": "☁️", "g": 2}, "club": {"cn": "俱乐部", "emoji": "", "g": 2}, "coat": {"cn": "外套", "emoji": "🧥", "g": 2}, "cob": {"cn": "玉米芯", "emoji": "", "g": 2}, "coffee": {"cn": "咖啡", "emoji": "☕", "g": 2}, "cola": {"cn": "可乐", "emoji": "🥤", "g": 2}, "cold": {"cn": "冷的", "emoji": "🥶", "g": 2}, "collecting": {"cn": "收集", "emoji": "🗂️", "g": 4}, "color": {"cn": "颜色", "emoji": "🎨", "g": 1}, "come": {"cn": "来", "emoji": "", "g": 1}, "computer": {"cn": "计算机", "emoji": "💻", "g": 3}, "concert": {"cn": "音乐会", "emoji": "🎼", "g": 4}, "cook": {"cn": "做饭", "emoji": "", "g": 3}, "cooking": {"cn": "做饭", "emoji": "🍳", "g": 4}, "cool": {"cn": "凉爽的", "emoji": "🌬️", "g": 2}, "corn": {"cn": "玉米", "emoji": "", "g": 3}, "corner": {"cn": "拐角", "emoji": "📐", "g": 5}, "cotton": {"cn": "棉", "emoji": "☁️", "g": 4}, "cough": {"cn": "咳嗽", "emoji": "😷", "g": 5}, "could": {"cn": "能够", "emoji": "", "g": 2}, "cow": {"cn": "奶牛", "emoji": "🐄", "g": 1}, "crayon": {"cn": "蜡笔", "emoji": "🖍️", "g": 2}, "crossing": {"cn": "路口", "emoji": "🚸", "g": 5}, "cry": {"cn": "哭", "emoji": "😢", "g": 5}, "cub": {"cn": "幼兽", "emoji": "", "g": 2}, "cup": {"cn": "杯子", "emoji": "🥤", "g": 2}, "cupboard": {"cn": "柜子", "emoji": "🚪", "g": 3}, "curtain": {"cn": "窗帘", "emoji": "🪟", "g": 3}, "customer": {"cn": "顾客", "emoji": "🧑‍💼", "g": 4}, "cut": {"cn": "切", "emoji": "", "g": 2}, "dad": {"cn": "爸爸", "emoji": "👨", "g": 1}, "dance": {"cn": "跳舞", "emoji": "💃", "g": 2}, "dancing": {"cn": "跳舞", "emoji": "💃", "g": 4}, "date": {"cn": "日期", "emoji": "📅", "g": 5}, "day": {"cn": "白天", "emoji": "", "g": 2}, "December": {"cn": "十二月", "emoji": "❄️", "g": 5}, "decide": {"cn": "决定", "emoji": "🤔", "g": 5}, "deep": {"cn": "深的", "emoji": "", "g": 2}, "degree": {"cn": "度", "emoji": "🌡️", "g": 4}, "delicious": {"cn": "美味的", "emoji": "😋", "g": 4}, "den": {"cn": "兽穴", "emoji": "", "g": 1}, "dentist": {"cn": "牙医", "emoji": "🦷", "g": 3}, "desk": {"cn": "课桌", "emoji": "🪑", "g": 1}, "dictionary": {"cn": "字典", "emoji": "📕", "g": 2}, "did": {"cn": "做过", "emoji": "", "g": 1}, "different": {"cn": "不同的", "emoji": "🔀", "g": 4}, "dig": {"cn": "挖", "emoji": "", "g": 1}, "dime": {"cn": "十分硬币", "emoji": "", "g": 2}, "dining room": {"cn": "餐厅", "emoji": "🍽️", "g": 3}, "dinner": {"cn": "晚餐", "emoji": "🍽️", "g": 3}, "dip": {"cn": "蘸", "emoji": "", "g": 1}, "direction": {"cn": "方向", "emoji": "🧭", "g": 5}, "dirty": {"cn": "脏的", "emoji": "🧦", "g": 3}, "dishes": {"cn": "碗碟", "emoji": "🍽️", "g": 5}, "do": {"cn": "做", "emoji": "", "g": 1}, "doctor": {"cn": "医生", "emoji": "👩‍⚕️", "g": 3}, "does": {"cn": "做", "emoji": "", "g": 1}, "dog": {"cn": "狗", "emoji": "🐶", "g": 1}, "doll": {"cn": "洋娃娃", "emoji": "🪆", "g": 2}, "door": {"cn": "门", "emoji": "🚪", "g": 3}, "dot": {"cn": "点", "emoji": "", "g": 1}, "down": {"cn": "向下", "emoji": "", "g": 2}, "drank": {"cn": "喝过", "emoji": "", "g": 2}, "draw": {"cn": "画画", "emoji": "✏️", "g": 2}, "drawing": {"cn": "画画", "emoji": "🎨", "g": 4}, "dream": {"cn": "梦想", "emoji": "💭", "g": 5}, "dress": {"cn": "连衣裙", "emoji": "👗", "g": 2}, "drink": {"cn": "饮料", "emoji": "🥤", "g": 2}, "driver": {"cn": "司机", "emoji": "🚗", "g": 3}, "drum": {"cn": "鼓", "emoji": "🥁", "g": 4}, "duck": {"cn": "鸭子", "emoji": "🦆", "g": 1}, "dumpling": {"cn": "饺子", "emoji": "🥟", "g": 2}, "each": {"cn": "每个", "emoji": "", "g": 2}, "ear": {"cn": "耳朵", "emoji": "👂", "g": 1}, "early": {"cn": "早的", "emoji": "🌅", "g": 3}, "earth": {"cn": "地球", "emoji": "🌍", "g": 5}, "east": {"cn": "东", "emoji": "➡️", "g": 5}, "easy": {"cn": "容易的", "emoji": "😌", "g": 3}, "eat": {"cn": "吃", "emoji": "", "g": 2}, "egg": {"cn": "鸡蛋", "emoji": "🥚", "g": 1}, "eight": {"cn": "八", "emoji": "8️⃣", "g": 1}, "eighteen": {"cn": "十八", "emoji": "1️⃣8️⃣", "g": 2}, "eighty": {"cn": "八十", "emoji": "8️⃣", "g": 3}, "elephant": {"cn": "大象", "emoji": "🐘", "g": 1}, "eleven": {"cn": "十一", "emoji": "1️⃣1️⃣", "g": 2}, "English": {"cn": "英语", "emoji": "🔤", "g": 3}, "eraser": {"cn": "橡皮", "emoji": "🧽", "g": 1}, "evening": {"cn": "傍晚", "emoji": "🌆", "g": 1}, "every": {"cn": "每个", "emoji": "", "g": 2}, "exam": {"cn": "考试", "emoji": "📝", "g": 4}, "excited": {"cn": "兴奋的", "emoji": "🤩", "g": 5}, "exercise": {"cn": "锻炼", "emoji": "🏃", "g": 5}, "expensive": {"cn": "贵的", "emoji": "💰", "g": 4}, "eye": {"cn": "眼睛", "emoji": "👁️", "g": 1}, "face": {"cn": "脸", "emoji": "😊", "g": 1}, "family": {"cn": "家庭", "emoji": "👨‍👩‍👧‍👦", "g": 1}, "fan": {"cn": "风扇", "emoji": "🪭", "g": 1}, "far": {"cn": "远", "emoji": "", "g": 2}, "farmer": {"cn": "农民", "emoji": "👨‍🌾", "g": 3}, "fast": {"cn": "快的", "emoji": "⚡", "g": 3}, "faster": {"cn": "更快", "emoji": "⚡", "g": 4}, "fat": {"cn": "胖的", "emoji": "🐷", "g": 1}, "father": {"cn": "爸爸", "emoji": "👨", "g": 1}, "February": {"cn": "二月", "emoji": "💝", "g": 5}, "fed": {"cn": "喂过", "emoji": "🍽️", "g": 1}, "feel": {"cn": "感觉", "emoji": "❤️", "g": 5}, "fell": {"cn": "摔倒", "emoji": "", "g": 1}, "festival": {"cn": "节日", "emoji": "🎉", "g": 5}, "fever": {"cn": "发烧", "emoji": "🤒", "g": 5}, "fifteen": {"cn": "十五", "emoji": "1️⃣5️⃣", "g": 2}, "fifty": {"cn": "五十", "emoji": "5️⃣0️⃣", "g": 2}, "fig": {"cn": "无花果", "emoji": "", "g": 1}, "fight": {"cn": "打架", "emoji": "", "g": 2}, "fill": {"cn": "装满", "emoji": "", "g": 1}, "find": {"cn": "找到", "emoji": "", "g": 3}, "fine": {"cn": "好的", "emoji": "", "g": 2}, "finger": {"cn": "手指", "emoji": "👆", "g": 1}, "first": {"cn": "第一", "emoji": "", "g": 2}, "fish": {"cn": "鱼", "emoji": "🐟", "g": 1}, "fit": {"cn": "合适", "emoji": "", "g": 1}, "five": {"cn": "五", "emoji": "5️⃣", "g": 1}, "flight": {"cn": "航班", "emoji": "✈️", "g": 5}, "float": {"cn": "漂浮", "emoji": "", "g": 3}, "floor": {"cn": "地板", "emoji": "🧱", "g": 3}, "flower": {"cn": "花", "emoji": "🌸", "g": 5}, "flute": {"cn": "长笛", "emoji": "🪈", "g": 4}, "fog": {"cn": "雾", "emoji": "", "g": 2}, "fold": {"cn": "折叠", "emoji": "👕", "g": 5}, "food": {"cn": "食物", "emoji": "🍽️", "g": 2}, "foot": {"cn": "脚", "emoji": "🦶", "g": 1}, "football": {"cn": "足球", "emoji": "⚽", "g": 4}, "for": {"cn": "为了", "emoji": "", "g": 1}, "forecast": {"cn": "预报", "emoji": "📺", "g": 4}, "forest": {"cn": "森林", "emoji": "🌲", "g": 5}, "forget": {"cn": "忘记", "emoji": "🤔", "g": 4}, "forty": {"cn": "四十", "emoji": "4️⃣0️⃣", "g": 2}, "found": {"cn": "找到", "emoji": "", "g": 2}, "four": {"cn": "四", "emoji": "4️⃣", "g": 1}, "fourteen": {"cn": "十四", "emoji": "1️⃣4️⃣", "g": 2}, "free": {"cn": "自由的", "emoji": "", "g": 2}, "Friday": {"cn": "星期五", "emoji": "📅", "g": 3}, "fridge": {"cn": "冰箱", "emoji": "🧊", "g": 3}, "friend": {"cn": "朋友", "emoji": "🤝", "g": 1}, "friendly": {"cn": "友好的", "emoji": "🤝", "g": 4}, "frog": {"cn": "青蛙", "emoji": "", "g": 2}, "from": {"cn": "从", "emoji": "", "g": 1}, "front": {"cn": "前面", "emoji": "⬅️", "g": 2}, "fruit": {"cn": "水果", "emoji": "🍎", "g": 1}, "full": {"cn": "饱的", "emoji": "🤰", "g": 4}, "fun": {"cn": "有趣", "emoji": "", "g": 2}, "funny": {"cn": "有趣的", "emoji": "🤡", "g": 4}, "furniture": {"cn": "家具", "emoji": "🛋️", "g": 3}, "future": {"cn": "未来", "emoji": "🚀", "g": 5}, "game": {"cn": "游戏", "emoji": "", "g": 2}, "garden": {"cn": "花园", "emoji": "🌷", "g": 3}, "gardening": {"cn": "园艺", "emoji": "🌱", "g": 4}, "gate": {"cn": "大门", "emoji": "", "g": 2}, "gave": {"cn": "给过", "emoji": "", "g": 2}, "get": {"cn": "得到", "emoji": "", "g": 1}, "get up": {"cn": "起床", "emoji": "⏰", "g": 5}, "gift": {"cn": "礼物", "emoji": "🎁", "g": 5}, "girl": {"cn": "女孩", "emoji": "", "g": 3}, "glad": {"cn": "高兴的", "emoji": "", "g": 1}, "gloves": {"cn": "手套", "emoji": "🧤", "g": 2}, "glue": {"cn": "胶水", "emoji": "🧴", "g": 2}, "go": {"cn": "去", "emoji": "", "g": 1}, "go to bed": {"cn": "上床睡觉", "emoji": "🛏️", "g": 5}, "goal": {"cn": "目标", "emoji": "🎯", "g": 5}, "goat": {"cn": "山羊", "emoji": "", "g": 3}, "good": {"cn": "好的", "emoji": "", "g": 2}, "goodbye": {"cn": "再见", "emoji": "👋", "g": 1}, "got": {"cn": "得到", "emoji": "", "g": 1}, "grade": {"cn": "年级", "emoji": "📊", "g": 4}, "grandma": {"cn": "奶奶", "emoji": "👵", "g": 1}, "grandpa": {"cn": "爷爷", "emoji": "👴", "g": 1}, "grape": {"cn": "葡萄", "emoji": "🍇", "g": 1}, "grass": {"cn": "草", "emoji": "🌿", "g": 5}, "green": {"cn": "绿色", "emoji": "🟢", "g": 1}, "grey": {"cn": "灰色", "emoji": "🩶", "g": 1}, "group": {"cn": "小组", "emoji": "👥", "g": 4}, "grow": {"cn": "生长", "emoji": "", "g": 3}, "guitar": {"cn": "吉他", "emoji": "🎸", "g": 4}, "gym": {"cn": "体育馆", "emoji": "🏋️", "g": 4}, "hair": {"cn": "头发", "emoji": "💇", "g": 1}, "half": {"cn": "一半", "emoji": "½", "g": 3}, "hall": {"cn": "礼堂", "emoji": "🏛️", "g": 4}, "Halloween": {"cn": "万圣节", "emoji": "🎃", "g": 5}, "ham": {"cn": "火腿", "emoji": "", "g": 1}, "hamburger": {"cn": "汉堡", "emoji": "🍔", "g": 2}, "hand": {"cn": "手", "emoji": "", "g": 1}, "happy": {"cn": "开心的", "emoji": "😊", "g": 3}, "hard": {"cn": "难的", "emoji": "🪨", "g": 3}, "has": {"cn": "有", "emoji": "", "g": 1}, "hat": {"cn": "帽子", "emoji": "👒", "g": 1}, "have": {"cn": "有", "emoji": "", "g": 1}, "he": {"cn": "他", "emoji": "", "g": 1}, "head": {"cn": "头", "emoji": "🗣️", "g": 1}, "headache": {"cn": "头疼", "emoji": "🤕", "g": 5}, "health": {"cn": "健康", "emoji": "💚", "g": 5}, "healthy": {"cn": "健康的", "emoji": "💪", "g": 5}, "heat": {"cn": "热", "emoji": "", "g": 2}, "hello": {"cn": "你好", "emoji": "👋", "g": 1}, "help": {"cn": "帮", "emoji": "🤝", "g": 2}, "helpful": {"cn": "乐于助人的", "emoji": "🤝", "g": 4}, "hen": {"cn": "母鸡", "emoji": "🐔", "g": 1}, "her": {"cn": "她的", "emoji": "", "g": 1}, "here": {"cn": "这里", "emoji": "", "g": 1}, "hi": {"cn": "嗨", "emoji": "👋", "g": 1}, "hid": {"cn": "藏过", "emoji": "", "g": 1}, "hide": {"cn": "躲", "emoji": "", "g": 2}, "high": {"cn": "高的", "emoji": "", "g": 2}, "hill": {"cn": "小山", "emoji": "", "g": 1}, "him": {"cn": "他", "emoji": "", "g": 2}, "hip": {"cn": "臀部", "emoji": "", "g": 1}, "his": {"cn": "他的", "emoji": "", "g": 1}, "history": {"cn": "历史", "emoji": "🏛️", "g": 3}, "hit": {"cn": "打", "emoji": "", "g": 1}, "hobby": {"cn": "爱好", "emoji": "🎯", "g": 4}, "holiday": {"cn": "假日", "emoji": "🏖️", "g": 5}, "home": {"cn": "家", "emoji": "🏠", "g": 3}, "homework": {"cn": "作业", "emoji": "📝", "g": 3}, "hop": {"cn": "单脚跳", "emoji": "", "g": 2}, "hope": {"cn": "希望", "emoji": "🙏", "g": 5}, "horn": {"cn": "喇叭", "emoji": "", "g": 3}, "horse": {"cn": "马", "emoji": "🐎", "g": 1}, "hospital": {"cn": "医院", "emoji": "🏥", "g": 4}, "hot": {"cn": "热的", "emoji": "🔥", "g": 1}, "hotel": {"cn": "酒店", "emoji": "🏨", "g": 4}, "hour": {"cn": "小时", "emoji": "⏱️", "g": 3}, "how": {"cn": "怎样", "emoji": "", "g": 1}, "hug": {"cn": "拥抱", "emoji": "", "g": 2}, "hundred": {"cn": "百", "emoji": "💯", "g": 2}, "hungry": {"cn": "饿的", "emoji": "🍽️", "g": 3}, "hurt": {"cn": "受伤", "emoji": "", "g": 3}, "hut": {"cn": "小屋", "emoji": "", "g": 2}, "I": {"cn": "我", "emoji": "", "g": 1}, "ice": {"cn": "冰", "emoji": "🧊", "g": 4}, "if": {"cn": "如果", "emoji": "", "g": 2}, "ill": {"cn": "生病的", "emoji": "", "g": 1}, "improve": {"cn": "进步", "emoji": "📈", "g": 4}, "in": {"cn": "在里面", "emoji": "", "g": 1}, "in front of": {"cn": "在前面", "emoji": "⬅️", "g": 5}, "inside": {"cn": "在里面", "emoji": "📦", "g": 2}, "instrument": {"cn": "乐器", "emoji": "🎵", "g": 4}, "into": {"cn": "进入", "emoji": "", "g": 2}, "is": {"cn": "是", "emoji": "", "g": 1}, "island": {"cn": "岛", "emoji": "🏝️", "g": 5}, "it": {"cn": "它", "emoji": "", "g": 1}, "jacket": {"cn": "夹克", "emoji": "🧥", "g": 2}, "jam": {"cn": "果酱", "emoji": "", "g": 1}, "January": {"cn": "一月", "emoji": "🎊", "g": 5}, "jeep": {"cn": "吉普车", "emoji": "", "g": 2}, "job": {"cn": "工作", "emoji": "", "g": 2}, "jog": {"cn": "慢跑", "emoji": "", "g": 2}, "joke": {"cn": "玩笑", "emoji": "", "g": 3}, "journey": {"cn": "旅程", "emoji": "🧳", "g": 5}, "jug": {"cn": "水壶", "emoji": "", "g": 2}, "juice": {"cn": "果汁", "emoji": "🧃", "g": 2}, "July": {"cn": "七月", "emoji": "🏖️", "g": 5}, "jump": {"cn": "跳", "emoji": "", "g": 2}, "June": {"cn": "六月", "emoji": "🌻", "g": 5}, "just": {"cn": "刚刚", "emoji": "", "g": 2}, "keep": {"cn": "保持", "emoji": "", "g": 2}, "kid": {"cn": "小孩", "emoji": "🧒", "g": 1}, "kind": {"cn": "友善的", "emoji": "", "g": 3}, "king": {"cn": "国王", "emoji": "", "g": 3}, "kitchen": {"cn": "厨房", "emoji": "🍳", "g": 3}, "kite": {"cn": "风筝", "emoji": "🪁", "g": 2}, "know": {"cn": "知道", "emoji": "", "g": 3}, "lab": {"cn": "实验室", "emoji": "🧪", "g": 4}, "lake": {"cn": "湖", "emoji": "", "g": 2}, "lamp": {"cn": "台灯", "emoji": "💡", "g": 3}, "land": {"cn": "陆地", "emoji": "", "g": 1}, "lantern": {"cn": "灯笼", "emoji": "🏮", "g": 5}, "lap": {"cn": "膝盖", "emoji": "", "g": 1}, "last": {"cn": "最后", "emoji": "", "g": 2}, "late": {"cn": "迟的", "emoji": "", "g": 2}, "laugh": {"cn": "笑", "emoji": "😄", "g": 5}, "laundry": {"cn": "洗衣", "emoji": "🧺", "g": 5}, "lazy": {"cn": "懒的", "emoji": "🦥", "g": 4}, "learn": {"cn": "学习", "emoji": "📖", "g": 4}, "led": {"cn": "带领", "emoji": "", "g": 1}, "left": {"cn": "左边", "emoji": "⬅️", "g": 2}, "leg": {"cn": "腿", "emoji": "🦵", "g": 1}, "lemon": {"cn": "柠檬", "emoji": "🍋", "g": 1}, "less": {"cn": "更少", "emoji": "⬇️", "g": 4}, "lesson": {"cn": "课", "emoji": "📖", "g": 3}, "let": {"cn": "让", "emoji": "", "g": 1}, "library": {"cn": "图书馆", "emoji": "📚", "g": 4}, "lid": {"cn": "盖子", "emoji": "", "g": 1}, "light": {"cn": "光", "emoji": "", "g": 2}, "like": {"cn": "喜欢", "emoji": "", "g": 1}, "lime": {"cn": "青柠", "emoji": "", "g": 2}, "line": {"cn": "线", "emoji": "", "g": 2}, "lion": {"cn": "狮子", "emoji": "🦁", "g": 1}, "lip": {"cn": "嘴唇", "emoji": "👄", "g": 1}, "listen": {"cn": "听", "emoji": "👂", "g": 2}, "listen to": {"cn": "听", "emoji": "👂", "g": 5}, "little": {"cn": "少的", "emoji": "", "g": 2}, "living room": {"cn": "客厅", "emoji": "🛋️", "g": 3}, "lock": {"cn": "锁", "emoji": "", "g": 2}, "log": {"cn": "木头", "emoji": "🪵", "g": 2}, "lonely": {"cn": "孤单的", "emoji": "🥺", "g": 5}, "long": {"cn": "长的", "emoji": "", "g": 3}, "look": {"cn": "看", "emoji": "👀", "g": 2}, "look after": {"cn": "照顾", "emoji": "👀", "g": 5}, "look for": {"cn": "寻找", "emoji": "🔍", "g": 5}, "lose": {"cn": "输", "emoji": "😢", "g": 4}, "luggage": {"cn": "行李", "emoji": "🧳", "g": 5}, "lump": {"cn": "肿块", "emoji": "", "g": 2}, "lunch": {"cn": "午餐", "emoji": "", "g": 3}, "mad": {"cn": "生气的", "emoji": "", "g": 1}, "made": {"cn": "做过", "emoji": "", "g": 2}, "mail": {"cn": "邮件", "emoji": "", "g": 2}, "main": {"cn": "主要的", "emoji": "", "g": 2}, "make": {"cn": "做", "emoji": "", "g": 1}, "man": {"cn": "男人", "emoji": "", "g": 1}, "mango": {"cn": "芒果", "emoji": "🥭", "g": 1}, "many": {"cn": "许多", "emoji": "", "g": 1}, "map": {"cn": "地图", "emoji": "🗺️", "g": 1}, "March": {"cn": "三月", "emoji": "🌱", "g": 5}, "marker": {"cn": "记号笔", "emoji": "🖊️", "g": 2}, "mat": {"cn": "垫子", "emoji": "🧶", "g": 1}, "match": {"cn": "比赛", "emoji": "🏆", "g": 4}, "maths": {"cn": "数学", "emoji": "📐", "g": 3}, "May": {"cn": "五月", "emoji": "🌷", "g": 5}, "may": {"cn": "可以", "emoji": "", "g": 2}, "maybe": {"cn": "也许", "emoji": "🤷", "g": 5}, "me": {"cn": "我", "emoji": "", "g": 2}, "meal": {"cn": "一餐", "emoji": "🍱", "g": 4}, "meat": {"cn": "肉", "emoji": "", "g": 2}, "medicine": {"cn": "药", "emoji": "💊", "g": 5}, "menu": {"cn": "菜单", "emoji": "📋", "g": 4}, "Mid-Autumn Festival": {"cn": "中秋节", "emoji": "🥮", "g": 5}, "might": {"cn": "可能", "emoji": "", "g": 2}, "milk": {"cn": "牛奶", "emoji": "🥛", "g": 2}, "million": {"cn": "一百万", "emoji": "💰", "g": 5}, "mine": {"cn": "我的", "emoji": "", "g": 2}, "minute": {"cn": "分钟", "emoji": "⏱️", "g": 3}, "mirror": {"cn": "镜子", "emoji": "🪞", "g": 3}, "Monday": {"cn": "星期一", "emoji": "📅", "g": 3}, "money": {"cn": "钱", "emoji": "💰", "g": 4}, "monkey": {"cn": "猴子", "emoji": "🐵", "g": 1}, "month": {"cn": "月份", "emoji": "📅", "g": 3}, "moon": {"cn": "月亮", "emoji": "", "g": 3}, "mop": {"cn": "拖把", "emoji": "", "g": 2}, "more": {"cn": "更多", "emoji": "", "g": 2}, "morning": {"cn": "早晨", "emoji": "🌅", "g": 1}, "most": {"cn": "最多", "emoji": "", "g": 2}, "mother": {"cn": "妈妈", "emoji": "👩", "g": 1}, "motorcycle": {"cn": "摩托车", "emoji": "🏍️", "g": 3}, "mountain": {"cn": "山", "emoji": "⛰️", "g": 5}, "mouse": {"cn": "老鼠", "emoji": "🐭", "g": 1}, "mouth": {"cn": "嘴", "emoji": "👄", "g": 1}, "much": {"cn": "许多", "emoji": "", "g": 3}, "mug": {"cn": "杯子", "emoji": "", "g": 2}, "mum": {"cn": "妈妈", "emoji": "👩", "g": 1}, "museum": {"cn": "博物馆", "emoji": "🏛️", "g": 4}, "music": {"cn": "音乐", "emoji": "🎵", "g": 3}, "must": {"cn": "必须", "emoji": "", "g": 2}, "my": {"cn": "我的", "emoji": "", "g": 1}, "nail": {"cn": "指甲", "emoji": "", "g": 2}, "name": {"cn": "名字", "emoji": "🏷️", "g": 1}, "nap": {"cn": "午睡", "emoji": "", "g": 1}, "nature": {"cn": "自然", "emoji": "🌳", "g": 5}, "near": {"cn": "附近", "emoji": "", "g": 2}, "need": {"cn": "需要", "emoji": "", "g": 2}, "nervous": {"cn": "紧张的", "emoji": "😬", "g": 5}, "net": {"cn": "网", "emoji": "🥅", "g": 1}, "never": {"cn": "从不", "emoji": "", "g": 2}, "new": {"cn": "新的", "emoji": "🆕", "g": 3}, "New Year": {"cn": "新年", "emoji": "🎊", "g": 5}, "next": {"cn": "下一个", "emoji": "", "g": 2}, "next to": {"cn": "紧挨着", "emoji": "↔️", "g": 5}, "night": {"cn": "夜晚", "emoji": "", "g": 2}, "nine": {"cn": "九", "emoji": "9️⃣", "g": 1}, "nineteen": {"cn": "十九", "emoji": "1️⃣9️⃣", "g": 2}, "ninety": {"cn": "九十", "emoji": "9️⃣", "g": 3}, "no": {"cn": "不", "emoji": "", "g": 1}, "noodles": {"cn": "面条", "emoji": "🍜", "g": 2}, "noon": {"cn": "中午", "emoji": "", "g": 3}, "north": {"cn": "北", "emoji": "⬆️", "g": 5}, "nose": {"cn": "鼻子", "emoji": "👃", "g": 1}, "not": {"cn": "不", "emoji": "", "g": 1}, "notebook": {"cn": "笔记本", "emoji": "📓", "g": 2}, "November": {"cn": "十一月", "emoji": "🍂", "g": 5}, "now": {"cn": "现在", "emoji": "", "g": 1}, "number": {"cn": "数字", "emoji": "🔢", "g": 1}, "nurse": {"cn": "护士", "emoji": "", "g": 3}, "nut": {"cn": "坚果", "emoji": "", "g": 2}, "o'clock": {"cn": "点钟", "emoji": "🕐", "g": 3}, "October": {"cn": "十月", "emoji": "🎃", "g": 5}, "of": {"cn": "的", "emoji": "", "g": 1}, "office": {"cn": "办公室", "emoji": "🏢", "g": 4}, "often": {"cn": "经常", "emoji": "", "g": 2}, "old": {"cn": "老的", "emoji": "👴", "g": 3}, "on": {"cn": "在上面", "emoji": "", "g": 1}, "once": {"cn": "一次", "emoji": "1️⃣", "g": 5}, "one": {"cn": "一", "emoji": "1️⃣", "g": 1}, "only": {"cn": "只", "emoji": "", "g": 2}, "open": {"cn": "打开", "emoji": "🚪", "g": 2}, "or": {"cn": "或者", "emoji": "", "g": 1}, "orange": {"cn": "橙色", "emoji": "🟠", "g": 1}, "order": {"cn": "点餐", "emoji": "📝", "g": 4}, "other": {"cn": "其他", "emoji": "", "g": 2}, "our": {"cn": "我们的", "emoji": "", "g": 1}, "out": {"cn": "外面", "emoji": "", "g": 2}, "outside": {"cn": "在外面", "emoji": "🌳", "g": 2}, "over": {"cn": "在上方", "emoji": "", "g": 2}, "pain": {"cn": "疼痛", "emoji": "", "g": 2}, "paint": {"cn": "涂色", "emoji": "", "g": 3}, "pan": {"cn": "平底锅", "emoji": "🍳", "g": 1}, "panda": {"cn": "熊猫", "emoji": "🐼", "g": 1}, "pants": {"cn": "裤子", "emoji": "👖", "g": 2}, "paper": {"cn": "纸", "emoji": "📄", "g": 2}, "park": {"cn": "公园", "emoji": "", "g": 3}, "party": {"cn": "聚会", "emoji": "🎉", "g": 5}, "passport": {"cn": "护照", "emoji": "🛂", "g": 5}, "PE": {"cn": "体育", "emoji": "🏃", "g": 3}, "peach": {"cn": "桃子", "emoji": "🍑", "g": 1}, "pear": {"cn": "梨", "emoji": "🍐", "g": 1}, "peg": {"cn": "木钉", "emoji": "", "g": 1}, "pen": {"cn": "钢笔", "emoji": "🖊️", "g": 1}, "pencil": {"cn": "铅笔", "emoji": "✏️", "g": 1}, "pencil box": {"cn": "文具盒", "emoji": "✏️", "g": 1}, "pet": {"cn": "宠物", "emoji": "🐾", "g": 1}, "phone": {"cn": "电话", "emoji": "", "g": 3}, "piano": {"cn": "钢琴", "emoji": "🎹", "g": 4}, "pick": {"cn": "挑选", "emoji": "", "g": 3}, "pick up": {"cn": "捡起", "emoji": "⬆️", "g": 5}, "pig": {"cn": "猪", "emoji": "🐷", "g": 1}, "pilot": {"cn": "飞行员", "emoji": "✈️", "g": 3}, "pin": {"cn": "别针", "emoji": "📌", "g": 1}, "pine": {"cn": "松树", "emoji": "", "g": 2}, "pink": {"cn": "粉色", "emoji": "🩷", "g": 1}, "pit": {"cn": "坑", "emoji": "🕳️", "g": 1}, "plan": {"cn": "计划", "emoji": "📋", "g": 5}, "plane": {"cn": "飞机", "emoji": "✈️", "g": 3}, "plant": {"cn": "植物", "emoji": "", "g": 3}, "plate": {"cn": "盘子", "emoji": "", "g": 2}, "play": {"cn": "玩", "emoji": "", "g": 2}, "playground": {"cn": "操场", "emoji": "🛝", "g": 4}, "please": {"cn": "请", "emoji": "", "g": 1}, "pocket": {"cn": "口袋", "emoji": "👖", "g": 4}, "policeman": {"cn": "警察", "emoji": "👮", "g": 3}, "polite": {"cn": "有礼貌的", "emoji": "🙇", "g": 4}, "pool": {"cn": "水池", "emoji": "", "g": 3}, "pop": {"cn": "流行", "emoji": "", "g": 2}, "post office": {"cn": "邮局", "emoji": "📮", "g": 4}, "pot": {"cn": "锅", "emoji": "🍲", "g": 1}, "practice": {"cn": "练习", "emoji": "🔁", "g": 4}, "price": {"cn": "价格", "emoji": "🏷️", "g": 4}, "prize": {"cn": "奖品", "emoji": "🏆", "g": 4}, "project": {"cn": "项目", "emoji": "📋", "g": 4}, "proud": {"cn": "自豪的", "emoji": "😤", "g": 5}, "pump": {"cn": "水泵", "emoji": "", "g": 2}, "purple": {"cn": "紫色", "emoji": "🟣", "g": 1}, "put on": {"cn": "穿上", "emoji": "👕", "g": 5}, "puzzle": {"cn": "拼图", "emoji": "🧩", "g": 2}, "quarter": {"cn": "一刻钟", "emoji": "¼", "g": 3}, "quiet": {"cn": "安静的", "emoji": "🤫", "g": 4}, "rabbit": {"cn": "兔子", "emoji": "🐇", "g": 1}, "race": {"cn": "比赛", "emoji": "🏁", "g": 4}, "rag": {"cn": "抹布", "emoji": "", "g": 1}, "rain": {"cn": "雨", "emoji": "", "g": 2}, "rainbow": {"cn": "彩虹", "emoji": "🌈", "g": 4}, "rainy": {"cn": "下雨的", "emoji": "🌧️", "g": 2}, "ran": {"cn": "跑", "emoji": "", "g": 1}, "rat": {"cn": "老鼠", "emoji": "🐀", "g": 1}, "reach": {"cn": "到达", "emoji": "", "g": 2}, "read": {"cn": "读", "emoji": "📖", "g": 2}, "reading": {"cn": "阅读", "emoji": "📖", "g": 4}, "ready": {"cn": "准备好的", "emoji": "✅", "g": 5}, "red": {"cn": "红色", "emoji": "🔴", "g": 1}, "remember": {"cn": "记住", "emoji": "🧠", "g": 4}, "report": {"cn": "报告", "emoji": "📄", "g": 4}, "rest": {"cn": "休息", "emoji": "🛌", "g": 5}, "restaurant": {"cn": "餐厅", "emoji": "🍽️", "g": 4}, "rice": {"cn": "米饭", "emoji": "🍚", "g": 2}, "ride": {"cn": "骑", "emoji": "", "g": 2}, "right": {"cn": "对的", "emoji": "", "g": 2}, "river": {"cn": "河", "emoji": "🏞️", "g": 5}, "road": {"cn": "路", "emoji": "🛣️", "g": 5}, "rob": {"cn": "抢", "emoji": "", "g": 2}, "robot": {"cn": "机器人", "emoji": "🤖", "g": 2}, "rock": {"cn": "石头", "emoji": "", "g": 2}, "room": {"cn": "房间", "emoji": "🚪", "g": 3}, "rose": {"cn": "玫瑰", "emoji": "", "g": 3}, "routine": {"cn": "作息", "emoji": "🔁", "g": 3}, "rub": {"cn": "摩擦", "emoji": "", "g": 2}, "rubbish": {"cn": "垃圾", "emoji": "🗑️", "g": 5}, "rug": {"cn": "地毯", "emoji": "", "g": 2}, "ruler": {"cn": "尺子", "emoji": "📏", "g": 1}, "run": {"cn": "跑", "emoji": "", "g": 2}, "running": {"cn": "跑步", "emoji": "🏃", "g": 4}, "sad": {"cn": "难过的", "emoji": "", "g": 1}, "said": {"cn": "说过", "emoji": "", "g": 2}, "sail": {"cn": "帆", "emoji": "", "g": 2}, "salad": {"cn": "沙拉", "emoji": "🥗", "g": 2}, "salty": {"cn": "咸的", "emoji": "🧂", "g": 4}, "Sam": {"cn": "山姆", "emoji": "", "g": 1}, "same": {"cn": "相同的", "emoji": "", "g": 2}, "sand": {"cn": "沙子", "emoji": "", "g": 1}, "sandwich": {"cn": "三明治", "emoji": "🥪", "g": 2}, "sat": {"cn": "坐", "emoji": "", "g": 1}, "Saturday": {"cn": "星期六", "emoji": "📅", "g": 3}, "saw": {"cn": "看见过", "emoji": "", "g": 2}, "say": {"cn": "说", "emoji": "", "g": 2}, "scarf": {"cn": "围巾", "emoji": "🧣", "g": 2}, "school": {"cn": "学校", "emoji": "🏫", "g": 1}, "science": {"cn": "科学", "emoji": "🔬", "g": 3}, "scissors": {"cn": "剪刀", "emoji": "✂️", "g": 2}, "score": {"cn": "得分", "emoji": "💯", "g": 4}, "sea": {"cn": "海", "emoji": "🌊", "g": 5}, "season": {"cn": "季节", "emoji": "🌦️", "g": 3}, "seat": {"cn": "座位", "emoji": "", "g": 2}, "second": {"cn": "秒", "emoji": "⏱️", "g": 3}, "see": {"cn": "看见", "emoji": "", "g": 1}, "seldom": {"cn": "很少", "emoji": "🔕", "g": 5}, "sell": {"cn": "卖", "emoji": "🏪", "g": 4}, "September": {"cn": "九月", "emoji": "🍁", "g": 5}, "seven": {"cn": "七", "emoji": "7️⃣", "g": 1}, "seventeen": {"cn": "十七", "emoji": "1️⃣7️⃣", "g": 2}, "seventy": {"cn": "七十", "emoji": "7️⃣", "g": 3}, "sharpener": {"cn": "卷笔刀", "emoji": "✏️", "g": 2}, "she": {"cn": "她", "emoji": "", "g": 1}, "sheep": {"cn": "绵羊", "emoji": "", "g": 2}, "shelf": {"cn": "架子", "emoji": "📚", "g": 3}, "shell": {"cn": "贝壳", "emoji": "", "g": 1}, "ship": {"cn": "船", "emoji": "", "g": 1}, "shirt": {"cn": "衬衫", "emoji": "👕", "g": 2}, "shoes": {"cn": "鞋", "emoji": "👟", "g": 2}, "shop": {"cn": "商店", "emoji": "", "g": 3}, "short": {"cn": "短的", "emoji": "", "g": 3}, "shorter": {"cn": "更矮", "emoji": "📏", "g": 4}, "shorts": {"cn": "短裤", "emoji": "🩳", "g": 2}, "should": {"cn": "应该", "emoji": "", "g": 2}, "show": {"cn": "展示", "emoji": "", "g": 3}, "shower": {"cn": "淋浴", "emoji": "🚿", "g": 3}, "shy": {"cn": "害羞的", "emoji": "😊", "g": 4}, "sick": {"cn": "生病的", "emoji": "", "g": 3}, "side": {"cn": "边", "emoji": "", "g": 2}, "sight": {"cn": "视力", "emoji": "", "g": 2}, "sing": {"cn": "唱歌", "emoji": "🎤", "g": 2}, "singer": {"cn": "歌手", "emoji": "🎤", "g": 3}, "singing": {"cn": "唱歌", "emoji": "🎤", "g": 4}, "sister": {"cn": "姐妹", "emoji": "👧", "g": 1}, "sit": {"cn": "坐", "emoji": "", "g": 1}, "six": {"cn": "六", "emoji": "6️⃣", "g": 1}, "sixteen": {"cn": "十六", "emoji": "1️⃣6️⃣", "g": 2}, "sixty": {"cn": "六十", "emoji": "6️⃣", "g": 3}, "size": {"cn": "尺码", "emoji": "📐", "g": 4}, "skate": {"cn": "滑冰", "emoji": "", "g": 2}, "skating": {"cn": "滑冰", "emoji": "⛸️", "g": 4}, "skiing": {"cn": "滑雪", "emoji": "⛷️", "g": 4}, "skill": {"cn": "技能", "emoji": "🎯", "g": 4}, "skirt": {"cn": "裙子", "emoji": "👗", "g": 2}, "sky": {"cn": "天空", "emoji": "☁️", "g": 5}, "sleep": {"cn": "睡觉", "emoji": "", "g": 2}, "slide": {"cn": "滑梯", "emoji": "", "g": 2}, "slow": {"cn": "慢的", "emoji": "", "g": 3}, "slower": {"cn": "更慢", "emoji": "🐢", "g": 4}, "small": {"cn": "小的", "emoji": "🐜", "g": 3}, "smaller": {"cn": "更小", "emoji": "🐜", "g": 4}, "smile": {"cn": "微笑", "emoji": "😊", "g": 5}, "smoke": {"cn": "烟", "emoji": "", "g": 3}, "snack": {"cn": "零食", "emoji": "🍪", "g": 4}, "snow": {"cn": "雪", "emoji": "❄️", "g": 2}, "snowy": {"cn": "下雪的", "emoji": "🌨️", "g": 2}, "so": {"cn": "所以", "emoji": "", "g": 1}, "sock": {"cn": "袜子", "emoji": "", "g": 2}, "socks": {"cn": "袜子", "emoji": "🧦", "g": 2}, "sofa": {"cn": "沙发", "emoji": "🛋️", "g": 3}, "some": {"cn": "一些", "emoji": "", "g": 1}, "sometimes": {"cn": "有时", "emoji": "🕐", "g": 5}, "song": {"cn": "歌曲", "emoji": "🎶", "g": 4}, "soon": {"cn": "很快", "emoji": "", "g": 3}, "sorry": {"cn": "对不起", "emoji": "🙏", "g": 1}, "soup": {"cn": "汤", "emoji": "🍲", "g": 2}, "sour": {"cn": "酸的", "emoji": "🍋", "g": 4}, "south": {"cn": "南", "emoji": "⬇️", "g": 5}, "souvenir": {"cn": "纪念品", "emoji": "🎁", "g": 5}, "spicy": {"cn": "辣的", "emoji": "🌶️", "g": 4}, "spoon": {"cn": "勺子", "emoji": "", "g": 3}, "sport": {"cn": "运动", "emoji": "🏅", "g": 4}, "spring": {"cn": "春天", "emoji": "🌸", "g": 3}, "Spring Festival": {"cn": "春节", "emoji": "🧧", "g": 5}, "stairs": {"cn": "楼梯", "emoji": "🪜", "g": 3}, "stand": {"cn": "站", "emoji": "🧍", "g": 2}, "star": {"cn": "星星", "emoji": "", "g": 3}, "station": {"cn": "车站", "emoji": "🚉", "g": 3}, "sticker": {"cn": "贴纸", "emoji": "🌟", "g": 2}, "still": {"cn": "仍然", "emoji": "", "g": 2}, "stone": {"cn": "石头", "emoji": "", "g": 3}, "stop": {"cn": "停", "emoji": "", "g": 2}, "storm": {"cn": "暴风雨", "emoji": "⛈️", "g": 4}, "story": {"cn": "故事", "emoji": "", "g": 3}, "straight": {"cn": "直的", "emoji": "⬆️", "g": 5}, "strawberry": {"cn": "草莓", "emoji": "🍓", "g": 1}, "street": {"cn": "街道", "emoji": "🛣️", "g": 4}, "strong": {"cn": "强壮的", "emoji": "", "g": 3}, "student": {"cn": "学生", "emoji": "🧑‍🎓", "g": 1}, "study": {"cn": "学习", "emoji": "", "g": 3}, "subject": {"cn": "科目", "emoji": "📚", "g": 3}, "subway": {"cn": "地铁", "emoji": "🚇", "g": 3}, "summer": {"cn": "夏天", "emoji": "☀️", "g": 3}, "sun": {"cn": "太阳", "emoji": "☀️", "g": 2}, "Sunday": {"cn": "星期日", "emoji": "📅", "g": 3}, "sunny": {"cn": "晴朗的", "emoji": "☀️", "g": 2}, "supermarket": {"cn": "超市", "emoji": "🛒", "g": 4}, "surprised": {"cn": "惊讶的", "emoji": "😮", "g": 5}, "sweater": {"cn": "毛衣", "emoji": "🧶", "g": 2}, "sweep": {"cn": "扫地", "emoji": "🧹", "g": 5}, "sweet": {"cn": "甜的", "emoji": "🍯", "g": 4}, "swim": {"cn": "游泳", "emoji": "🏊", "g": 2}, "swimming": {"cn": "游泳", "emoji": "🏊", "g": 4}, "T-shirt": {"cn": "T恤", "emoji": "👕", "g": 2}, "table": {"cn": "桌子", "emoji": "🪑", "g": 3}, "tag": {"cn": "标签", "emoji": "🏷️", "g": 1}, "tail": {"cn": "尾巴", "emoji": "", "g": 2}, "take": {"cn": "拿", "emoji": "", "g": 2}, "take care": {"cn": "小心", "emoji": "🫶", "g": 5}, "tall": {"cn": "高的", "emoji": "🦒", "g": 3}, "taller": {"cn": "更高", "emoji": "🦒", "g": 4}, "tap": {"cn": "水龙头", "emoji": "", "g": 1}, "taste": {"cn": "尝", "emoji": "👅", "g": 4}, "taxi": {"cn": "出租车", "emoji": "🚕", "g": 3}, "tea": {"cn": "茶", "emoji": "🍵", "g": 2}, "teach": {"cn": "教", "emoji": "", "g": 2}, "teacher": {"cn": "老师", "emoji": "👩‍🏫", "g": 1}, "team": {"cn": "队伍", "emoji": "👥", "g": 4}, "teddy": {"cn": "泰迪熊", "emoji": "🧸", "g": 2}, "tell": {"cn": "告诉", "emoji": "", "g": 1}, "temperature": {"cn": "气温", "emoji": "🌡️", "g": 4}, "ten": {"cn": "十", "emoji": "🔟", "g": 1}, "tennis": {"cn": "网球", "emoji": "🎾", "g": 4}, "term": {"cn": "学期", "emoji": "📅", "g": 4}, "test": {"cn": "测验", "emoji": "📝", "g": 4}, "than": {"cn": "比", "emoji": "⚖️", "g": 4}, "thanks": {"cn": "谢谢", "emoji": "", "g": 1}, "that": {"cn": "那个", "emoji": "", "g": 1}, "the": {"cn": "这个", "emoji": "", "g": 1}, "them": {"cn": "他们", "emoji": "", "g": 2}, "then": {"cn": "然后", "emoji": "", "g": 1}, "there": {"cn": "那里", "emoji": "", "g": 1}, "these": {"cn": "这些", "emoji": "", "g": 1}, "they": {"cn": "他们", "emoji": "", "g": 1}, "thin": {"cn": "瘦的", "emoji": "", "g": 1}, "think": {"cn": "想", "emoji": "", "g": 3}, "thirsty": {"cn": "渴的", "emoji": "🥤", "g": 3}, "thirteen": {"cn": "十三", "emoji": "1️⃣3️⃣", "g": 2}, "thirty": {"cn": "三十", "emoji": "3️⃣0️⃣", "g": 2}, "this": {"cn": "这个", "emoji": "", "g": 1}, "those": {"cn": "那些", "emoji": "", "g": 1}, "thousand": {"cn": "一千", "emoji": "🔢", "g": 4}, "three": {"cn": "三", "emoji": "3️⃣", "g": 1}, "Thursday": {"cn": "星期四", "emoji": "📅", "g": 3}, "ticket": {"cn": "车票", "emoji": "🎫", "g": 3}, "tidy": {"cn": "整理", "emoji": "✨", "g": 5}, "tiger": {"cn": "老虎", "emoji": "🐯", "g": 1}, "time": {"cn": "时间", "emoji": "", "g": 2}, "tip": {"cn": "尖端", "emoji": "", "g": 1}, "tired": {"cn": "累的", "emoji": "😴", "g": 3}, "to": {"cn": "到", "emoji": "", "g": 1}, "today": {"cn": "今天", "emoji": "", "g": 2}, "tomorrow": {"cn": "明天", "emoji": "", "g": 2}, "too": {"cn": "也", "emoji": "", "g": 1}, "took": {"cn": "拿过", "emoji": "", "g": 2}, "tool": {"cn": "工具", "emoji": "", "g": 3}, "tooth": {"cn": "牙齿", "emoji": "🦷", "g": 1}, "toothache": {"cn": "牙疼", "emoji": "🦷", "g": 5}, "top": {"cn": "顶部", "emoji": "", "g": 2}, "tourist": {"cn": "游客", "emoji": "🧑‍🧳", "g": 5}, "toy": {"cn": "玩具", "emoji": "🧸", "g": 2}, "train": {"cn": "火车", "emoji": "", "g": 2}, "transport": {"cn": "交通", "emoji": "🚌", "g": 3}, "travel": {"cn": "旅行", "emoji": "✈️", "g": 5}, "tree": {"cn": "树", "emoji": "", "g": 2}, "trip": {"cn": "旅行", "emoji": "🧳", "g": 5}, "truck": {"cn": "卡车", "emoji": "🚚", "g": 3}, "try": {"cn": "尝试", "emoji": "💪", "g": 4}, "tub": {"cn": "浴缸", "emoji": "", "g": 2}, "Tuesday": {"cn": "星期二", "emoji": "📅", "g": 3}, "turn": {"cn": "转", "emoji": "", "g": 3}, "turn on": {"cn": "打开", "emoji": "🔛", "g": 5}, "TV": {"cn": "电视", "emoji": "📺", "g": 3}, "twelve": {"cn": "十二", "emoji": "1️⃣2️⃣", "g": 2}, "twenty": {"cn": "二十", "emoji": "2️⃣0️⃣", "g": 2}, "twice": {"cn": "两次", "emoji": "2️⃣", "g": 5}, "two": {"cn": "二", "emoji": "2️⃣", "g": 1}, "umbrella": {"cn": "雨伞", "emoji": "☂️", "g": 4}, "uncle": {"cn": "叔叔", "emoji": "🧔", "g": 1}, "under": {"cn": "在下面", "emoji": "", "g": 2}, "understand": {"cn": "明白", "emoji": "💡", "g": 4}, "uniform": {"cn": "校服", "emoji": "👕", "g": 4}, "up": {"cn": "向上", "emoji": "", "g": 2}, "us": {"cn": "我们", "emoji": "", "g": 2}, "usually": {"cn": "通常", "emoji": "🔁", "g": 5}, "vacation": {"cn": "假期", "emoji": "🏖️", "g": 5}, "van": {"cn": "面包车", "emoji": "🚐", "g": 1}, "very": {"cn": "非常", "emoji": "", "g": 1}, "village": {"cn": "村庄", "emoji": "🏡", "g": 4}, "violin": {"cn": "小提琴", "emoji": "🎻", "g": 4}, "vitamin": {"cn": "维生素", "emoji": "🍊", "g": 5}, "volleyball": {"cn": "排球", "emoji": "🏐", "g": 4}, "wag": {"cn": "摇尾巴", "emoji": "", "g": 1}, "wait for": {"cn": "等待", "emoji": "⏳", "g": 5}, "wake": {"cn": "醒", "emoji": "", "g": 2}, "walk": {"cn": "走", "emoji": "🚶", "g": 2}, "wall": {"cn": "墙", "emoji": "🧱", "g": 3}, "want": {"cn": "想要", "emoji": "", "g": 1}, "warm": {"cn": "暖的", "emoji": "🌤️", "g": 2}, "was": {"cn": "曾是", "emoji": "", "g": 1}, "wash": {"cn": "洗", "emoji": "🧼", "g": 2}, "watch": {"cn": "手表", "emoji": "⌚", "g": 3}, "water": {"cn": "水", "emoji": "💧", "g": 2}, "watermelon": {"cn": "西瓜", "emoji": "🍉", "g": 1}, "way": {"cn": "路", "emoji": "", "g": 2}, "we": {"cn": "我们", "emoji": "", "g": 1}, "wear": {"cn": "穿", "emoji": "👕", "g": 4}, "weather": {"cn": "天气", "emoji": "🌦️", "g": 2}, "Wednesday": {"cn": "星期三", "emoji": "📅", "g": 3}, "week": {"cn": "一周", "emoji": "🗓️", "g": 3}, "weekend": {"cn": "周末", "emoji": "🎉", "g": 3}, "welcome": {"cn": "欢迎", "emoji": "🫶", "g": 1}, "well": {"cn": "好", "emoji": "", "g": 1}, "went": {"cn": "去过", "emoji": "", "g": 2}, "west": {"cn": "西", "emoji": "⬅️", "g": 5}, "wet": {"cn": "湿的", "emoji": "💧", "g": 1}, "what": {"cn": "什么", "emoji": "", "g": 1}, "when": {"cn": "何时", "emoji": "", "g": 1}, "where": {"cn": "哪里", "emoji": "", "g": 1}, "which": {"cn": "哪一个", "emoji": "", "g": 1}, "while": {"cn": "当", "emoji": "", "g": 2}, "white": {"cn": "白色", "emoji": "⚪", "g": 1}, "who": {"cn": "谁", "emoji": "", "g": 1}, "why": {"cn": "为什么", "emoji": "", "g": 1}, "wide": {"cn": "宽的", "emoji": "", "g": 2}, "wig": {"cn": "假发", "emoji": "", "g": 1}, "will": {"cn": "将要", "emoji": "", "g": 1}, "win": {"cn": "赢", "emoji": "", "g": 1}, "wind": {"cn": "风", "emoji": "💨", "g": 2}, "window": {"cn": "窗", "emoji": "🪟", "g": 3}, "windy": {"cn": "有风的", "emoji": "🌬️", "g": 2}, "winter": {"cn": "冬天", "emoji": "❄️", "g": 3}, "with": {"cn": "和一起", "emoji": "", "g": 1}, "woke": {"cn": "醒来", "emoji": "", "g": 3}, "wool": {"cn": "羊毛", "emoji": "🧶", "g": 4}, "worker": {"cn": "工人", "emoji": "👷", "g": 3}, "worried": {"cn": "担心的", "emoji": "😟", "g": 5}, "worse": {"cn": "更差", "emoji": "⬇️", "g": 4}, "worst": {"cn": "最差", "emoji": "🚨", "g": 4}, "would": {"cn": "将会", "emoji": "", "g": 2}, "write": {"cn": "写", "emoji": "✍️", "g": 2}, "writer": {"cn": "作家", "emoji": "✍️", "g": 3}, "year": {"cn": "年", "emoji": "🗓️", "g": 3}, "yellow": {"cn": "黄色", "emoji": "🟡", "g": 1}, "yes": {"cn": "是的", "emoji": "", "g": 1}, "yesterday": {"cn": "昨天", "emoji": "", "g": 2}, "yogurt": {"cn": "酸奶", "emoji": "🥛", "g": 2}, "you": {"cn": "你", "emoji": "", "g": 1}, "young": {"cn": "年轻的", "emoji": "", "g": 3}, "your": {"cn": "你的", "emoji": "", "g": 1}, "zero": {"cn": "零", "emoji": "0️⃣", "g": 1}, "zoo": {"cn": "动物园", "emoji": "", "g": 3}}, "phonics": {"cat": {"cn": "猫", "emoji": "🐱", "pattern": "-at / -an / -ap"}, "bat": {"cn": "球棒", "emoji": "🦇", "pattern": "-at / -an / -ap"}, "hat": {"cn": "帽子", "emoji": "👒", "pattern": "-at / -an / -ap"}, "mat": {"cn": "垫子", "emoji": "🧶", "pattern": "-at / -an / -ap"}, "flat": {"cn": "平的；公寓", "emoji": "", "pattern": "-at / -an / -ap"}, "man": {"cn": "男人", "emoji": "", "pattern": "-at / -an / -ap"}, "pan": {"cn": "平底锅", "emoji": "🍳", "pattern": "-at / -an / -ap"}, "plan": {"cn": "计划", "emoji": "📋", "pattern": "l / r / s 连缀"}, "cap": {"cn": "帽子", "emoji": "🧢", "pattern": "-at / -an / -ap"}, "map": {"cn": "地图", "emoji": "🗺️", "pattern": "-at / -an / -ap"}, "clap": {"cn": "拍手", "emoji": "", "pattern": "-at / -an / -ap"}, "trap": {"cn": "陷阱", "emoji": "", "pattern": "-at / -an / -ap"}, "bed": {"cn": "床", "emoji": "🛏️", "pattern": "-ed / -en / -et"}, "red": {"cn": "红色", "emoji": "🔴", "pattern": "-ed / -en / -et"}, "shed": {"cn": "棚屋", "emoji": "", "pattern": "-ed / -en / -et"}, "pen": {"cn": "钢笔", "emoji": "🖊️", "pattern": "-ed / -en / -et"}, "ten": {"cn": "十", "emoji": "🔟", "pattern": "-ed / -en / -et"}, "hen": {"cn": "母鸡", "emoji": "🐔", "pattern": "-ed / -en / -et"}, "pet": {"cn": "宠物", "emoji": "🐾", "pattern": "-ed / -en / -et"}, "net": {"cn": "网", "emoji": "🥅", "pattern": "-ed / -en / -et"}, "wet": {"cn": "湿的", "emoji": "💧", "pattern": "-ed / -en / -et"}, "jet": {"cn": "喷气式飞机", "emoji": "✈️", "pattern": "-ed / -en / -et"}, "big": {"cn": "大的", "emoji": "🐘", "pattern": "-ig / -in / -ip"}, "pig": {"cn": "猪", "emoji": "🐷", "pattern": "-ig / -in / -ip"}, "dig": {"cn": "挖", "emoji": "", "pattern": "-ig / -in / -ip"}, "win": {"cn": "赢", "emoji": "", "pattern": "-ig / -in / -ip"}, "pin": {"cn": "别针", "emoji": "📌", "pattern": "-ig / -in / -ip"}, "spin": {"cn": "旋转", "emoji": "", "pattern": "-ig / -in / -ip"}, "lip": {"cn": "嘴唇", "emoji": "👄", "pattern": "-ig / -in / -ip"}, "tip": {"cn": "尖端；提示", "emoji": "", "pattern": "-ig / -in / -ip"}, "ship": {"cn": "船", "emoji": "", "pattern": "sh"}, "flip": {"cn": "翻转", "emoji": "", "pattern": "-ig / -in / -ip"}, "dog": {"cn": "狗", "emoji": "🐶", "pattern": "-og / -ot / -op"}, "log": {"cn": "木头", "emoji": "🪵", "pattern": "-og / -ot / -op"}, "frog": {"cn": "青蛙", "emoji": "", "pattern": "l / r / s 连缀"}, "hot": {"cn": "热的", "emoji": "🔥", "pattern": "-og / -ot / -op"}, "pot": {"cn": "锅", "emoji": "🍲", "pattern": "-og / -ot / -op"}, "spot": {"cn": "斑点；地点", "emoji": "", "pattern": "-og / -ot / -op"}, "top": {"cn": "顶部", "emoji": "", "pattern": "-og / -ot / -op"}, "hop": {"cn": "单脚跳", "emoji": "", "pattern": "-og / -ot / -op"}, "stop": {"cn": "停", "emoji": "", "pattern": "-og / -ot / -op"}, "shop": {"cn": "商店", "emoji": "", "pattern": "sh"}, "bug": {"cn": "虫子", "emoji": "", "pattern": "-ug / -un / -ut"}, "hug": {"cn": "拥抱", "emoji": "", "pattern": "-ug / -un / -ut"}, "rug": {"cn": "地毯", "emoji": "", "pattern": "-ug / -un / -ut"}, "sun": {"cn": "太阳", "emoji": "☀️", "pattern": "-ug / -un / -ut"}, "run": {"cn": "跑", "emoji": "", "pattern": "-ug / -un / -ut"}, "fun": {"cn": "有趣", "emoji": "", "pattern": "-ug / -un / -ut"}, "cut": {"cn": "切", "emoji": "", "pattern": "-ug / -un / -ut"}, "nut": {"cn": "坚果", "emoji": "", "pattern": "-ug / -un / -ut"}, "shut": {"cn": "关上", "emoji": "", "pattern": "-ug / -un / -ut"}, "cake": {"cn": "蛋糕", "emoji": "", "pattern": "a_e"}, "make": {"cn": "做", "emoji": "", "pattern": "a_e"}, "bake": {"cn": "烘焙", "emoji": "", "pattern": "a_e"}, "lake": {"cn": "湖", "emoji": "", "pattern": "a_e"}, "name": {"cn": "名字", "emoji": "🏷️", "pattern": "a_e"}, "game": {"cn": "游戏", "emoji": "", "pattern": "a_e"}, "same": {"cn": "相同的", "emoji": "", "pattern": "a_e"}, "date": {"cn": "日期；枣", "emoji": "📅", "pattern": "a_e"}, "plate": {"cn": "盘子", "emoji": "", "pattern": "l / r / s 连缀"}, "plane": {"cn": "飞机", "emoji": "✈️", "pattern": "a_e"}, "trade": {"cn": "贸易", "emoji": "", "pattern": "a_e"}, "grade": {"cn": "年级", "emoji": "📊", "pattern": "a_e"}, "bike": {"cn": "自行车", "emoji": "🚲", "pattern": "i_e"}, "hike": {"cn": "徒步", "emoji": "", "pattern": "i_e"}, "like": {"cn": "喜欢", "emoji": "", "pattern": "i_e"}, "time": {"cn": "时间", "emoji": "", "pattern": "i_e"}, "line": {"cn": "线；排队", "emoji": "", "pattern": "i_e"}, "mine": {"cn": "我的", "emoji": "", "pattern": "i_e"}, "fine": {"cn": "好的", "emoji": "", "pattern": "i_e"}, "nine": {"cn": "九", "emoji": "9️⃣", "pattern": "i_e"}, "kite": {"cn": "风筝", "emoji": "🪁", "pattern": "i_e"}, "bite": {"cn": "咬", "emoji": "", "pattern": "i_e"}, "drive": {"cn": "驾驶", "emoji": "", "pattern": "i_e"}, "prize": {"cn": "奖品", "emoji": "🏆", "pattern": "l / r / s 连缀"}, "home": {"cn": "家", "emoji": "🏠", "pattern": "o_e"}, "hope": {"cn": "希望", "emoji": "🙏", "pattern": "o_e"}, "note": {"cn": "笔记；便条", "emoji": "", "pattern": "o_e"}, "vote": {"cn": "投票", "emoji": "", "pattern": "o_e"}, "rose": {"cn": "玫瑰", "emoji": "", "pattern": "o_e"}, "nose": {"cn": "鼻子", "emoji": "👃", "pattern": "o_e"}, "close": {"cn": "关上", "emoji": "🚪", "pattern": "o_e"}, "globe": {"cn": "地球仪；球体", "emoji": "", "pattern": "o_e"}, "stone": {"cn": "石头", "emoji": "", "pattern": "o_e"}, "smoke": {"cn": "烟", "emoji": "", "pattern": "o_e"}, "phone": {"cn": "电话", "emoji": "", "pattern": "ph / wh"}, "cute": {"cn": "可爱的", "emoji": "", "pattern": "u_e"}, "mute": {"cn": "静音的；哑的", "emoji": "", "pattern": "u_e"}, "huge": {"cn": "巨大的", "emoji": "", "pattern": "u_e"}, "tube": {"cn": "管子", "emoji": "", "pattern": "u_e"}, "cube": {"cn": "立方体", "emoji": "", "pattern": "u_e"}, "rule": {"cn": "规则", "emoji": "", "pattern": "u_e"}, "June": {"cn": "六月", "emoji": "🌻", "pattern": "u_e"}, "flute": {"cn": "长笛", "emoji": "🪈", "pattern": "u_e"}, "tune": {"cn": "曲调", "emoji": "", "pattern": "u_e"}, "excuse": {"cn": "原谅；借口", "emoji": "", "pattern": "u_e"}, "shell": {"cn": "贝壳", "emoji": "", "pattern": "sh"}, "shirt": {"cn": "衬衫", "emoji": "👕", "pattern": "sh"}, "shoe": {"cn": "鞋", "emoji": "", "pattern": "sh"}, "fish": {"cn": "鱼", "emoji": "🐟", "pattern": "sh"}, "dish": {"cn": "盘子；菜肴", "emoji": "", "pattern": "sh"}, "wish": {"cn": "愿望；希望", "emoji": "", "pattern": "sh"}, "wash": {"cn": "洗", "emoji": "🧼", "pattern": "sh"}, "brush": {"cn": "刷子", "emoji": "", "pattern": "sh"}, "crash": {"cn": "碰撞", "emoji": "", "pattern": "sh"}, "chip": {"cn": "薯片；碎片", "emoji": "", "pattern": "ch / tch"}, "chin": {"cn": "下巴", "emoji": "", "pattern": "ch / tch"}, "chess": {"cn": "象棋", "emoji": "♟️", "pattern": "ch / tch"}, "chair": {"cn": "椅子", "emoji": "🪑", "pattern": "air / are / ear"}, "check": {"cn": "检查", "emoji": "", "pattern": "ch / tch"}, "match": {"cn": "比赛；火柴", "emoji": "🏆", "pattern": "ch / tch"}, "watch": {"cn": "手表；观看", "emoji": "⌚", "pattern": "ch / tch"}, "catch": {"cn": "抓住", "emoji": "", "pattern": "ch / tch"}, "ditch": {"cn": "沟", "emoji": "", "pattern": "ch / tch"}, "pitch": {"cn": "投掷；音调", "emoji": "", "pattern": "ch / tch"}, "thin": {"cn": "瘦的", "emoji": "", "pattern": "th"}, "thick": {"cn": "厚的", "emoji": "", "pattern": "th"}, "thumb": {"cn": "拇指", "emoji": "", "pattern": "th"}, "thorn": {"cn": "刺", "emoji": "", "pattern": "th"}, "cloth": {"cn": "布", "emoji": "", "pattern": "th"}, "path": {"cn": "小路", "emoji": "", "pattern": "th"}, "this": {"cn": "这个", "emoji": "", "pattern": "th"}, "that": {"cn": "那个", "emoji": "", "pattern": "th"}, "those": {"cn": "那些", "emoji": "", "pattern": "th"}, "father": {"cn": "爸爸", "emoji": "👨", "pattern": "th"}, "gather": {"cn": "聚集", "emoji": "", "pattern": "th"}, "photo": {"cn": "照片", "emoji": "", "pattern": "ph / wh"}, "phase": {"cn": "阶段", "emoji": "", "pattern": "ph / wh"}, "graph": {"cn": "图表", "emoji": "", "pattern": "ph / wh"}, "whale": {"cn": "鲸", "emoji": "", "pattern": "ph / wh"}, "wheel": {"cn": "轮子", "emoji": "", "pattern": "ph / wh"}, "wheat": {"cn": "小麦", "emoji": "", "pattern": "ph / wh"}, "white": {"cn": "白色", "emoji": "⚪", "pattern": "ph / wh"}, "whip": {"cn": "鞭子", "emoji": "", "pattern": "ph / wh"}, "whisper": {"cn": "低语", "emoji": "", "pattern": "ph / wh"}, "duck": {"cn": "鸭子", "emoji": "🦆", "pattern": "ck / ng / nk"}, "luck": {"cn": "运气", "emoji": "", "pattern": "ck / ng / nk"}, "truck": {"cn": "卡车", "emoji": "🚚", "pattern": "ck / ng / nk"}, "brick": {"cn": "砖", "emoji": "", "pattern": "l / r / s 连缀"}, "sing": {"cn": "唱歌", "emoji": "🎤", "pattern": "ck / ng / nk"}, "king": {"cn": "国王", "emoji": "", "pattern": "ck / ng / nk"}, "ring": {"cn": "戒指；响铃", "emoji": "", "pattern": "ck / ng / nk"}, "spring": {"cn": "春天；泉水", "emoji": "🌸", "pattern": "ck / ng / nk"}, "bank": {"cn": "银行", "emoji": "🏦", "pattern": "ck / ng / nk"}, "pink": {"cn": "粉色", "emoji": "🩷", "pattern": "ck / ng / nk"}, "drink": {"cn": "饮料", "emoji": "🥤", "pattern": "l / r / s 连缀"}, "think": {"cn": "想", "emoji": "", "pattern": "ck / ng / nk"}, "black": {"cn": "黑色", "emoji": "⚫", "pattern": "l / r / s 连缀"}, "blank": {"cn": "空白的", "emoji": "", "pattern": "l / r / s 连缀"}, "clean": {"cn": "干净的", "emoji": "🧹", "pattern": "ee / ea"}, "clear": {"cn": "清楚的；清理", "emoji": "", "pattern": "l / r / s 连缀"}, "flag": {"cn": "旗", "emoji": "", "pattern": "l / r / s 连缀"}, "flame": {"cn": "火焰", "emoji": "", "pattern": "l / r / s 连缀"}, "glass": {"cn": "玻璃；玻璃杯", "emoji": "", "pattern": "l / r / s 连缀"}, "glad": {"cn": "高兴的", "emoji": "", "pattern": "l / r / s 连缀"}, "slip": {"cn": "滑倒", "emoji": "", "pattern": "l / r / s 连缀"}, "sleep": {"cn": "睡觉", "emoji": "", "pattern": "ee / ea"}, "brain": {"cn": "大脑", "emoji": "", "pattern": "l / r / s 连缀"}, "crab": {"cn": "螃蟹", "emoji": "", "pattern": "l / r / s 连缀"}, "crisp": {"cn": "脆的", "emoji": "", "pattern": "l / r / s 连缀"}, "dress": {"cn": "连衣裙", "emoji": "👗", "pattern": "l / r / s 连缀"}, "frame": {"cn": "框架", "emoji": "", "pattern": "l / r / s 连缀"}, "green": {"cn": "绿色", "emoji": "🟢", "pattern": "ee / ea"}, "grand": {"cn": "宏伟的", "emoji": "", "pattern": "l / r / s 连缀"}, "print": {"cn": "打印", "emoji": "", "pattern": "l / r / s 连缀"}, "train": {"cn": "火车", "emoji": "", "pattern": "ai / ay"}, "track": {"cn": "轨道；跑道", "emoji": "", "pattern": "l / r / s 连缀"}, "skirt": {"cn": "裙子", "emoji": "👗", "pattern": "er / ir / ur"}, "skill": {"cn": "技能", "emoji": "🎯", "pattern": "l / r / s 连缀"}, "smart": {"cn": "聪明的", "emoji": "", "pattern": "ar"}, "smell": {"cn": "闻；气味", "emoji": "", "pattern": "l / r / s 连缀"}, "snake": {"cn": "蛇", "emoji": "", "pattern": "l / r / s 连缀"}, "snack": {"cn": "零食", "emoji": "🍪", "pattern": "l / r / s 连缀"}, "spoon": {"cn": "勺子", "emoji": "", "pattern": "oo 长 / 短"}, "sport": {"cn": "运动", "emoji": "🏅", "pattern": "or"}, "star": {"cn": "星星", "emoji": "", "pattern": "l / r / s 连缀"}, "storm": {"cn": "暴风雨", "emoji": "⛈️", "pattern": "or"}, "swim": {"cn": "游泳", "emoji": "🏊", "pattern": "l / r / s 连缀"}, "swing": {"cn": "摆动；秋千", "emoji": "", "pattern": "l / r / s 连缀"}, "rain": {"cn": "雨", "emoji": "", "pattern": "ai / ay"}, "paint": {"cn": "涂色", "emoji": "", "pattern": "ai / ay"}, "wait": {"cn": "等待", "emoji": "", "pattern": "ai / ay"}, "claim": {"cn": "声称", "emoji": "", "pattern": "ai / ay"}, "day": {"cn": "白天", "emoji": "", "pattern": "ai / ay"}, "play": {"cn": "玩", "emoji": "", "pattern": "ai / ay"}, "stay": {"cn": "停留", "emoji": "", "pattern": "ai / ay"}, "clay": {"cn": "黏土", "emoji": "", "pattern": "ai / ay"}, "spray": {"cn": "喷", "emoji": "", "pattern": "ai / ay"}, "tree": {"cn": "树", "emoji": "", "pattern": "ee / ea"}, "free": {"cn": "自由的", "emoji": "", "pattern": "ee / ea"}, "sheep": {"cn": "绵羊", "emoji": "", "pattern": "ee / ea"}, "tea": {"cn": "茶", "emoji": "🍵", "pattern": "ee / ea"}, "sea": {"cn": "海", "emoji": "🌊", "pattern": "ee / ea"}, "read": {"cn": "读", "emoji": "📖", "pattern": "ee / ea"}, "speak": {"cn": "说", "emoji": "", "pattern": "ee / ea"}, "dream": {"cn": "梦想", "emoji": "💭", "pattern": "ee / ea"}, "team": {"cn": "队伍", "emoji": "👥", "pattern": "ee / ea"}, "high": {"cn": "高的", "emoji": "", "pattern": "igh / ie"}, "night": {"cn": "夜晚", "emoji": "", "pattern": "igh / ie"}, "light": {"cn": "光；轻的", "emoji": "", "pattern": "igh / ie"}, "fight": {"cn": "打架", "emoji": "", "pattern": "igh / ie"}, "right": {"cn": "对的；右边", "emoji": "", "pattern": "igh / ie"}, "flight": {"cn": "航班", "emoji": "✈️", "pattern": "igh / ie"}, "pie": {"cn": "馅饼", "emoji": "", "pattern": "igh / ie"}, "tie": {"cn": "领带；系", "emoji": "", "pattern": "igh / ie"}, "lie": {"cn": "躺；说谎", "emoji": "", "pattern": "igh / ie"}, "die": {"cn": "死", "emoji": "", "pattern": "igh / ie"}, "boat": {"cn": "小船", "emoji": "", "pattern": "oa / ow"}, "coat": {"cn": "外套", "emoji": "🧥", "pattern": "oa / ow"}, "road": {"cn": "路", "emoji": "🛣️", "pattern": "oa / ow"}, "soap": {"cn": "肥皂", "emoji": "", "pattern": "oa / ow"}, "toast": {"cn": "吐司", "emoji": "", "pattern": "oa / ow"}, "goal": {"cn": "目标", "emoji": "🎯", "pattern": "oa / ow"}, "snow": {"cn": "雪", "emoji": "❄️", "pattern": "oa / ow"}, "slow": {"cn": "慢的", "emoji": "", "pattern": "oa / ow"}, "grow": {"cn": "生长", "emoji": "", "pattern": "oa / ow"}, "show": {"cn": "展示", "emoji": "", "pattern": "oa / ow"}, "blow": {"cn": "吹", "emoji": "", "pattern": "oa / ow"}, "yellow": {"cn": "黄色", "emoji": "🟡", "pattern": "oa / ow"}, "moon": {"cn": "月亮", "emoji": "", "pattern": "oo 长 / 短"}, "room": {"cn": "房间", "emoji": "🚪", "pattern": "oo 长 / 短"}, "cool": {"cn": "凉爽的", "emoji": "🌬️", "pattern": "oo 长 / 短"}, "roof": {"cn": "屋顶", "emoji": "", "pattern": "oo 长 / 短"}, "zoom": {"cn": "快速移动；缩放", "emoji": "", "pattern": "oo 长 / 短"}, "book": {"cn": "书", "emoji": "📖", "pattern": "oo 长 / 短"}, "cook": {"cn": "做饭", "emoji": "", "pattern": "oo 长 / 短"}, "look": {"cn": "看", "emoji": "👀", "pattern": "oo 长 / 短"}, "hook": {"cn": "钩子", "emoji": "", "pattern": "oo 长 / 短"}, "wood": {"cn": "木头", "emoji": "", "pattern": "oo 长 / 短"}, "wool": {"cn": "羊毛", "emoji": "🧶", "pattern": "oo 长 / 短"}, "auto": {"cn": "汽车", "emoji": "", "pattern": "au / aw / al"}, "haul": {"cn": "拖运", "emoji": "", "pattern": "au / aw / al"}, "pause": {"cn": "暂停", "emoji": "", "pattern": "au / aw / al"}, "fault": {"cn": "过错", "emoji": "", "pattern": "au / aw / al"}, "draw": {"cn": "画画", "emoji": "✏️", "pattern": "au / aw / al"}, "claw": {"cn": "爪子", "emoji": "", "pattern": "au / aw / al"}, "lawn": {"cn": "草坪", "emoji": "", "pattern": "au / aw / al"}, "hawk": {"cn": "鹰", "emoji": "", "pattern": "au / aw / al"}, "call": {"cn": "呼叫；打电话", "emoji": "", "pattern": "au / aw / al"}, "fall": {"cn": "落下；秋天", "emoji": "", "pattern": "au / aw / al"}, "tall": {"cn": "高的", "emoji": "🦒", "pattern": "au / aw / al"}, "wall": {"cn": "墙", "emoji": "🧱", "pattern": "au / aw / al"}, "walk": {"cn": "走", "emoji": "🚶", "pattern": "au / aw / al"}, "talk": {"cn": "交谈", "emoji": "", "pattern": "au / aw / al"}, "coin": {"cn": "硬币", "emoji": "", "pattern": "oi / oy"}, "join": {"cn": "加入", "emoji": "", "pattern": "oi / oy"}, "point": {"cn": "指；点", "emoji": "", "pattern": "oi / oy"}, "boil": {"cn": "煮沸", "emoji": "", "pattern": "oi / oy"}, "soil": {"cn": "土壤", "emoji": "", "pattern": "oi / oy"}, "voice": {"cn": "声音；嗓音", "emoji": "", "pattern": "oi / oy"}, "boy": {"cn": "男孩", "emoji": "", "pattern": "oi / oy"}, "toy": {"cn": "玩具", "emoji": "🧸", "pattern": "oi / oy"}, "joy": {"cn": "喜悦", "emoji": "", "pattern": "oi / oy"}, "enjoy": {"cn": "享受", "emoji": "", "pattern": "oi / oy"}, "royal": {"cn": "皇家的", "emoji": "", "pattern": "oi / oy"}, "house": {"cn": "房子", "emoji": "", "pattern": "ou / ow"}, "mouse": {"cn": "老鼠", "emoji": "🐭", "pattern": "ou / ow"}, "mouth": {"cn": "嘴", "emoji": "👄", "pattern": "ou / ow"}, "cloud": {"cn": "云", "emoji": "☁️", "pattern": "ou / ow"}, "round": {"cn": "圆的", "emoji": "", "pattern": "ou / ow"}, "shout": {"cn": "喊叫", "emoji": "", "pattern": "ou / ow"}, "sound": {"cn": "声音", "emoji": "", "pattern": "ou / ow"}, "cow": {"cn": "奶牛", "emoji": "🐄", "pattern": "ou / ow"}, "how": {"cn": "怎样", "emoji": "", "pattern": "ou / ow"}, "now": {"cn": "现在", "emoji": "", "pattern": "ou / ow"}, "town": {"cn": "城镇", "emoji": "", "pattern": "ou / ow"}, "brown": {"cn": "棕色", "emoji": "🟤", "pattern": "ou / ow"}, "crown": {"cn": "王冠", "emoji": "", "pattern": "ou / ow"}, "car": {"cn": "小汽车", "emoji": "🚗", "pattern": "ar"}, "park": {"cn": "公园", "emoji": "", "pattern": "ar"}, "dark": {"cn": "黑暗的", "emoji": "", "pattern": "ar"}, "mark": {"cn": "标记；分数", "emoji": "", "pattern": "ar"}, "card": {"cn": "卡片", "emoji": "🃏", "pattern": "ar"}, "hard": {"cn": "坚硬的；难的", "emoji": "🪨", "pattern": "ar"}, "farm": {"cn": "农场", "emoji": "", "pattern": "ar"}, "barn": {"cn": "谷仓", "emoji": "", "pattern": "ar"}, "start": {"cn": "开始", "emoji": "", "pattern": "ar"}, "chart": {"cn": "图表", "emoji": "", "pattern": "ar"}, "fork": {"cn": "叉子", "emoji": "", "pattern": "or"}, "pork": {"cn": "猪肉", "emoji": "", "pattern": "or"}, "cord": {"cn": "绳子", "emoji": "", "pattern": "or"}, "form": {"cn": "形状；表格", "emoji": "", "pattern": "or"}, "short": {"cn": "短的", "emoji": "", "pattern": "or"}, "north": {"cn": "北", "emoji": "⬆️", "pattern": "or"}, "order": {"cn": "顺序；点餐", "emoji": "📝", "pattern": "or"}, "corner": {"cn": "拐角", "emoji": "📐", "pattern": "or"}, "term": {"cn": "学期", "emoji": "📅", "pattern": "er / ir / ur"}, "herd": {"cn": "兽群", "emoji": "", "pattern": "er / ir / ur"}, "verb": {"cn": "动词", "emoji": "", "pattern": "er / ir / ur"}, "fern": {"cn": "蕨类", "emoji": "", "pattern": "er / ir / ur"}, "bird": {"cn": "鸟", "emoji": "🐦", "pattern": "er / ir / ur"}, "girl": {"cn": "女孩", "emoji": "", "pattern": "er / ir / ur"}, "firm": {"cn": "坚固的；公司", "emoji": "", "pattern": "er / ir / ur"}, "third": {"cn": "第三", "emoji": "", "pattern": "er / ir / ur"}, "turn": {"cn": "转", "emoji": "", "pattern": "er / ir / ur"}, "burn": {"cn": "燃烧", "emoji": "", "pattern": "er / ir / ur"}, "hurt": {"cn": "受伤", "emoji": "", "pattern": "er / ir / ur"}, "surf": {"cn": "冲浪", "emoji": "", "pattern": "er / ir / ur"}, "nurse": {"cn": "护士", "emoji": "", "pattern": "er / ir / ur"}, "hair": {"cn": "头发", "emoji": "💇", "pattern": "air / are / ear"}, "pair": {"cn": "一双；一对", "emoji": "", "pattern": "air / are / ear"}, "fair": {"cn": "公平的；集市", "emoji": "", "pattern": "air / are / ear"}, "care": {"cn": "关心；照顾", "emoji": "", "pattern": "air / are / ear"}, "dare": {"cn": "敢", "emoji": "", "pattern": "air / are / ear"}, "rare": {"cn": "稀有的", "emoji": "", "pattern": "air / are / ear"}, "share": {"cn": "分享", "emoji": "", "pattern": "air / are / ear"}, "spare": {"cn": "多余的；备用的", "emoji": "", "pattern": "air / are / ear"}, "bear": {"cn": "熊", "emoji": "🐻", "pattern": "air / are / ear"}, "pear": {"cn": "梨", "emoji": "🍐", "pattern": "air / are / ear"}, "wear": {"cn": "穿", "emoji": "👕", "pattern": "air / are / ear"}, "tear": {"cn": "撕；眼泪", "emoji": "", "pattern": "air / are / ear"}, "action": {"cn": "行动；动作", "emoji": "", "pattern": "-tion / -sion"}, "nation": {"cn": "国家", "emoji": "", "pattern": "-tion / -sion"}, "station": {"cn": "车站", "emoji": "🚉", "pattern": "-tion / -sion"}, "motion": {"cn": "运动", "emoji": "", "pattern": "-tion / -sion"}, "option": {"cn": "选项", "emoji": "", "pattern": "-tion / -sion"}, "section": {"cn": "部分；章节", "emoji": "", "pattern": "-tion / -sion"}, "mission": {"cn": "任务", "emoji": "", "pattern": "-tion / -sion"}, "vision": {"cn": "视力；愿景", "emoji": "", "pattern": "-tion / -sion"}, "session": {"cn": "一场；会议", "emoji": "", "pattern": "-tion / -sion"}, "picture": {"cn": "图片；画", "emoji": "", "pattern": "-ture / -ous / -ful / -le"}, "future": {"cn": "未来", "emoji": "🚀", "pattern": "-ture / -ous / -ful / -le"}, "nature": {"cn": "自然", "emoji": "🌳", "pattern": "-ture / -ous / -ful / -le"}, "culture": {"cn": "文化", "emoji": "", "pattern": "-ture / -ous / -ful / -le"}, "famous": {"cn": "著名的", "emoji": "", "pattern": "-ture / -ous / -ful / -le"}, "nervous": {"cn": "紧张的", "emoji": "😬", "pattern": "-ture / -ous / -ful / -le"}, "serious": {"cn": "严肃的；严重的", "emoji": "", "pattern": "-ture / -ous / -ful / -le"}, "helpful": {"cn": "乐于助人的", "emoji": "🤝", "pattern": "-ture / -ous / -ful / -le"}, "careful": {"cn": "小心的", "emoji": "", "pattern": "-ture / -ous / -ful / -le"}, "hopeful": {"cn": "有希望的", "emoji": "", "pattern": "-ture / -ous / -ful / -le"}, "table": {"cn": "桌子", "emoji": "🪑", "pattern": "-ture / -ous / -ful / -le"}, "apple": {"cn": "苹果", "emoji": "🍎", "pattern": "-ture / -ous / -ful / -le"}, "little": {"cn": "小的", "emoji": "", "pattern": "-ture / -ous / -ful / -le"}, "bottle": {"cn": "瓶子", "emoji": "🍾", "pattern": "-ture / -ous / -ful / -le"}, "simple": {"cn": "简单的", "emoji": "", "pattern": "-ture / -ous / -ful / -le"}}, "frames": {"f01": {"q": "There is / are + 名词 + 地点", "cn": "某地有……", "ex": "There is a slight problem with the schedule.", "excn": "日程上有个小问题。", "lv": "L1", "cat": "c1"}, "f02": {"q": "It is + 形容词 + (for sb.) + to do sth.", "cn": "做某事（对某人来说）是……的", "ex": "It's important to double-check the details.", "excn": "仔细核对细节很重要。", "lv": "L1", "cat": "c1"}, "f03": {"q": "It takes + sb. + 时间 + to do sth.", "cn": "做某事花了某人多长时间", "ex": "It took me two hours to finish the report.", "excn": "我花了两个小时完成这份报告。", "lv": "L2", "cat": "c1"}, "f04": {"q": "I'm looking forward to + 名词 / doing", "cn": "我期待着……", "ex": "I'm looking forward to hearing from you.", "excn": "期待您的回信。", "lv": "L3", "cat": "c1"}, "f05": {"q": "Used to + 动词原形", "cn": "过去常常做某事（现在不做了）", "ex": "I used to wake up early.", "excn": "我过去常常早起（现在不起了）。", "lv": "L3", "cat": "c1"}, "f06": {"q": "Be used to + 名词 / doing", "cn": "习惯于做某事", "ex": "She is used to working under pressure.", "excn": "她习惯于在压力下工作。", "lv": "L3", "cat": "c1"}, "f07": {"q": "Be supposed to + do sth.", "cn": "本应该做某事 / 按理说……", "ex": "The meeting is supposed to start at ten.", "excn": "会议按理说十点开始。", "lv": "L3", "cat": "c1"}, "f08": {"q": "Be about to + do sth.", "cn": "正要做某事", "ex": "I was just about to leave.", "excn": "我正要出门。", "lv": "L3", "cat": "c1"}, "f09": {"q": "Turn out to be + 形容词 / 名词", "cn": "结果是…… / 原来是……", "ex": "The problem turned out to be much simpler than we thought.", "excn": "这个问题结果比我们想的简单得多。", "lv": "L5", "cat": "c1"}, "f10": {"q": "End up + doing / 地点", "cn": "最终落得…… / 结果成了……", "ex": "We ended up staying at home.", "excn": "我们最后待在了家里。", "lv": "L5", "cat": "c1"}, "f11": {"q": "As far as I know, + 句子", "cn": "据我所知……", "ex": "As far as I know, the library closes at six.", "excn": "据我所知，图书馆六点关门。", "lv": "L5", "cat": "c2"}, "f12": {"q": "As far as I'm concerned, + 句子", "cn": "就我而言……", "ex": "As far as I'm concerned, this plan is worth trying.", "excn": "就我而言，这个方案值得试一试。", "lv": "L4", "cat": "c2"}, "f13": {"q": "To be honest / Frankly speaking, + 句子", "cn": "说实话……", "ex": "To be honest, I didn't understand the first part.", "excn": "说实话，第一部分我没听懂。", "lv": "L3", "cat": "c2"}, "f14": {"q": "In my view / From my perspective, + 句子", "cn": "在我看来 / 从我的角度……", "ex": "From my perspective, we should start with the small things.", "excn": "从我的角度看，我们该从小处着手。", "lv": "L4", "cat": "c2"}, "f15": {"q": "It seems / appears that + 句子", "cn": "看起来好像……", "ex": "It seems that nobody has read the message.", "excn": "看起来没人读过这条消息。", "lv": "L4", "cat": "c2"}, "f16": {"q": "It depends on + 名词 / whether...", "cn": "这取决于……", "ex": "It depends on the weather.", "excn": "这要看天气。", "lv": "L3", "cat": "c2"}, "f17": {"q": "That makes sense.", "cn": "那说得通 / 有道理。", "ex": "That makes sense. Let's do it that way.", "excn": "有道理，那就这么办吧。", "lv": "L3", "cat": "c2"}, "f18": {"q": "I couldn't agree more.", "cn": "我再同意不过了（完全同意）。", "ex": "I couldn't agree more. The plan is solid.", "excn": "我完全同意，这个方案很稳妥。", "lv": "L3", "cat": "c2"}, "f19": {"q": "I'm not sure about that.", "cn": "我对此不太确定（委婉表示不同意）。", "ex": "I'm not sure about that. Let's check the numbers first.", "excn": "这点我不太确定，我们先核对一下数字。", "lv": "L3", "cat": "c2"}, "f20": {"q": "I see your point, but + 句子", "cn": "我明白你的意思，但是……", "ex": "I see your point, but we don't have enough time.", "excn": "我明白你的意思，但我们时间不够。", "lv": "L4", "cat": "c2"}, "f21": {"q": "What matters most is + 名词 / that 从句", "cn": "最重要的是……", "ex": "What matters most is that everyone feels heard.", "excn": "最重要的是每个人都觉得被听见了。", "lv": "L5", "cat": "c2"}, "f22": {"q": "There is no doubt that + 句子", "cn": "毫无疑问……", "ex": "There is no doubt that practice makes a difference.", "excn": "毫无疑问，练习会带来改变。", "lv": "L5", "cat": "c2"}, "f23": {"q": "It's worth + doing sth.", "cn": "做某事是值得的", "ex": "It's worth checking the details twice.", "excn": "细节值得核对两遍。", "lv": "L3", "cat": "c2"}, "f24": {"q": "Because of / Due to + 名词", "cn": "因为 / 由于……", "ex": "The flight was delayed due to bad weather.", "excn": "航班因恶劣天气延误了。", "lv": "L2", "cat": "c3"}, "f25": {"q": "That's why + 句子（结果）", "cn": "那就是为什么……（引出结果）", "ex": "That's why I got up late.", "excn": "那就是我起晚的原因。", "lv": "L2", "cat": "c3"}, "f26": {"q": "That's because + 句子（原因）", "cn": "那是因为……（引出原因）", "ex": "That's because it rained all night.", "excn": "那是因为下了一整夜雨。", "lv": "L2", "cat": "c3"}, "f27": {"q": "So that + 句子（目的）", "cn": "以便于 / 为了……", "ex": "I spoke slowly so that everyone could follow.", "excn": "我说得慢一些，好让大家都跟得上。", "lv": "L2", "cat": "c3"}, "f28": {"q": "Even though / Although + 句子", "cn": "虽然 / 尽管……（注意：后面不加 but）", "ex": "Even though it was raining, we went out.", "excn": "尽管下着雨，我们还是出门了。", "lv": "L3", "cat": "c3"}, "f29": {"q": "In spite of / Despite + 名词 / doing", "cn": "尽管……", "ex": "In spite of the heavy rain, we went out.", "excn": "尽管雨很大，我们还是出门了。", "lv": "L4", "cat": "c3"}, "f30": {"q": "Not only + A but also + B", "cn": "不仅……而且……", "ex": "Not only did he finish the work, but also he helped others.", "excn": "他不但完成了工作，还帮了别人。", "lv": "L3", "cat": "c3"}, "f31": {"q": "Either + A or + B", "cn": "要么……要么……", "ex": "Either you go or I go.", "excn": "要么你去，要么我去。", "lv": "L2", "cat": "c3"}, "f32": {"q": "Neither + A nor + B", "cn": "既不……也不……", "ex": "Neither the teacher nor the students were ready.", "excn": "老师和学生都没准备好。", "lv": "L3", "cat": "c3"}, "f33": {"q": "Instead of + 名词 / doing", "cn": "而不是……", "ex": "Instead of watching TV, we read together.", "excn": "我们没有看电视，而是一起读书。", "lv": "L3", "cat": "c3"}, "f34": {"q": "On the one hand, + A On the other hand, + B", "cn": "一方面……另一方面……", "ex": "On the one hand, it is cheap; on the other hand, it is slow.", "excn": "一方面它便宜，另一方面它慢。", "lv": "L4", "cat": "c3"}, "f35": {"q": "Compared with / to + 名词", "cn": "与……相比", "ex": "Compared with last year, sales have doubled.", "excn": "与去年相比，销量翻了一倍。", "lv": "L4", "cat": "c3"}, "f36": {"q": "In addition / Besides, + 句子", "cn": "此外……", "ex": "Besides, it is easy to carry.", "excn": "此外，它还便于携带。", "lv": "L2", "cat": "c3"}, "f37": {"q": "As a result, + 句子", "cn": "因此 / 结果……", "ex": "As a result, we finished early.", "excn": "因此，我们早早完成了。", "lv": "L2", "cat": "c3"}, "f38": {"q": "Could you tell me + 疑问词 + 陈述语序？", "cn": "您能告诉我……吗？", "ex": "Could you tell me where the station is?", "excn": "您能告诉我车站在哪儿吗？", "lv": "L3", "cat": "c4"}, "f39": {"q": "What do you mean by + 名词 / doing？", "cn": "你说的……是什么意思？", "ex": "What do you mean by \"as soon as possible\"?", "excn": "你说的「尽快」是什么意思？", "lv": "L2", "cat": "c4"}, "f40": {"q": "Do you mind if I + 句子？ / Would you mind + doing？", "cn": "你介意我……吗？", "ex": "Would you mind opening the window?", "excn": "你介意开一下窗吗？", "lv": "L3", "cat": "c4"}, "f41": {"q": "How come + 句子？", "cn": "怎么会……？（口语高频）", "ex": "How come you're so late?", "excn": "你怎么这么晚？", "lv": "L4", "cat": "c4"}, "f42": {"q": "What if + 句子？", "cn": "如果……怎么办？", "ex": "What if it rains tomorrow?", "excn": "万一明天下雨怎么办？", "lv": "L3", "cat": "c4"}, "f43": {"q": "Is it possible to + 动词原形？", "cn": "有可能……吗？", "ex": "Is it possible to finish today?", "excn": "今天有可能完成吗？", "lv": "L2", "cat": "c4"}, "f44": {"q": "Just to confirm, + 句子", "cn": "只是想确认一下……", "ex": "Just to confirm, the meeting is at ten.", "excn": "只是确认一下，会议是十点。", "lv": "L3", "cat": "c4"}, "f45": {"q": "Let me make sure I understand + 疑问词 + 陈述语序.", "cn": "让我确认一下我理解得对不对……", "ex": "Let me make sure I understand what you need.", "excn": "我确认一下我理解的对不对：您需要的是什么。", "lv": "L4", "cat": "c4"}, "f46": {"q": "How long does it take to + 动词原形？", "cn": "做……需要多久？", "ex": "How long does it take to get to school?", "excn": "到学校要多久？", "lv": "L2", "cat": "c4"}, "f47": {"q": "What's the difference between + A and B?", "cn": "A 和 B 有什么区别？", "ex": "What's the difference between these two words?", "excn": "这两个词有什么区别？", "lv": "L2", "cat": "c4"}, "f48": {"q": "Would you like to + 动词原形？", "cn": "你想……吗？", "ex": "Would you like to play with me?", "excn": "你想和我一起玩吗？", "lv": "L1", "cat": "c5"}, "f49": {"q": "Why don't you / we + 动词原形？", "cn": "为什么不……呢？（提建议）", "ex": "Why don't we read this book?", "excn": "我们读这本书怎么样？", "lv": "L1", "cat": "c5"}, "f50": {"q": "You'd better (not) + 动词原形", "cn": "你最好（不要）……", "ex": "You'd better take your umbrella.", "excn": "你最好带上雨伞。", "lv": "L2", "cat": "c5"}, "f51": {"q": "I was wondering if you could + 动词原形", "cn": "我想知道你是否能……（非常礼貌的请求）", "ex": "I was wondering if you could send me the file.", "excn": "不知您能否把文件发给我。", "lv": "L3", "cat": "c5"}, "f52": {"q": "I'd appreciate it if you could + 动词原形", "cn": "如果你能……我将不胜感激", "ex": "I'd appreciate it if you could reply by Friday.", "excn": "若您能在周五前回复，我将不胜感激。", "lv": "L4", "cat": "c5"}, "f53": {"q": "Would it be okay if + 句子？", "cn": "如果……可以吗？", "ex": "Would it be okay if I sat here?", "excn": "我坐这儿可以吗？", "lv": "L3", "cat": "c5"}, "f54": {"q": "Please feel free to + 动词原形", "cn": "请随时……", "ex": "Please feel free to ask any questions.", "excn": "有任何问题请随时问。", "lv": "L4", "cat": "c5"}, "f55": {"q": "Let me know if + 句子", "cn": "如果……请告诉我", "ex": "Let me know if you need help.", "excn": "需要帮忙就告诉我。", "lv": "L1", "cat": "c5"}, "f56": {"q": "Keep in mind that + 句子", "cn": "请记住……", "ex": "Keep in mind that the deadline is Friday.", "excn": "请记住截止时间是周五。", "lv": "L3", "cat": "c5"}, "f57": {"q": "Make sure (that) + 句子", "cn": "确保……", "ex": "Make sure you lock the door.", "excn": "确保把门锁好。", "lv": "L1", "cat": "c5"}, "f58": {"q": "If I were you, I would + 动词原形", "cn": "如果我是你，我会……", "ex": "If I were you, I would take the offer.", "excn": "如果我是你，我会接受这个机会。", "lv": "L5", "cat": "c6"}, "f59": {"q": "I wish I could / had + ...", "cn": "我希望我能 / 要是我有……就好了", "ex": "I wish I had more time.", "excn": "要是我有更多时间就好了。", "lv": "L5", "cat": "c6"}, "f60": {"q": "Should have done sth.", "cn": "本应该做某事（但没做）", "ex": "I should have checked the email earlier.", "excn": "我本该早点查那封邮件的。", "lv": "L5", "cat": "c6"}, "f61": {"q": "Could have done sth.", "cn": "本来可以做某事（但没做）", "ex": "You could have told me earlier.", "excn": "你本来可以早点告诉我的。", "lv": "L5", "cat": "c6"}, "f62": {"q": "Must have done sth.", "cn": "一定做了某事（对过去的肯定推测）", "ex": "He must have left already.", "excn": "他一定已经走了。", "lv": "L5", "cat": "c6"}, "f63": {"q": "Can't have done sth.", "cn": "不可能做了某事（对过去的否定推测）", "ex": "She can't have forgotten the meeting.", "excn": "她不可能忘了这场会议。", "lv": "L5", "cat": "c6"}, "f64": {"q": "The + 比较级..., the + 比较级...", "cn": "越……，越……", "ex": "The earlier we start, the sooner we finish.", "excn": "越早开始，越早结束。", "lv": "L2", "cat": "c7"}, "f65": {"q": "So + 形容词/副词 + that + 句子", "cn": "如此……以至于……", "ex": "It was so cold that we stayed inside.", "excn": "天太冷了，以至于我们待在屋里。", "lv": "L2", "cat": "c7"}, "f66": {"q": "Too + 形容词 + to do sth.", "cn": "太……而不能做某事", "ex": "The box is too heavy to carry.", "excn": "这个箱子太重了，搬不动。", "lv": "L2", "cat": "c7"}, "f67": {"q": "Not + 形容词 + enough to do sth.", "cn": "不够……去做某事", "ex": "The light is not bright enough to read by.", "excn": "光线不够亮，没法看书。", "lv": "L4", "cat": "c7"}, "f68": {"q": "It is + 被强调部分 + that + 其他", "cn": "正是……（强调句）", "ex": "It was John that fixed the machine.", "excn": "正是约翰修好了那台机器。", "lv": "L3", "cat": "c7"}, "f69": {"q": "As + 形容词/副词原级 + as + ...", "cn": "和……一样……", "ex": "This book is as interesting as that one.", "excn": "这本书和那本一样有趣。", "lv": "L2", "cat": "c7"}, "f70": {"q": "figure out + 难题 / 答案", "cn": "弄清楚 / 解决", "ex": "We need to figure out the cost.", "excn": "我们需要算清楚费用。", "lv": "L2", "cat": "c8"}, "f71": {"q": "work out + 问题 / 或单独用", "cn": "解决 / 进展顺利 / 健身", "ex": "Everything will work out.", "excn": "一切都会好起来的。", "lv": "L2", "cat": "c8"}, "f72": {"q": "come up with + 主意 / 方案", "cn": "想出（主意/方案）", "ex": "He came up with a good plan.", "excn": "他想出了一个好方案。", "lv": "L3", "cat": "c8"}, "f73": {"q": "look into + 问题 / 情况", "cn": "调查 / 研究", "ex": "I'll look into this issue today.", "excn": "我今天会调查一下这个问题。", "lv": "L2", "cat": "c8"}, "f74": {"q": "carry out + 测试 / 计划", "cn": "执行 / 开展", "ex": "They carried out a test.", "excn": "他们做了一项测试。", "lv": "L3", "cat": "c8"}, "f75": {"q": "follow up (on) + 邮件 / 事项", "cn": "跟进", "ex": "I'll follow up on your email.", "excn": "我会跟进您的邮件。", "lv": "L3", "cat": "c8"}, "f76": {"q": "run out of + 时间 / 物品", "cn": "用完 / 耗尽", "ex": "We ran out of time.", "excn": "我们时间用完了。", "lv": "L3", "cat": "c8"}, "f77": {"q": "get rid of + 杂物 / 习惯", "cn": "摆脱 / 去除", "ex": "It's hard to get rid of bad habits.", "excn": "改掉坏习惯很难。", "lv": "L3", "cat": "c8"}, "f78": {"q": "put off + 会议 / 任务", "cn": "推迟", "ex": "Let's put off the meeting.", "excn": "我们把会议推迟吧。", "lv": "L2", "cat": "c8"}, "f79": {"q": "take care of + 人 / 事", "cn": "处理 / 照顾", "ex": "I'll take care of it.", "excn": "我来处理。", "lv": "L1", "cat": "c8"}, "f80": {"q": "keep up with + 变化 / 进度", "cn": "跟上", "ex": "It's hard to keep up with the changes.", "excn": "很难跟上这些变化。", "lv": "L2", "cat": "c8"}, "f81": {"q": "get along with + 人", "cn": "与……相处", "ex": "She gets along well with everyone.", "excn": "她和所有人都相处得很好。", "lv": "L2", "cat": "c8"}, "f82": {"q": "deal with + 问题 / 压力", "cn": "处理 / 应对", "ex": "How do you deal with stress?", "excn": "你怎么应对压力？", "lv": "L1", "cat": "c8"}, "f83": {"q": "find out + 真相 / 答案", "cn": "查明 / 发现", "ex": "I want to find out the truth.", "excn": "我想查明真相。", "lv": "L1", "cat": "c8"}}, "ipa": {"/iː/": {"tip": "嘴角自然微展，舌尖抵下齿，长音拉足", "ex": "see, me, tea", "c": "单元音·前"}, "/ɪ/": {"tip": "嘴微张，舌位比 /iː/ 略低且靠后，肌肉放松短促", "ex": "sit, pig, big", "c": "单元音·前"}, "/e/": {"tip": "上下齿间可容一指，嘴角微咧，短音", "ex": "bed, pen, egg", "c": "单元音·前"}, "/æ/": {"tip": "下巴明显打开，嘴角向两侧拉开，短音", "ex": "cat, bag, map", "c": "单元音·前"}, "/ɜː/": {"tip": "舌身平放，嘴微张，长音", "ex": "bird, her, work", "c": "单元音·中"}, "/ə/": {"tip": "最放松的弱读音，短促轻读", "ex": "about, teacher, sofa", "c": "单元音·中"}, "/ʌ/": {"tip": "嘴张开，舌身放低，短促有力", "ex": "cup, bus, love", "c": "单元音·中"}, "/ɑː/": {"tip": "嘴张大，舌头后缩，发长音", "ex": "car, father, park", "c": "单元音·后"}, "/ɒ/": {"tip": "嘴张圆，短音", "ex": "hot, dog, box", "c": "单元音·后"}, "/ɔː/": {"tip": "嘴唇收圆突出，长音", "ex": "door, saw, ball", "c": "单元音·后"}, "/ʊ/": {"tip": "嘴唇略收圆，短促放松", "ex": "book, good, put", "c": "单元音·后"}, "/uː/": {"tip": "嘴唇收得很圆并向前突出，长音", "ex": "zoo, food, blue", "c": "单元音·后"}, "/eɪ/": {"tip": "从 /e/ 滑向 /ɪ/，前重后轻，类似字母 A", "ex": "day, cake, rain", "c": "双元音·合口"}, "/aɪ/": {"tip": "从 /a/ 滑向 /ɪ/，前重后轻，类似字母 I", "ex": "by, bike, kite", "c": "双元音·合口"}, "/ɔɪ/": {"tip": "从 /ɔ/ 滑向 /ɪ/", "ex": "boy, toy, coin", "c": "双元音·合口"}, "/əʊ/": {"tip": "从 /ə/ 滑向 /ʊ/", "ex": "go, home, boat", "c": "双元音·合口"}, "/aʊ/": {"tip": "从 /a/ 滑向 /ʊ/", "ex": "how, now, house", "c": "双元音·合口"}, "/ɪə/": {"tip": "从 /ɪ/ 滑向 /ə/", "ex": "ear, here, deer", "c": "双元音·集中"}, "/eə/": {"tip": "从 /e/ 滑向 /ə/", "ex": "air, hair, pear", "c": "双元音·集中"}, "/ʊə/": {"tip": "从 /ʊ/ 滑向 /ə/", "ex": "poor, tour, sure", "c": "双元音·集中"}, "/p/": {"tip": "送气、无 /ə/ 尾；/s/ 后（spin）不送气", "ex": "pig, pen", "c": "爆破音"}, "/b/": {"tip": "手放喉部验振动", "ex": "big, bed", "c": "爆破音"}, "/t/": {"tip": "舌尖弹上齿龈；词中常闪音化（美式 better）", "ex": "tea, top", "c": "爆破音"}, "/d/": {"tip": "不送气", "ex": "dog, day", "c": "爆破音"}, "/k/": {"tip": "c 在 e/i/y 前软读 /s/（city/face）属后续规则", "ex": "cat, key", "c": "爆破音"}, "/g/": {"tip": "g 在 e/i/y 前常软读 /dʒ/（giraffe/age）属后续规则", "ex": "go, get", "c": "爆破音"}, "/f/": {"tip": "唇齿轻咬，气流持续；ph 表 /f/ 属后续字素", "ex": "fish, five", "c": "摩擦音"}, "/v/": {"tip": "切忌读成 /w/ 或 /b/", "ex": "van, love", "c": "摩擦音"}, "/θ/": {"tip": "舌尖轻触上下齿背，不卷舌成 /s/", "ex": "think, three", "c": "摩擦音"}, "/ð/": {"tip": "与 /θ/ 同形，先听辨再发音", "ex": "this, that", "c": "摩擦音"}, "/s/": {"tip": "舌尖近齿龈后；s 在词尾/元音间读 /z/ 属后续规则", "ex": "sun, see", "c": "摩擦音"}, "/z/": {"tip": "声带振动明显", "ex": "zoo, zip", "c": "摩擦音"}, "/ʃ/": {"tip": "双唇略前突，舌身后收；she 在 W1 tricky", "ex": "she, fish", "c": "摩擦音"}, "/ʒ/": {"tip": "原 44 音标引擎补齐项；启蒙词表几乎不出现，仅音标认知，不进 W1–W14", "ex": "measure, vision", "c": "摩擦音"}, "/h/": {"tip": "喉部轻送气，不摩擦过度", "ex": "hat, hello", "c": "摩擦音"}, "/tʃ/": {"tip": "先爆破立即转摩擦，不插 /ə/", "ex": "chair, watch", "c": "破擦音"}, "/dʒ/": {"tip": "声带振动", "ex": "jump, gem", "c": "破擦音"}, "/tr/": {"tip": "国内 48 音标口径列入；语音学上是 /t/+/r/ 连缀，一口气不插 /ə/；GPC 后置", "ex": "tree, train", "c": "破擦/连缀"}, "/dr/": {"tip": "同上，/d/+/r/ 连缀，GPC 后置", "ex": "dress, drum", "c": "破擦/连缀"}, "/ts/": {"tip": "同上，/t/+/s/ 词尾连缀，GPC 后置", "ex": "cats, hats", "c": "破擦/连缀"}, "/dz/": {"tip": "同上，/d/+/z/ 词尾连缀，GPC 后置", "ex": "beds, hands", "c": "破擦/连缀"}, "/m/": {"tip": "双唇闭合，鼻腔共鸣", "ex": "map", "c": "鼻音"}, "/n/": {"tip": "舌尖抵上齿龈，嘴微张", "ex": "net", "c": "鼻音"}, "/ŋ/": {"tip": "舌根抬软腭，别读成 /n/ 或 /ŋg/", "ex": "sing, ng", "c": "鼻音"}, "/l/": {"tip": "词首清晰音、词尾模糊音（ball 不要发成「欧」）", "ex": "leg, ball", "c": "舌侧音"}, "/r/": {"tip": "舌尖卷近上齿龈后不接触；美式卷舌更强", "ex": "red, run", "c": "近音"}, "/j/": {"tip": "舌面抬向硬腭，快速滑向元音", "ex": "yes, yellow", "c": "半元音"}, "/w/": {"tip": "双唇收圆，快速滑向元音；wh 在 o 前 /h/ 属后续规则", "ex": "water, window", "c": "半元音"}}, "mnemonics": {"s": {"word": "snake", "cn": "蛇", "emoji": "🐍", "p": "/s/"}, "a": {"word": "ant", "cn": "蚂蚁", "emoji": "🐜", "p": "/æ/"}, "t": {"word": "tiger", "cn": "老虎", "emoji": "🐯", "p": "/t/"}, "i": {"word": "ink", "cn": "墨水", "emoji": "🖊️", "p": "/ɪ/"}, "p": {"word": "pig", "cn": "猪", "emoji": "🐷", "p": "/p/"}, "n": {"word": "net", "cn": "网", "emoji": "🕸️", "p": "/n/"}, "c": {"word": "cat", "cn": "猫", "emoji": "🐱", "p": "/k/"}, "k": {"word": "kite", "cn": "风筝", "emoji": "🪁", "p": "/k/"}, "b": {"word": "ball", "cn": "球", "emoji": "⚽", "p": "/b/"}, "h": {"word": "hat", "cn": "帽子", "emoji": "🎩", "p": "/h/"}, "m": {"word": "monkey", "cn": "猴子", "emoji": "🐵", "p": "/m/"}, "r": {"word": "rabbit", "cn": "兔子", "emoji": "🐰", "p": "/r/"}, "f": {"word": "fish", "cn": "鱼", "emoji": "🐟", "p": "/f/"}, "v": {"word": "van", "cn": "面包车", "emoji": "🚐", "p": "/v/"}, "g": {"word": "goat", "cn": "山羊", "emoji": "🐐", "p": "/g/"}, "l": {"word": "leg", "cn": "腿", "emoji": "🦵", "p": "/l/"}, "w": {"word": "worm", "cn": "虫", "emoji": "🪱", "p": "/w/"}, "d": {"word": "dog", "cn": "狗", "emoji": "🐶", "p": "/d/"}, "e": {"word": "egg", "cn": "蛋", "emoji": "🥚", "p": "/e/"}}};</script>
+<script>
+var E = window.EnglishUpProfile;
+var UNITS = E.UNITS, IDX = INDEX;
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function say(t){if(window.EnglishUpVoice)window.EnglishUpVoice.speak(t);}
+function unitName(u){return (UNITS[u]&&UNITS[u].name)||u;}
+function labelOf(r){
+  var x = (IDX[r.unit]||{})[r.id];
+  if(r.unit==='topic'||r.unit==='phonics') return (x&&x.cn) ? r.id+' · '+x.cn : r.id;
+  if(r.unit==='frames') return x ? x.q : r.id;
+  if(r.unit==='ipa') return r.id + (x&&x.ex?' · '+x.ex:'');
+  if(r.unit==='mnemonics') return x ? r.id+' → '+x.word+' '+x.cn : r.id;
+  return r.label || r.id;
+}
+function dueTag(due){
+  var d = E.diffDays(due, E.today());
+  if(d<0) return '<span class="tag over">逾期 '+(-d)+' 天</span>';
+  if(d===0) return '<span class="tag today">今日到期</span>';
+  return '<span class="tag future">'+d+' 天后</span>';
+}
+function pool(unit){
+  var o = IDX[unit]||{}, a = [];
+  for(var k in o) if(Object.prototype.hasOwnProperty.call(o,k)) a.push(k);
+  return a;
+}
+
+function renderProfiles(){
+  var cur = E.current(), list = E.list(), s = E.stats();
+  $('profiles').innerHTML = list.map(function(p){
+    var arr = E.dueList({pid:p.id}), n = arr.length;
+    return '<div class="pcard'+(p.id===cur?' on':'')+'" data-pid="'+esc(p.id)+'">'
+      + '<div class="nm">'+(p.tier==='adult'?'🧑':'👧')+' '+esc(p.name)+(p.id===cur?' <span style="font-size:11px;color:#2563eb">当前</span>':'')+'</div>'
+      + '<div class="meta">建于 '+esc(p.created||'-')+' · 待复习 '+n+' 项</div>'
+      + (p.id===cur?'':'<div class="acts"><button class="btn" type="button" data-act="go" data-pid="'+esc(p.id)+'">切换到此档案</button>'
+        + '<button class="btn" type="button" data-act="ren" data-pid="'+esc(p.id)+'">改名</button>'
+        + (p.id==='default'?'':'<button class="btn danger" type="button" data-act="del" data-pid="'+esc(p.id)+'">删除</button>')+'</div>')
+      + '</div>';
+  }).join('');
+  $('cur-name').textContent = (E.currentProfile().tier==='adult'?'🧑 ':'👧 ')+E.currentProfile().name;
+  $('s-total').textContent = s.total;
+  $('s-due').textContent = s.due;
+  $('s-over').textContent = s.overdue;
+  $('s-today').textContent = s.learnedToday;
+}
+$('profiles').addEventListener('click',function(e){
+  var b = e.target.closest('button[data-act]');
+  if(b){
+    var pid=b.getAttribute('data-pid'), act=b.getAttribute('data-act');
+    if(act==='go'){ if(E.switchTo(pid)) location.reload(); }
+    else if(act==='ren'){ var n=prompt('新名字：',E.list().filter(function(x){return x.id===pid;})[0].name); if(E.rename(pid,n)) renderProfiles(); }
+    else if(act==='del'){ if(confirm('删除这个档案和它全部记录？此操作不可撤销。')&&E.remove(pid)) location.reload(); }
+    return;
+  }
+  var c = e.target.closest('.pcard');
+  if(c){ var id=c.getAttribute('data-pid'); if(id&&id!==E.current()&&E.switchTo(id)) location.reload(); }
+});
+$('add-profile').onclick=function(){
+  var name=prompt('新使用者的名字（例如：妹妹 / 爸爸）：',''); if(!name)return;
+  var tier=confirm('这是成人档案吗？\n确定 = 🧑 成人（默认全量）\n取消 = 👧 儿童（默认分级）')?'adult':'kid';
+  var p=E.create(name,tier); if(p)location.reload();
+};
+$('export-btn').onclick=function(){
+  var blob=new Blob([E.exportData()],{type:'application/json;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='english-up-backup-'+E.today()+'.json';a.click();
+};
+$('import-btn').onclick=function(){$('import-file').click();};
+$('import-file').onchange=function(e){
+  var f=e.target.files[0]; if(!f)return;
+  var r=new FileReader();r.onload=function(){var n=E.importData(r.result);alert('导入完成，新增 '+n+' 个档案。');location.reload();};
+  r.readAsText(f,'utf-8');
+};
+
+var unitFilter='all';
+function renderDue(){
+  var all=E.dueList();
+  if(unitFilter!=='all')all=all.filter(function(r){return r.unit===unitFilter;});
+  $('due-count').textContent=all.length;
+  if(!all.length){$('due-table').innerHTML='<div class="empty">🎉 今天没有到期项。去任一学习页点读打卡，明天会自动出现在这里。</div>';return;}
+  var h='<table><thead><tr><th>状态</th><th>单元</th><th>内容</th><th>间隔</th><th>学习 / 错次</th><th>操作</th></tr></thead><tbody>';
+  all.slice(0,200).forEach(function(r){
+    var step=E.STEPS[Math.min(Math.max(r.step||0,0),E.STEPS.length-1)];
+    h+='<tr><td>'+dueTag(r.due)+'</td><td>'+esc(unitName(r.unit))+'</td><td><b>'+esc(labelOf(r))+'</b></td>'
+      +'<td>'+step+' 天</td><td>'+(r.reps||0)+' / '+(r.lapses||0)+'</td>'
+      +'<td><button class="btn" type="button" data-say="'+esc(r.unit==='frames'?((IDX.frames[r.id]||{}).ex||r.id):r.id)+'">🔊</button> '
+      +'<button class="btn" type="button" data-put="'+esc(r.unit)+'::'+esc(r.id)+'">去学习页</button></td></tr>';
+  });
+  h+='</tbody></table>';
+  $('due-table').innerHTML=h;
+}
+$('unit-filter').onchange=function(){unitFilter=this.value;renderDue();};
+$('due-table').addEventListener('click',function(e){
+  var s=e.target.closest('[data-say]'); if(s){say(s.getAttribute('data-say'));return;}
+  var p=e.target.closest('[data-put]'); if(p){
+    var k=p.getAttribute('data-put').split('::'), u=UNITS[k[0]], q=(IDX[k[0]]||{})[k[1]];
+    if(u) location.href=u.page;
+    if(q&&q.ex) setTimeout(function(){say(q.ex);},600);
+  }
+});
+
+// ── 主动提取小测 ──
+var quiz=[], qi=0, qRight=0, qWrong=0, qLock=false;
+function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function choices(unit, correct, field){
+  var p=pool(unit).filter(function(x){return x!==correct;});
+  if(field==='cn') p=p.filter(function(x){return (IDX[unit][x]||{}).cn;});
+  var out=shuffle(p).slice(0,3); out.push(correct); return shuffle(out);
+}
+function showQ(){
+  qLock=false;$('fb').textContent='';
+  if(qi>=quiz.length){
+    $('qbox').innerHTML='<div class="empty">✅ 本轮完成：答对 <b>'+qRight+'</b> · 答错 <b>'+qWrong+'</b>。下次到期日已按记忆曲线更新。</div>'
+      +'<div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" type="button" id="again">再来一轮</button></div>';
+    $('again').onclick=startQuiz;renderProfiles();renderDue();return;
+  }
+  var r=quiz[qi], x=(IDX[r.unit]||{})[r.id], h='';
+  $('qprog').textContent='第 '+(qi+1)+' / '+quiz.length+' 题 · '+unitName(r.unit);
+  if(r.unit==='topic'||r.unit==='phonics'){
+    h='<div class="qt">'+(x&&x.emoji?x.emoji+' ':'')+esc((x&&x.cn)||r.id)+'</div>'
+      +'<div class="qc">看中文说出英文，再选出对应词（答完自动朗读核对）</div>';
+    if(x&&x.cn){
+      var opts=choices(r.unit,r.id,'cn');
+      h+='<div class="opts">'+opts.map(function(k){return '<button type="button" data-ans="'+esc(k)+'">'+esc(k)+'</button>';}).join('')+'</div>';
+    }else{
+      h+='<div class="opts"><button type="button" data-self="1">✅ 我说对了</button><button type="button" data-self="0">❌ 没想起来</button></div>';
+    }
+  }else if(r.unit==='frames'){
+    h='<div class="qt">'+esc((x&&x.cn)||r.label)+'</div><div class="qc">选出最匹配的高频句式骨架</div>';
+    var opts2=choices('frames',r.id);
+    h+='<div class="opts">'+opts2.map(function(k){return '<button type="button" data-ans="'+esc(k)+'">'+esc((IDX.frames[k]||{}).q||k)+'</button>';}).join('')+'</div>';
+  }else if(r.unit==='ipa'){
+    h='<div class="qt">'+esc(r.id)+'</div><div class="qc">'+(x?esc(x.tip):'回忆这个音标')+'</div>'
+      +'<div class="row" style="margin-bottom:10px"><button class="btn" type="button" id="qspeak">🔊 听纯音核对</button></div>'
+      +'<div class="opts"><button type="button" data-self="1">✅ 我能准确读出</button><button type="button" data-self="0">❌ 需要再练</button></div>';
+  }else{
+    h='<div class="qt">'+esc(r.id)+'</div><div class="qc">'+(x?'字母 '+esc(r.id)+' 的助记词是什么？':'回忆这个字母的助记词')+'</div>'
+      +'<div class="opts"><button type="button" data-self="1">✅ 我说对了</button><button type="button" data-self="0">❌ 没想起来</button></div>';
+  }
+  $('qbox').innerHTML=h;
+  if($('qspeak'))$('qspeak').onclick=function(){
+    if(r.unit==='ipa'&&window.EnglishUpPhoneme)window.EnglishUpPhoneme.play(r.id);
+    else say((x&&x.ex)||r.id);
+  };
+}
+function answer(ok, correctKey){
+  if(qLock)return;qLock=true;
+  var r=quiz[qi], x=(IDX[r.unit]||{})[r.id];
+  E.grade(r.unit,r.id,ok);
+  if(ok){qRight++;}else{qWrong++;}
+  var btns=$('qbox').querySelectorAll('.opts button');
+  Array.prototype.forEach.call(btns,function(b){
+    if(correctKey&&b.getAttribute('data-ans')===correctKey)b.className='right';
+    else if(!ok&&b.getAttribute('data-self')==='0')b.className='wrong';
+  });
+  var next=E.get('review-v1',{})[r.unit+'::'+r.id];
+  $('fb').innerHTML=(ok?'✅ 答对':'❌ 再记一次')+' · 正确答案 <b>'+esc(r.unit==='frames'?((x&&x.q)||r.id):r.id)+'</b>'
+    +(x&&x.cn?'（'+esc(x.cn)+'）':'')+' · 下次复习 <b>'+esc(next?next.due:'-')+'</b>';
+  if(r.unit==='ipa'&&window.EnglishUpPhoneme)window.EnglishUpPhoneme.play(r.id);
+  else say(r.unit==='frames'?((x&&x.ex)||r.id):r.id);
+  qi++;
+  setTimeout(showQ, ok?650:1300);
+}
+$('qbox').addEventListener('click',function(e){
+  var a=e.target.closest('[data-ans]');
+  if(a){var key=a.getAttribute('data-ans');answer(key===quiz[qi].id,key);return;}
+  var s=e.target.closest('[data-self]');
+  if(s){answer(s.getAttribute('data-self')==='1','');}
+});
+function startQuiz(){
+  var due=E.dueList();
+  if(!due.length){$('qbox').innerHTML='<div class="empty">今天没有到期项，先去学习页点读打卡吧。</div>';return;}
+  quiz=shuffle(due).slice(0,20);qi=0;qRight=0;qWrong=0;showQ();
+}
+$('start-quiz').onclick=startQuiz;
+
+// ── 提醒：浏览器通知 / .ics 日历 / 复制清单 ──
+$('notify-btn').onclick=function(){
+  if(!('Notification' in window)){alert('当前浏览器不支持桌面通知，建议用「导出复习日历」到手机日历提醒。');return;}
+  Notification.requestPermission().then(function(p){
+    if(p!=='granted'){alert('未获得通知权限；可改用「导出复习日历」定时提醒。');return;}
+    var s=E.stats();
+    new Notification('英语复习提醒 · '+E.currentProfile().name,{
+      body: s.due?('今日有 '+s.due+' 项待复习，其中逾期 '+s.overdue+' 项'):'今日已清空，继续保持！'
+    });
+    alert('已开启。注意：纯离线页面仅在打开时提醒；要手机定时提醒请点「导出复习日历」。');
+  });
+};
+$('ics-btn').onclick=function(){
+  var all=E.get('review-v1',{}), byDay={}, t=E.today(), end=E.addDays(t,60);
+  for(var k in all) if(Object.prototype.hasOwnProperty.call(all,k)){
+    var r=all[k]; if(r.due&&r.due>=t&&r.due<=end) byDay[r.due]=(byDay[r.due]||0)+1;
+  }
+  var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//english-up//review//ZH','CALSCALE:GREGORIAN'];
+  for(var d in byDay) if(Object.prototype.hasOwnProperty.call(byDay,d)){
+    var ds=d.replace(/-/g,''), de=E.addDays(d,1).replace(/-/g,'');
+    lines.push('BEGIN:VEVENT','UID:eu-review-'+ds+'@english-up.local','DTSTAMP:'+ds+'T000000Z',
+      'DTSTART;VALUE=DATE:'+ds,'DTEND;VALUE=DATE:'+de,
+      'SUMMARY:英语复习 · 今日 '+byDay[d]+' 项（'+E.currentProfile().name+'）',
+      'DESCRIPTION:打开 kids-week1/review-hub.html 完成今日主动提取复习',
+      'BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:今日英语复习','END:VALARM','END:VEVENT');
+  }
+  lines.push('END:VCALENDAR');
+  var blob=new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='english-up-review.ics';a.click();
+  alert('已导出 '+Object.keys(byDay).length+' 天复习日程，把它导入手机/电脑日历即可定时提醒。');
+};
+$('copy-btn').onclick=function(){
+  var due=E.dueList(), s=E.currentProfile().name;
+  var txt='【英语复习 · '+s+' · '+E.today()+'】待复习 '+due.length+' 项\n'
+    +due.slice(0,30).map(function(r,i){return (i+1)+'. ['+unitName(r.unit)+'] '+labelOf(r);}).join('\n');
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){alert('今日清单已复制。');});}
+  else {var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('今日清单已复制。');}
+};
+
+renderProfiles();renderDue();
+</script>
+<script>EnglishUpVoice.mount('.wrap', {sample:'I see a rabbit.'});</script>
+</body></html>

@@ -2,6 +2,7 @@
 // 负责：XP、连续学习天数(连击)、已学词卡(SRS)、测验最佳分、关卡进度、7天日历
 // 支持：导出 / 导入（备份迁移）、重置
 import { ref } from 'vue'
+import type { GpcMasteryState } from './useGpcMastery'
 
 const STORAGE_KEY = 'english-up-progress-v1'
 
@@ -24,6 +25,8 @@ export interface ProgressState {
   levelProgress: Record<string, number>
   drillsDone: number
   createdAt: string
+  // ⑤ 字素级掌握度（错词归因到具体 GPC + ⑥ 字母助记渐隐），由 useGpcMastery 读写
+  gpcMastery?: GpcMasteryState
 }
 
 function todayStr(d = new Date()): string {
@@ -202,6 +205,7 @@ export function useProgress() {
 
   return {
     state,
+    persist: save, // 供 useGpcMastery 等外部 composable 写入同一份进度
     recordStudyToday,
     addXp,
     ensureCard,

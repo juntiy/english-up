@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "name": "letter-embedded picture mnemonics (W1-W4)",
+    "basis": "angspos/fade-readers（字母画成以它开头的东西、图片随会读而淡出）+ Ehri (2014) letter-embedded picture mnemonics",
+    "coverage": "只覆盖 gpc-scope.json 中 W1-W4 已引入的 19 个字素；后续周次按同一字段追加",
+    "rule": "助记词只用于建立 形→音 的联想，绝不作为拼读材料或进入白名单／验收词（多数助记词本身含未学 GPC）。",
+    "fade_source": "mnemonic-fade-rules.json",
+    "svg_dir": "assets/mnemonics/"
+  },
+  "items": [
+    {"g": "s", "p": "/s/", "w": 1, "word": "snake", "cn": "蛇", "emoji": "🐍", "shape": "蛇身沿 s 的曲线盘绕，蛇头贴在起笔处", "tone": "consonant"},
+    {"g": "a", "p": "/æ/", "w": 1, "word": "ant", "cn": "蚂蚁", "emoji": "🐜", "shape": "蚂蚁爬在 a 的圆肚里", "tone": "vowel"},
+    {"g": "t", "p": "/t/", "w": 1, "word": "tiger", "cn": "老虎", "emoji": "🐯", "shape": "虎纹填进 t 的竖与横", "tone": "consonant"},
+    {"g": "i", "p": "/ɪ/", "w": 1, "word": "ink", "cn": "墨水", "emoji": "🖊️", "shape": "墨滴挂在 i 的点上，笔身作竖", "tone": "vowel"},
+    {"g": "p", "p": "/p/", "w": 1, "word": "pig", "cn": "猪", "emoji": "🐷", "shape": "猪鼻子填进 p 的圆肚", "tone": "consonant"},
+    {"g": "n", "p": "/n/", "w": 1, "word": "net", "cn": "网", "emoji": "🕸️", "shape": "网格铺在 n 的拱洞里", "tone": "consonant"},
+    {"g": "c", "p": "/k/", "w": 1, "word": "cat", "cn": "猫", "emoji": "🐱", "shape": "猫脸嵌在 c 的开口处", "tone": "consonant"},
+    {"g": "k", "p": "/k/", "w": 1, "word": "kite", "cn": "风筝", "emoji": "🪁", "shape": "风筝线沿 k 的斜腿", "tone": "consonant"},
+    {"g": "b", "p": "/b/", "w": 1, "word": "ball", "cn": "球", "emoji": "⚽", "shape": "球正好是 b 的圆肚", "tone": "consonant"},
+    {"g": "h", "p": "/h/", "w": 1, "word": "hat", "cn": "帽子", "emoji": "🎩", "shape": "帽子扣在 h 的竖顶", "tone": "consonant"},
+    {"g": "m", "p": "/m/", "w": 1, "word": "monkey", "cn": "猴子", "emoji": "🐵", "shape": "猴脸嵌进 m 的双拱", "tone": "consonant"},
+    {"g": "r", "p": "/r/", "w": 1, "word": "rabbit", "cn": "兔子", "emoji": "🐰", "shape": "兔耳从 r 的右上角探出", "tone": "consonant"},
+    {"g": "f", "p": "/f/", "w": 1, "word": "fish", "cn": "鱼", "emoji": "🐟", "shape": "鱼身沿 f 的竖游过", "tone": "consonant"},
+    {"g": "v", "p": "/v/", "w": 1, "word": "van", "cn": "面包车", "emoji": "🚐", "shape": "车身卡在 v 的尖底里", "tone": "consonant"},
+    {"g": "g", "p": "/g/", "w": 2, "word": "goat", "cn": "山羊", "emoji": "🐐", "shape": "羊角卷进 g 的尾巴", "tone": "consonant"},
+    {"g": "l", "p": "/l/", "w": 2, "word": "leg", "cn": "腿", "emoji": "🦵", "shape": "腿与 l 的竖重合", "tone": "consonant"},
+    {"g": "w", "p": "/w/", "w": 2, "word": "worm", "cn": "虫", "emoji": "🪱", "shape": "虫身沿 w 的锯齿起伏", "tone": "consonant"},
+    {"g": "d", "p": "/d/", "w": 3, "word": "dog", "cn": "狗", "emoji": "🐶", "shape": "狗头贴着 d 的圆肚", "tone": "consonant"},
+    {"g": "e", "p": "/e/", "w": 3, "word": "egg", "cn": "蛋", "emoji": "🥚", "shape": "蛋形填进 e 的开口", "tone": "vowel"}
+  ]
+}

@@ -6,12 +6,29 @@ export default defineConfig({
   title: 'english-up',
   description: '一份面向中文母语者的可操作英语进阶系统',
   lang: 'zh-CN',
+  // 少儿点读发音设置：女声优先、默认慢速；与 kids-week1/data/english-up-voice.js 同源
+  head: [['script', { src: '/english-up/english-up-voice.js' }]],
   themeConfig: {
     nav: [
       { text: '学习中心', link: '/' },
       { text: '课程', link: '/levels/l0/overview' },
       { text: '路线图', link: '/guide/roadmap' },
       { text: '词族卡 Demo', link: '/demo/word-family' },
+      {
+        text: '少儿工具箱',
+        items: [
+          { text: '工具箱总览（七个入口）', link: '/kids/labs' },
+          { text: '🗣️ 逐字发音技巧', link: '/labs/articulation-demo.html' },
+          { text: '🔊 48 音标 × 拼读对照', link: '/labs/ipa48-demo.html' },
+          { text: '🖼️ 字母嵌入助记', link: '/labs/mnemonics-demo.html' },
+          { text: '🔤 自然拼读核心词', link: '/labs/phonics-reader.html' },
+          { text: '🌈 小学全量主题词 904', link: '/labs/topic-spreads-demo.html' },
+          { text: '🧩 高频句式 83 条', link: '/labs/sentence-frames.html' },
+          { text: '📅 多档案复习中心', link: '/labs/review-hub.html' },
+          { text: '站内 · 字母助记卡', link: '/kids/mnemonics' },
+          { text: '站内 · 主题视觉跨页', link: '/kids/topics' },
+        ],
+      },
     ],
     sidebar: [
       {
@@ -71,6 +88,21 @@ export default defineConfig({
         items: [
           { text: '每日打卡 Day 1', link: '/drills/day-001' },
           { text: '词族卡 Demo', link: '/demo/word-family' },
+        ],
+      },
+      {
+        text: '少儿工具箱',
+        items: [
+          { text: '总览与用法', link: '/kids/labs' },
+          { text: '🗣️ 逐字发音技巧', link: '/labs/articulation-demo.html' },
+          { text: '🔊 48 音标 × 拼读对照', link: '/labs/ipa48-demo.html' },
+          { text: '🖼️ 字母嵌入助记', link: '/labs/mnemonics-demo.html' },
+          { text: '🔤 自然拼读核心词', link: '/labs/phonics-reader.html' },
+          { text: '🌈 小学全量主题词 904', link: '/labs/topic-spreads-demo.html' },
+          { text: '🧩 高频句式 83 条', link: '/labs/sentence-frames.html' },
+          { text: '📅 多档案复习中心', link: '/labs/review-hub.html' },
+          { text: '站内 · 字母助记卡', link: '/kids/mnemonics' },
+          { text: '站内 · 主题视觉跨页', link: '/kids/topics' },
         ],
       },
     ],

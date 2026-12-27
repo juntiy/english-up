@@ -1,0 +1,761 @@
+{
+  "meta": {
+    "name": "kids-week1 GPC scope and sequence",
+    "version": "2.0",
+    "basis": "Jolly Phonics 42 音七组顺序 + 本项目 WEEKS 排期；参考英国 DfE reading framework 的资源必须匹配 GPC 顺序要求；第 1 周口头周依据人教 PEP 预备级视听说定位",
+    "rule": "任何教学文本（例句、框架、白名单、验收词、卡片例句）的每个词，只允许包含 w <= 当周的 GPC。绝不为了通过检查放宽已学音，只能改写文本。",
+    "tricky_note": "整体认读高频词允许提前出现，但必须标出其中「未学/不规则」的字素，且不得进入解码验收词表。依据 Ehri 正字法映射：把词拆成可解码部分 + 需记忆部分，而不是当整词照片背。",
+    "pseudo_note": "假词（符合已学 GPC 但不是真词）用于测解码能力而非词汇量，参考 phonicorn 的 is-made-up 字段。第 1 周的 tas/fip/vam 在听说周只作「口头音素合成」素材，不写不拼；第 2 周起进入书面假词小测。",
+    "sources": [
+      "Jolly Phonics 42 letter sounds, 7 groups (官方家长/教师指南)",
+      "DfE The reading framework (2023): fidelity to the programme's GPC order",
+      "Ehri (2014) Orthographic Mapping, Scientific Studies of Reading 18:1",
+      "finereli/yarareads: npm run check 按发音逐词校验可解码性"
+    ],
+    "calendar_note": "日历第 1 周为口头音素意识周：只听音、看图认读、做音素游戏，不出现字母拼写、不拆词、不组词。w=1 的 14 个 GPC 在该周以「口头音素」形式接触，字母与解码文本从日历第 2 周开始。因此 GPC 引入周比对应词族教学周早 1 周，门禁不会出现「未学音」。依据：浙江人教 PEP 预备级以视听说为主、不以拼写为重点；Ehri 前字母阶段；11-从认读到类比组词的时点.md。"
+  },
+  "weeks": [
+    {
+      "w": 1,
+      "families": [],
+      "jolly": 1,
+      "new_gpc": [
+        "s",
+        "a",
+        "t",
+        "i",
+        "p",
+        "n",
+        "c",
+        "k",
+        "b",
+        "h",
+        "m",
+        "r",
+        "f",
+        "v"
+      ],
+      "focus": "听说起步周 · 口头音素意识（只听音、不出现字母、不拼读、不组词）",
+      "mode": "oral"
+    },
+    {
+      "w": 2,
+      "families": [
+        "-at",
+        "-an"
+      ],
+      "jolly": 2,
+      "new_gpc": [
+        "g",
+        "l",
+        "w"
+      ],
+      "focus": "短元音 /æ/ · SATPIN 首组 + 常用辅音",
+      "mode": "decode"
+    },
+    {
+      "w": 3,
+      "families": [
+        "-ap",
+        "-ag"
+      ],
+      "jolly": 2,
+      "new_gpc": [
+        "d",
+        "e"
+      ],
+      "focus": "短元音 /æ/ 巩固 · 词尾 /p/ 与 /g/ 分辨",
+      "mode": "decode"
+    },
+    {
+      "w": 4,
+      "families": [
+        "-et",
+        "-en"
+      ],
+      "jolly": 3,
+      "new_gpc": [],
+      "focus": "新短元音 /e/ · 与 /æ/ 做最小对立对",
+      "mode": "decode"
+    },
+    {
+      "w": 5,
+      "families": [
+        "-it",
+        "-ig"
+      ],
+      "jolly": 3,
+      "new_gpc": [
+        "o"
+      ],
+      "focus": "短元音 /ɪ/ 集中巩固 · 三短元音 /æ/ /e/ /ɪ/ 合流分辨",
+      "mode": "decode"
+    },
+    {
+      "w": 6,
+      "families": [
+        "-ot",
+        "-op"
+      ],
+      "jolly": 3,
+      "new_gpc": [
+        "u"
+      ],
+      "focus": "短元音 /ɒ/",
+      "mode": "decode"
+    },
+    {
+      "w": 7,
+      "families": [
+        "-ug",
+        "-un"
+      ],
+      "jolly": 4,
+      "new_gpc": [
+        "ee"
+      ],
+      "focus": "短元音 /ʌ/（五个短元音集齐）",
+      "mode": "decode"
+    },
+    {
+      "w": 8,
+      "families": [
+        "-ee",
+        "-eep"
+      ],
+      "jolly": 4,
+      "new_gpc": [
+        "a_e",
+        "e_e",
+        "i_e",
+        "o_e",
+        "u_e"
+      ],
+      "focus": "长元音 /iː/",
+      "mode": "decode"
+    },
+    {
+      "w": 9,
+      "families": [
+        "-ake",
+        "-ate"
+      ],
+      "jolly": 4,
+      "new_gpc": [
+        "igh",
+        "ie"
+      ],
+      "focus": "magic e（split digraph）· /eɪ/",
+      "mode": "decode"
+    },
+    {
+      "w": 10,
+      "families": [
+        "-igh",
+        "-ight"
+      ],
+      "jolly": 4,
+      "new_gpc": [
+        "oa",
+        "ow",
+        "ai",
+        "ay"
+      ],
+      "focus": "/aɪ/",
+      "mode": "decode"
+    },
+    {
+      "w": 11,
+      "families": [
+        "-oat",
+        "-ow"
+      ],
+      "jolly": 7,
+      "new_gpc": [
+        "ar",
+        "or",
+        "er",
+        "ir",
+        "ur"
+      ],
+      "focus": "/əʊ/ 与 /eɪ/ 元音组合",
+      "mode": "decode"
+    },
+    {
+      "w": 12,
+      "families": [
+        "-ar",
+        "-or"
+      ],
+      "jolly": 6,
+      "new_gpc": [
+        "sh",
+        "ch",
+        "th",
+        "ng",
+        "ck",
+        "wh",
+        "qu"
+      ],
+      "focus": "r 控制元音",
+      "mode": "decode"
+    },
+    {
+      "w": 13,
+      "families": [
+        "sh-",
+        "ch-"
+      ],
+      "jolly": 5,
+      "new_gpc": [
+        "j",
+        "y",
+        "z",
+        "x",
+        "oo"
+      ],
+      "focus": "二合字母（digraph 当一个音）",
+      "mode": "decode"
+    },
+    {
+      "w": 14,
+      "families": [],
+      "jolly": 7,
+      "new_gpc": [
+        "oi",
+        "oy",
+        "ou",
+        "ue",
+        "ew",
+        "au",
+        "aw",
+        "air",
+        "ear"
+      ],
+      "focus": "剩余字母音与 /uː/",
+      "mode": "decode"
+    }
+  ],
+  "gpc": [
+    {
+      "g": "s",
+      "p": "/s/",
+      "w": 1,
+      "jolly": 1
+    },
+    {
+      "g": "a",
+      "p": "/æ/",
+      "w": 1,
+      "jolly": 1
+    },
+    {
+      "g": "t",
+      "p": "/t/",
+      "w": 1,
+      "jolly": 1
+    },
+    {
+      "g": "i",
+      "p": "/ɪ/",
+      "w": 1,
+      "jolly": 1
+    },
+    {
+      "g": "p",
+      "p": "/p/",
+      "w": 1,
+      "jolly": 1
+    },
+    {
+      "g": "n",
+      "p": "/n/",
+      "w": 1,
+      "jolly": 1
+    },
+    {
+      "g": "c",
+      "p": "/k/",
+      "w": 1,
+      "jolly": 2
+    },
+    {
+      "g": "b",
+      "p": "/b/",
+      "w": 1,
+      "jolly": 2
+    },
+    {
+      "g": "h",
+      "p": "/h/",
+      "w": 1,
+      "jolly": 2
+    },
+    {
+      "g": "m",
+      "p": "/m/",
+      "w": 1,
+      "jolly": 2
+    },
+    {
+      "g": "r",
+      "p": "/r/",
+      "w": 1,
+      "jolly": 2
+    },
+    {
+      "g": "f",
+      "p": "/f/",
+      "w": 1,
+      "jolly": 3
+    },
+    {
+      "g": "v",
+      "p": "/v/",
+      "w": 1,
+      "jolly": 5
+    },
+    {
+      "g": "g",
+      "p": "/g/",
+      "w": 2,
+      "jolly": 3
+    },
+    {
+      "g": "l",
+      "p": "/l/",
+      "w": 2,
+      "jolly": 3
+    },
+    {
+      "g": "d",
+      "p": "/d/",
+      "w": 3,
+      "jolly": 2
+    },
+    {
+      "g": "e",
+      "p": "/e/",
+      "w": 3,
+      "jolly": 2
+    },
+    {
+      "g": "o",
+      "p": "/ɒ/",
+      "w": 5,
+      "jolly": 3
+    },
+    {
+      "g": "u",
+      "p": "/ʌ/",
+      "w": 6,
+      "jolly": 3
+    },
+    {
+      "g": "ee",
+      "p": "/iː/",
+      "w": 7,
+      "jolly": 4
+    },
+    {
+      "g": "a_e",
+      "p": "/eɪ/",
+      "w": 8,
+      "jolly": 4,
+      "split": true
+    },
+    {
+      "g": "e_e",
+      "p": "/iː/",
+      "w": 8,
+      "jolly": 4,
+      "split": true
+    },
+    {
+      "g": "i_e",
+      "p": "/aɪ/",
+      "w": 8,
+      "jolly": 4,
+      "split": true
+    },
+    {
+      "g": "o_e",
+      "p": "/əʊ/",
+      "w": 8,
+      "jolly": 4,
+      "split": true
+    },
+    {
+      "g": "u_e",
+      "p": "/juː/",
+      "w": 8,
+      "jolly": 4,
+      "split": true
+    },
+    {
+      "g": "igh",
+      "p": "/aɪ/",
+      "w": 9,
+      "jolly": 4
+    },
+    {
+      "g": "ie",
+      "p": "/aɪ/",
+      "w": 9,
+      "jolly": 4
+    },
+    {
+      "g": "oa",
+      "p": "/əʊ/",
+      "w": 10,
+      "jolly": 4
+    },
+    {
+      "g": "ow",
+      "p": "/əʊ/",
+      "w": 10,
+      "jolly": 7
+    },
+    {
+      "g": "ai",
+      "p": "/eɪ/",
+      "w": 10,
+      "jolly": 4
+    },
+    {
+      "g": "ay",
+      "p": "/eɪ/",
+      "w": 10,
+      "jolly": 6
+    },
+    {
+      "g": "ar",
+      "p": "/ɑː/",
+      "w": 11,
+      "jolly": 7
+    },
+    {
+      "g": "or",
+      "p": "/ɔː/",
+      "w": 11,
+      "jolly": 4
+    },
+    {
+      "g": "er",
+      "p": "/ə/",
+      "w": 11,
+      "jolly": 7
+    },
+    {
+      "g": "ir",
+      "p": "/ɜː/",
+      "w": 11,
+      "jolly": 7
+    },
+    {
+      "g": "ur",
+      "p": "/ɜː/",
+      "w": 11,
+      "jolly": 7
+    },
+    {
+      "g": "sh",
+      "p": "/ʃ/",
+      "w": 12,
+      "jolly": 6
+    },
+    {
+      "g": "ch",
+      "p": "/tʃ/",
+      "w": 12,
+      "jolly": 6
+    },
+    {
+      "g": "th",
+      "p": "/θ/",
+      "w": 12,
+      "jolly": 6
+    },
+    {
+      "g": "ng",
+      "p": "/ŋ/",
+      "w": 12,
+      "jolly": 5
+    },
+    {
+      "g": "ck",
+      "p": "/k/",
+      "w": 12,
+      "jolly": 2
+    },
+    {
+      "g": "wh",
+      "p": "/w/",
+      "w": 12,
+      "jolly": 6
+    },
+    {
+      "g": "qu",
+      "p": "/kw/",
+      "w": 12,
+      "jolly": 7
+    },
+    {
+      "g": "j",
+      "p": "/dʒ/",
+      "w": 13,
+      "jolly": 4
+    },
+    {
+      "g": "k",
+      "p": "/k/",
+      "w": 1,
+      "jolly": 2
+    },
+    {
+      "g": "w",
+      "p": "/w/",
+      "w": 2,
+      "jolly": 5
+    },
+    {
+      "g": "y",
+      "p": "/j/",
+      "w": 13,
+      "jolly": 6
+    },
+    {
+      "g": "z",
+      "p": "/z/",
+      "w": 13,
+      "jolly": 5
+    },
+    {
+      "g": "x",
+      "p": "/ks/",
+      "w": 13,
+      "jolly": 6
+    },
+    {
+      "g": "oo",
+      "p": "/uː/",
+      "w": 13,
+      "jolly": 5
+    },
+    {
+      "g": "oi",
+      "p": "/ɔɪ/",
+      "w": 14,
+      "jolly": 7
+    },
+    {
+      "g": "oy",
+      "p": "/ɔɪ/",
+      "w": 14,
+      "jolly": 6
+    },
+    {
+      "g": "ou",
+      "p": "/aʊ/",
+      "w": 14,
+      "jolly": 7
+    },
+    {
+      "g": "ue",
+      "p": "/uː/",
+      "w": 14,
+      "jolly": 7
+    },
+    {
+      "g": "ew",
+      "p": "/juː/",
+      "w": 14,
+      "jolly": 7
+    },
+    {
+      "g": "au",
+      "p": "/ɔː/",
+      "w": 14,
+      "jolly": 7
+    },
+    {
+      "g": "aw",
+      "p": "/ɔː/",
+      "w": 14,
+      "jolly": 7
+    },
+    {
+      "g": "air",
+      "p": "/eə/",
+      "w": 14,
+      "jolly": 7
+    },
+    {
+      "g": "ear",
+      "p": "/ɪə/",
+      "w": 14,
+      "jolly": 7
+    }
+  ],
+  "tricky": [
+    {
+      "word": "see",
+      "w": 1
+    },
+    {
+      "word": "the",
+      "w": 1
+    },
+    {
+      "word": "she",
+      "w": 1
+    },
+    {
+      "word": "this",
+      "w": 1
+    },
+    {
+      "word": "that",
+      "w": 1
+    },
+    {
+      "word": "they",
+      "w": 1
+    },
+    {
+      "word": "you",
+      "w": 1
+    },
+    {
+      "word": "your",
+      "w": 1
+    },
+    {
+      "word": "my",
+      "w": 1
+    },
+    {
+      "word": "are",
+      "w": 1
+    },
+    {
+      "word": "two",
+      "w": 1
+    },
+    {
+      "word": "one",
+      "w": 1
+    },
+    {
+      "word": "do",
+      "w": 1
+    },
+    {
+      "word": "go",
+      "w": 1
+    },
+    {
+      "word": "want",
+      "w": 1
+    },
+    {
+      "word": "make",
+      "w": 1
+    },
+    {
+      "word": "like",
+      "w": 1
+    },
+    {
+      "word": "look",
+      "w": 1
+    },
+    {
+      "word": "good",
+      "w": 1
+    },
+    {
+      "word": "please",
+      "w": 1
+    },
+    {
+      "word": "here",
+      "w": 1
+    },
+    {
+      "word": "there",
+      "w": 1
+    },
+    {
+      "word": "now",
+      "w": 1
+    },
+    {
+      "word": "with",
+      "w": 1
+    },
+    {
+      "word": "have",
+      "w": 1
+    },
+    {
+      "word": "where",
+      "w": 3
+    },
+    {
+      "word": "what",
+      "w": 3
+    },
+    {
+      "word": "let's",
+      "w": 4
+    },
+    {
+      "word": "can",
+      "w": 1
+    },
+    {
+      "word": "big",
+      "w": 1
+    },
+    {
+      "word": "on",
+      "w": 1
+    },
+    {
+      "word": "yes",
+      "w": 1
+    },
+    {
+      "word": "no",
+      "w": 1
+    }
+  ],
+  "pseudo_words": {
+    "1": [
+      "tas",
+      "fip",
+      "vam"
+    ],
+    "2": [
+      "lig",
+      "vap",
+      "tig"
+    ],
+    "3": [
+      "dep",
+      "meg",
+      "vad"
+    ],
+    "4": [
+      "fim",
+      "sep",
+      "dib"
+    ],
+    "5": [
+      "fom",
+      "sig",
+      "neb"
+    ]
+  }
+}
